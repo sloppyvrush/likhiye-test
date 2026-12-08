@@ -1,0 +1,521 @@
+/*
+  ЛИХИЕ: игровая у Олега. Дурак, шахматы и рулетка. Подключается в oleg.html,
+  рисует всё в #gwrap. Фразы Олега и мемы правятся здесь, в T.ru / T.en.
+  Фишки в рулетке ненастоящие и живут только в этом браузере.
+*/
+(() => {
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
+const T = {
+ru:{
+  h:'Игровая', sub:'Олег играет на интерес. Интерес у него, правда, всегда свой.',
+  tabs:{durak:'Дурак', shahmaty:'Шахматы', ruletka:'Рулетка'},
+  oleg:'Олег',
+  d:{
+    start:['Сегодня кому-то порвут туз.', 'Раздаю честно. Почти.', 'Подкидной, до последней карты. Без жалости.'],
+    olBeat:['Бито, сударыня.', 'Отбился. Се ля ви.', 'Мило. Но мимо.', 'Это было смело.'],
+    olTake:['Беру. Это стратегия.', 'Возьму, не обеднею.', 'Сегодня я щедрый: всё себе.'],
+    youTake:['Берёте? Мудро.', 'Собираете коллекцию?', 'Ничего, руки большие.'],
+    olAttack:['Ловите.', 'Отбивайтесь, сударыня.', 'А вот так?'],
+    olAdd:['И это ещё.', 'Подкину, раз пошло.'],
+    youWin:'Туз Олега порван', youWinSay:'Ладно. Только Вите ни слова.',
+    olWin:'Ваш туз порван', olWinSay:'Не расстраивайтесь. В казино хуже.',
+    draw:'Ничья. Тузы целы', drawSay:'Реванш? Я вообще-то не проигрываю.',
+    yourAttack:'Ваш ход: кладите карту.', yourAdd:'Можно подкинуть такую же по рангу или нажать «Бито».', yourDefend:'Отбивайтесь: нажмите карту, которая бьёт.',
+    olThinks:'Олег думает…', olTaking:'Олег берёт. Можно подкинуть ещё.',
+    bito:'Бито', take:'Беру', letTake:'Пусть берёт', newGame:'Новая раздача', deck:'В колоде', trump:'Козырь', cards:'карт'
+  },
+  c:{
+    start:['Белыми ходите вы. Дамы вперёд.', 'Третью ночь играю сам с собой. Спасибо, что пришли.'],
+    check:['Шах, сударыня.', 'Королю дует.'], inCheck:['Ой.', 'Неприятно.'], take:['Это я заберу.', 'Спасибо, пригодится.'], lostQueen:['Вот это было обидно.', 'Ферзя? Серьёзно?'],
+    youWin:'Мат. Олегу', youWinSay:'Только Вите не говорите.', olWin:'Мат', olWinSay:'Чай будете?', draw:'Пат', drawSay:'Ничья. Как у меня с самим собой.',
+    yourMove:'Ваш ход.', olThinks:'Олег думает…', newGame:'Новая партия', level:'Олег', sober:'трезвый', tipsy:'после второго бокала', undo:'Переходить'
+  },
+  r:{
+    balance:'Фишки', bet:'Ставка', spin:'Тапаем', allIn:'Депнуть всё в казик', redep:'Додеп',
+    red:'Красное', black:'Чёрное', even:'Чёт', odd:'Нечет', low:'1–18', high:'19–36', zero:'Зеро', number:'Число',
+    pick:'Выберите, на что ставите.', noMoney:'Фишек не хватает. Додеп?',
+    win:['ЗАНОС!', 'Казик выдал', 'Иксы пошли', 'Это не удача, это стратегия'],
+    bigWin:['ЗАНОСИЩЕ ×36', 'Легенда стола'],
+    lose:['Минус вайб', 'Казик не выдал', 'Лудик в здании', 'Это не проигрыш, это инвестиция'],
+    say:['Казино всегда в плюсе. Это моё казино.', 'Ставки сделаны, сударыня.', 'Крутите, я отвернусь.', 'Ещё по одной? Для статистики.'],
+    redepSay:'Додеп от заведения. Первый бесплатно.',
+    allInSay:'Всё в казик? Уважаю. Не одобряю, но уважаю.',
+    fake:'Фишки ненастоящие. Настоящие у Олега.'
+  }
+},
+en:{
+  h:'Games room', sub:'Oleg plays for fun. His fun, mostly.',
+  tabs:{durak:'Durak', shahmaty:'Chess', ruletka:'Roulette'},
+  oleg:'Oleg',
+  d:{
+    start:['Somebody’s ace gets torn tonight.', 'I deal fair. Almost.', 'Durak, to the last card. No mercy.'],
+    olBeat:['Beaten, madam.', 'Covered. C’est la vie.', 'Cute. But no.', 'That was brave.'],
+    olTake:['I’ll take them. It’s strategy.', 'I can afford it.', 'Generous tonight: all for me.'],
+    youTake:['Taking them? Wise.', 'Starting a collection?', 'Fine, you have big hands.'],
+    olAttack:['Catch.', 'Defend yourself, madam.', 'How about this?'],
+    olAdd:['And this one.', 'One more, since we’re here.'],
+    youWin:'Oleg’s ace is torn', youWinSay:'Fine. Not a word to Vitya.',
+    olWin:'Your ace is torn', olWinSay:'Don’t be sad. The casino is worse.',
+    draw:'A draw. Aces intact', drawSay:'Rematch? I don’t usually lose.',
+    yourAttack:'Your turn: play a card.', yourAdd:'Add a card of the same rank or press “Done”.', yourDefend:'Defend: click a card that beats it.',
+    olThinks:'Oleg is thinking…', olTaking:'Oleg is taking. You can add more.',
+    bito:'Done', take:'Take', letTake:'Let him take', newGame:'New deal', deck:'Deck', trump:'Trump', cards:'cards'
+  },
+  c:{
+    start:['You play white. Ladies first.', 'Third night I’ve played myself. Thanks for coming.'],
+    check:['Check, madam.', 'Your king is in a draught.'], inCheck:['Oops.', 'Unpleasant.'], take:['I’ll take that.', 'Thank you, that’s useful.'], lostQueen:['That one hurt.', 'My queen? Really?'],
+    youWin:'Checkmate. To Oleg', youWinSay:'Just don’t tell Vitya.', olWin:'Checkmate', olWinSay:'Tea?', draw:'Stalemate', drawSay:'A draw. Like me against myself.',
+    yourMove:'Your move.', olThinks:'Oleg is thinking…', newGame:'New game', level:'Oleg is', sober:'sober', tipsy:'two glasses in', undo:'Take back'
+  },
+  r:{
+    balance:'Chips', bet:'Bet', spin:'Tap tap', allIn:'Dep it all', redep:'Re-dep',
+    red:'Red', black:'Black', even:'Even', odd:'Odd', low:'1–18', high:'19–36', zero:'Zero', number:'Number',
+    pick:'Pick what you bet on.', noMoney:'Not enough chips. Re-dep?',
+    win:['BIG WIN!', 'The casino paid', 'Multipliers!', 'Not luck, strategy'],
+    bigWin:['MEGA WIN ×36', 'Table legend'],
+    lose:['Minus vibe', 'The casino said no', 'Gambler in the building', 'Not a loss, an investment'],
+    say:['The house always wins. It’s my house.', 'Bets are placed, madam.', 'Spin, I won’t look.', 'One more? For statistics.'],
+    redepSay:'A re-dep on the house. The first one is free.',
+    allInSay:'All in? Respect. I don’t approve, but respect.',
+    fake:'The chips aren’t real. The real ones are Oleg’s.'
+  }
+}}[LANG];
+const pick = a => a[(Math.random() * a.length) | 0];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- стили ---------- */
+const css = `
+.gtabs{display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 18px}
+.gtabs button{padding:9px 16px 10px; border:1px solid #8a6a2c; background:#120c08; color:#cdbf98; font:400 19px/1 var(--deco); letter-spacing:.06em; cursor:pointer}
+.gtabs button[aria-selected="true"]{background:linear-gradient(#3a2a14,#1c120a); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
+.gtable{position:relative; padding:clamp(14px,2.4vw,28px); border:14px solid #2a170c; border-radius:16px; color:var(--cream);
+  background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.07), transparent 62%), repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px), #1b5536;
+  box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 80px rgba(0,0,0,.55), 0 24px 44px rgba(0,0,0,.55)}
+.osay{display:flex; align-items:center; gap:12px; min-height:62px; margin-bottom:14px}
+.osay img{width:56px; height:56px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid #c9a24c; flex:none}
+.osay p{position:relative; margin:0; padding:9px 14px 10px; background:#f4ead2; color:#2a1e14; border-radius:12px; font:21px/1.2 var(--hand); max-width:560px}
+.osay p::before{content:""; position:absolute; left:-7px; top:50%; margin-top:-7px; border:7px solid transparent; border-right-color:#f4ead2; border-left:0}
+.gstatus{margin:10px 0 0; font:15px/1.4 var(--mono); color:#e9dbb8; min-height:1.4em}
+.gbtns{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+.gbtn{padding:9px 15px 10px; border:1px solid #c9a24c; background:#120c08; color:var(--brass-hi); font:400 17px/1 var(--deco); letter-spacing:.05em; cursor:pointer}
+.gbtn:hover{background:#21160b} .gbtn[disabled]{opacity:.35; cursor:default} .gbtn[hidden]{display:none}
+.gbtn.hot{background:linear-gradient(#a8261f,#6e1712); border-color:#f1d88e; color:#fff4d8}
+.banner{position:absolute; z-index:5; left:50%; top:46%; transform:translate(-50%,-50%) rotate(-4deg); padding:14px 26px 16px; background:#a8261f; color:#fff4d8; border:3px double #f1d88e;
+  font:400 clamp(26px,4vw,46px)/1 var(--deco); letter-spacing:.06em; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,.6); animation:bannerIn .5s cubic-bezier(.3,1.5,.5,1); pointer-events:none; white-space:nowrap}
+.banner.good{background:#c9a24c; color:#1d1712; border-color:#1d1712}
+@keyframes bannerIn{from{transform:translate(-50%,-50%) rotate(-4deg) scale(.4); opacity:0}}
+/* карты */
+.crd{position:relative; flex:none; width:64px; height:92px; border-radius:7px; background:#fbf7ec; color:#1d1712; box-shadow:0 3px 8px rgba(0,0,0,.45); border:1px solid #c9bfa5;
+  font:700 19px/1 var(--serif); display:grid; place-items:center; user-select:none}
+.crd .tl{position:absolute; left:6px; top:5px; font-size:16px; line-height:.95; text-align:center}
+.crd .br{position:absolute; right:6px; bottom:5px; font-size:16px; line-height:.95; text-align:center; transform:rotate(180deg)}
+.crd .mid{font-size:30px}
+.crd.red{color:#b3202a}
+.crd.back{background:repeating-linear-gradient(45deg,#7a1c22 0 5px,#5a1018 5px 10px); border:3px solid #f6f1e4}
+.crd.back::after{content:""; position:absolute; inset:5px; border:1px solid rgba(241,216,142,.6); border-radius:3px}
+button.crd{cursor:pointer; padding:0; transition:transform .18s}
+button.crd:hover:not([disabled]){transform:translateY(-10px)}
+button.crd[disabled]{cursor:default; filter:brightness(.82)}
+button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
+.dzone{display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; margin-bottom:26px}
+.ohand{display:flex; justify-content:center; min-height:96px} .ohand .crd{margin-left:-38px} .ohand .crd:first-child{margin-left:0}
+.yhand{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 0; min-height:104px; padding-top:10px} .yhand .crd{margin-left:-14px} .yhand .crd:first-child{margin-left:0}
+.deckbox{position:relative; width:120px; height:110px}
+.deckbox .trumpc{position:absolute; left:34px; top:9px; transform:rotate(90deg)}
+.deckbox .stack{position:absolute; left:0; top:9px}
+.deckbox small{position:absolute; left:0; bottom:-20px; font:12px var(--mono); color:#cdbf98; white-space:nowrap}
+.tablez{display:flex; flex-wrap:wrap; gap:16px 22px; justify-content:center; align-items:center; min-height:130px; padding:10px; border:1px dashed rgba(241,216,142,.25); border-radius:10px}
+.pair{position:relative; width:86px; height:112px} .pair .crd{position:absolute; left:0; top:0} .pair .crd + .crd{left:18px; top:18px; transform:rotate(8deg)}
+@media (max-width:760px){ .crd{width:48px; height:70px; font-size:15px} .crd .mid{font-size:22px} .crd .tl,.crd .br{font-size:12px; left:4px; top:3px} .crd .br{left:auto; right:4px; top:auto; bottom:3px}
+  .ohand .crd{margin-left:-32px} .yhand .crd{margin-left:-10px} .pair{width:66px; height:90px} .pair .crd + .crd{left:13px; top:14px} .deckbox{width:92px; height:84px} .deckbox .trumpc{left:24px} .dzone{grid-template-columns:1fr} .deckbox{margin:0 auto 10px} }
+/* шахматы */
+.chesswrap{display:grid; grid-template-columns:minmax(0,560px) 1fr; gap:22px; align-items:start}
+.board{display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1; border:10px solid #2a170c; box-shadow:0 0 0 2px #c9a24c, 0 14px 30px rgba(0,0,0,.5)}
+.sq{position:relative; border:0; padding:0; aspect-ratio:1; display:grid; place-items:center; font-size:clamp(26px,5.2vw,50px); line-height:1; cursor:pointer; background:#e9dcc0; color:#111}
+.sq.dk{background:#7a5232}
+.sq .pc{font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols2',serif; text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.sq .pc.w{color:#fbf7ec; -webkit-text-stroke:1.2px #1d1712; text-shadow:0 2px 2px rgba(0,0,0,.4)}
+.sq .pc.b{color:#16110c; text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.sq.sel{box-shadow:inset 0 0 0 4px #f1d88e}
+.sq.last{background-image:linear-gradient(rgba(241,216,142,.38),rgba(241,216,142,.38))}
+.sq.chk{background-image:radial-gradient(circle, rgba(220,40,30,.75), transparent 70%)}
+.sq.mv::after{content:""; position:absolute; width:26%; height:26%; border-radius:50%; background:rgba(20,60,30,.55)}
+.sq.cap::after{content:""; position:absolute; inset:6%; border-radius:50%; border:4px solid rgba(20,60,30,.55)}
+.sq .co{position:absolute; left:3px; bottom:1px; font:10px var(--mono); opacity:.6}
+.cside .lvl{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; font:14px var(--mono); color:#cdbf98}
+.caps{margin-top:12px; font-size:26px; min-height:30px; letter-spacing:-.05em}
+@media (max-width:860px){ .chesswrap{grid-template-columns:1fr} }
+/* рулетка */
+.rwrap{display:grid; grid-template-columns:minmax(0,430px) 1fr; gap:26px; align-items:center}
+.wheelbox{position:relative; aspect-ratio:1}
+.wheelbox svg{width:100%; height:100%; display:block}
+#wheelRot{transform-box:fill-box; transform-origin:center; transition:transform 5.2s cubic-bezier(.12,.6,.1,1)}
+.wheelbox .ptr{position:absolute; left:50%; top:-4px; width:0; height:0; margin-left:-11px; border:11px solid transparent; border-top:22px solid #f1d88e; filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.rres{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:28%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:#120c08; border:3px solid #c9a24c; font:700 clamp(22px,4vw,40px)/1 var(--serif); color:#f1d88e}
+.bets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.bets button{padding:11px 6px; border:1px solid rgba(241,216,142,.5); background:rgba(0,0,0,.25); color:var(--cream); font:700 16px/1 var(--serif); cursor:pointer}
+.bets button.r{background:#8a1c24} .bets button.k{background:#151515} .bets button.z{background:#1f6a40}
+.bets button[aria-pressed="true"]{outline:3px solid #f1d88e; outline-offset:1px}
+.bets .num{grid-column:span 2; display:flex; align-items:center; gap:8px; padding:4px 8px; border:1px solid rgba(241,216,142,.5); background:rgba(0,0,0,.25); font:15px var(--mono)}
+.bets .num input{width:64px; padding:6px; background:#f4ead2; border:0; font:700 16px var(--serif)}
+.chipsel{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; align-items:center}
+.chipsel button{width:52px; height:52px; border-radius:50%; border:4px dashed #f1e2b8; background:#a8261f; color:#fff; font:700 14px var(--mono); cursor:pointer}
+.chipsel button:nth-child(3){background:#1d4a34} .chipsel button:nth-child(4){background:#151515} .chipsel button:nth-child(5){background:#5a1a6a}
+.chipsel button[aria-pressed="true"]{outline:3px solid #f1d88e; outline-offset:2px}
+.bal{display:flex; gap:20px; flex-wrap:wrap; font:15px var(--mono); color:#e9dbb8} .bal b{font:700 24px var(--serif); color:var(--brass-hi)}
+.rlog{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px} .rlog span{min-width:30px; padding:4px 6px; text-align:center; font:700 14px var(--mono); border-radius:3px; background:#151515} .rlog span.r{background:#8a1c24} .rlog span.z{background:#1f6a40}
+.meme{margin-top:12px; font:400 clamp(22px,3vw,34px)/1.1 var(--deco); letter-spacing:.04em; color:var(--brass-hi); min-height:1.2em}
+.meme.l{color:#ff8a7a}
+.fake{margin:14px 0 0; font:italic 15px var(--serif); color:#b9b08a}
+@media (max-width:860px){ .rwrap{grid-template-columns:1fr} .wheelbox{max-width:360px; margin:0 auto} }
+`;
+const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+/* ---------- общий каркас ---------- */
+const wrap = $('#gwrap'); if (!wrap) return;
+$('#hGames').textContent = T.h; $('#subGames').textContent = T.sub;
+const TABS = ['durak', 'shahmaty', 'ruletka'];
+$('#gtabs').innerHTML = TABS.map(k => `<button type="button" role="tab" data-g="${k}">${T.tabs[k]}</button>`).join('');
+$('#gtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = '#/igry/' + b.dataset.g; });
+const panes = {}; TABS.forEach(k => { const d = document.createElement('div'); d.hidden = true; d.className = 'gpane'; wrap.appendChild(d); panes[k] = d; });
+const say = (el, text) => { const p = el.querySelector('.osay p'); if (p) p.textContent = text; };
+const osay = text => `<div class="osay"><img src="assets/npc/barinov.webp" alt="${T.oleg}"><p>${esc(text)}</p></div>`;
+const banner = (el, text, good) => { el.querySelector('.banner')?.remove(); const b = document.createElement('div'); b.className = 'banner' + (good ? ' good' : ''); b.textContent = text; el.appendChild(b); };
+const inited = {};
+function show(k){
+  if (!TABS.includes(k)) k = 'durak';
+  document.querySelectorAll('#gtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.g === k));
+  TABS.forEach(x => panes[x].hidden = x !== k);
+  if (!inited[k]){ inited[k] = true; ({durak:Durak, shahmaty:Chess, ruletka:Roulette})[k](panes[k]); }
+}
+window.OlegGames = {show};
+
+/* ================= ДУРАК (подкидной, 36 карт, вдвоём) ================= */
+function Durak(root){
+  const SUITS = ['♠', '♣', '♥', '♦'], RN = {11:LANG === 'en' ? 'J' : 'В', 12:LANG === 'en' ? 'Q' : 'Д', 13:LANG === 'en' ? 'K' : 'К', 14:LANG === 'en' ? 'A' : 'Т'};
+  const rn = r => RN[r] || String(r);
+  const D = T.d;
+  root.innerHTML = `<div class="gtable">${osay(pick(D.start))}
+    <div class="dzone"><div class="deckbox"><span class="stack"></span><span class="trumpc"></span><small></small></div><div class="ohand"></div></div>
+    <div class="tablez"></div><div class="yhand"></div>
+    <p class="gstatus"></p>
+    <div class="gbtns"><button class="gbtn" data-a="bito" hidden>${D.bito}</button><button class="gbtn hot" data-a="take" hidden>${D.take}</button><button class="gbtn" data-a="let" hidden>${D.letTake}</button><button class="gbtn" data-a="new">${D.newGame}</button></div></div>`;
+  const G = root.querySelector('.gtable');
+  let deck, trump, trumpCard, you, ol, table, att, olTaking, youTaking, limit, over, busy;
+  const beats = (a, d) => (d.s === a.s && d.r > a.r) || (d.s === trump && a.s !== trump);
+  const val = c => c.r + (c.s === trump ? 20 : 0);
+  const sortH = h => h.sort((a, b) => (a.s === trump) - (b.s === trump) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || a.r - b.r);
+  const cardHTML = (c, tag = 'span', extra = '') => { const red = c.s === '♥' || c.s === '♦'; return `<${tag} class="crd${red ? ' red' : ''}" ${extra}><span class="tl">${rn(c.r)}<br>${c.s}</span><span class="mid">${c.s}</span><span class="br">${rn(c.r)}<br>${c.s}</span></${tag}>`; };
+  const ranksOnTable = () => new Set(table.flatMap(p => [p.a.r].concat(p.d ? [p.d.r] : [])));
+  const open = () => table.filter(p => !p.d).length;
+  function draw(){ for (const h of att === 'you' ? [you, ol] : [ol, you]) while (h.length < 6 && deck.length) h.push(deck.pop()); sortH(you); }
+  function newGame(){
+    deck = []; SUITS.forEach(s => { for (let r = 6; r <= 14; r++) deck.push({s, r}); });
+    for (let i = deck.length - 1; i > 0; i--){ const j = (Math.random() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    trumpCard = deck[0]; trump = trumpCard.s; you = deck.splice(-6); ol = deck.splice(-6); table = []; over = false; busy = false; olTaking = youTaking = false;
+    const lowT = h => Math.min(...h.filter(c => c.s === trump).map(c => c.r).concat(99));
+    att = lowT(ol) < lowT(you) ? 'ol' : 'you'; limit = 6; sortH(you);
+    G.querySelector('.banner')?.remove(); say(G, pick(D.start)); render();
+    if (att === 'ol') setTimeout(olAttack, 900);
+  }
+  function canPlay(c){
+    if (over || busy) return false;
+    if (att === 'you'){ if (youTaking) return false; if (table.length >= limit) return false;
+      if (olTaking ? table.length >= limit : open() >= ol.length) return false;
+      return !table.length || ranksOnTable().has(c.r); }
+    if (youTaking) return false;
+    const p = table.find(x => !x.d); return !!p && beats(p.a, c);
+  }
+  function render(){
+    G.querySelector('.stack').innerHTML = deck.length > 1 ? '<span class="crd back"></span>' : '';
+    G.querySelector('.trumpc').innerHTML = deck.length ? cardHTML(trumpCard) : `<span class="crd" style="opacity:.5"><span class="mid">${trump}</span></span>`;
+    G.querySelector('.deckbox small').textContent = `${D.deck}: ${deck.length} · ${D.trump}: ${trump}`;
+    G.querySelector('.ohand').innerHTML = ol.map(() => '<span class="crd back"></span>').join('');
+    G.querySelector('.tablez').innerHTML = table.map(p => `<div class="pair">${cardHTML(p.a)}${p.d ? cardHTML(p.d) : ''}</div>`).join('');
+    G.querySelector('.yhand').innerHTML = you.map((c, i) => { const ok = canPlay(c); return cardHTML(c, 'button', `type="button" data-i="${i}" ${ok ? '' : 'disabled'}`).replace('class="crd', `class="crd${ok ? ' ok' : ''}`); }).join('');
+    const b = k => G.querySelector(`[data-a="${k}"]`);
+    b('bito').hidden = !(att === 'you' && !olTaking && table.length && !open() && !over && !busy);
+    b('take').hidden = !(att === 'ol' && open() && !youTaking && !over && !busy);
+    b('let').hidden = !(att === 'you' && olTaking && !over && !busy);
+    const s = G.querySelector('.gstatus');
+    s.textContent = over ? '' : busy ? D.olThinks : att === 'you' ? (olTaking ? D.olTaking : table.length ? (open() ? D.olThinks : D.yourAdd) : D.yourAttack) : (open() ? D.yourDefend : D.olThinks);
+  }
+  function endRound(defenderTook){
+    const defender = att === 'you' ? ol : you;
+    if (defenderTook) table.forEach(p => { defender.push(p.a); if (p.d) defender.push(p.d); });
+    table = []; olTaking = youTaking = false; draw();
+    if (!defenderTook) att = att === 'you' ? 'ol' : 'you';
+    limit = 6; if (checkOver()) return; render();
+    if (att === 'ol') setTimeout(olAttack, 800);
+  }
+  function checkOver(){
+    if (deck.length) return false;
+    if (!you.length || !ol.length){ over = true; render();
+      if (!you.length && !ol.length){ banner(G, D.draw, true); say(G, D.drawSay); }
+      else if (!you.length){ banner(G, D.youWin, true); say(G, D.youWinSay); }
+      else { banner(G, D.olWin); say(G, D.olWinSay); }
+      return true; }
+    return false;
+  }
+  // Олег отбивается
+  function olDefend(){
+    busy = true; render();
+    setTimeout(() => { busy = false;
+      if (!olTaking){
+        for (const p of table.filter(x => !x.d)){
+          const opts = ol.filter(c => beats(p.a, c)).sort((a, b) => val(a) - val(b));
+          const late = deck.length < 4;
+          if (!opts.length || (!late && opts[0].s === trump && opts[0].r >= 12 && p.a.s !== trump && p.a.r < 10)){ olTaking = true; say(G, pick(D.olTake)); break; }
+          p.d = opts[0]; ol.splice(ol.indexOf(opts[0]), 1);
+        }
+        if (!olTaking && !open()) say(G, pick(D.olBeat));
+      }
+      if (!ol.length && !olTaking){ endRound(false); return; }
+      render(); }, 700);
+  }
+  // Олег ходит
+  function olAttack(){
+    if (over) return; busy = true; render();
+    setTimeout(() => { busy = false;
+      const c = [...ol].sort((a, b) => val(a) - val(b))[0]; ol.splice(ol.indexOf(c), 1); table.push({a:c, d:null}); say(G, pick(D.olAttack)); render(); }, 700);
+  }
+  // Олег подкидывает
+  function olAddMore(){
+    const ranks = ranksOnTable(); let added = 0;
+    const room = () => table.length < limit && (youTaking ? table.length < limit : open() < you.length);
+    for (const c of [...ol].sort((a, b) => val(a) - val(b))){
+      if (!room()) break;
+      if (!ranks.has(c.r)) continue;
+      if (c.s === trump && deck.length > 2) continue;
+      if (c.r >= 13 && deck.length > 6) continue;
+      ol.splice(ol.indexOf(c), 1); table.push({a:c, d:null}); added++;
+    }
+    return added;
+  }
+  G.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]');
+    if (a){ const k = a.dataset.a;
+      if (k === 'new') return newGame();
+      if (k === 'bito') return endRound(false);
+      if (k === 'let') return endRound(true);
+      if (k === 'take'){ youTaking = true; say(G, pick(D.youTake)); busy = true; render();
+        setTimeout(() => { busy = false; if (olAddMore()) say(G, pick(D.olAdd)); render(); setTimeout(() => endRound(true), 900); }, 600); return; }
+    }
+    const b = e.target.closest('button.crd'); if (!b || b.disabled) return;
+    const c = you[+b.dataset.i]; if (!canPlay(c)) return;
+    you.splice(+b.dataset.i, 1);
+    if (att === 'you'){ table.push({a:c, d:null}); render(); if (olTaking){ render(); return; } olDefend(); return; }
+    const p = table.find(x => !x.d); p.d = c; render();
+    if (!open()){
+      busy = true; render();
+      setTimeout(() => { busy = false;
+        const added = you.length ? olAddMore() : 0;
+        if (added){ say(G, pick(D.olAdd)); render(); }
+        else { say(G, pick(D.olBeat).replace(/^.*$/, LANG === 'en' ? 'Fine, beaten.' : 'Ладно, бито.')); endRound(false); }
+      }, 700);
+    }
+  });
+  newGame();
+}
+
+/* ================= ШАХМАТЫ ================= */
+function Chess(root){
+  const C = T.c;
+  const GLYPH = {wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙', bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟'};
+  const VAL = {P:100, N:320, B:330, R:500, Q:900, K:0};
+  const PST = {
+    P:[0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+    N:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+    B:[-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+    R:[0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+    Q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+    K:[-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+  };
+  // доска: массив 64, индекс = ряд*8 + колонка, ряд 0 — восьмая горизонталь (сверху)
+  let B, turn, cast, ep, sel = null, last = null, over = false, depth = 2, hist = [], capsW = [], capsB = [];
+  const init = () => { const back = ['R','N','B','Q','K','B','N','R']; B = Array(64).fill(null);
+    for (let c = 0; c < 8; c++){ B[c] = 'b' + back[c]; B[8 + c] = 'bP'; B[48 + c] = 'wP'; B[56 + c] = 'w' + back[c]; }
+    turn = 'w'; cast = {wK:true, wQ:true, bK:true, bQ:true}; ep = -1; sel = null; last = null; over = false; hist = []; capsW = []; capsB = []; };
+  const on = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  function pseudo(side){
+    const mv = [], opp = side === 'w' ? 'b' : 'w';
+    for (let i = 0; i < 64; i++){ const p = B[i]; if (!p || p[0] !== side) continue; const t = p[1], r = i >> 3, c = i & 7;
+      const add = (to, extra) => mv.push(Object.assign({from:i, to, p}, extra || {}));
+      if (t === 'P'){ const d = side === 'w' ? -1 : 1, start = side === 'w' ? 6 : 1, last = side === 'w' ? 0 : 7;
+        const f = (r + d) * 8 + c;
+        if (on(r + d, c) && !B[f]){ add(f, (r + d) === last ? {promo:'Q'} : null); if (r === start && !B[(r + 2 * d) * 8 + c]) add((r + 2 * d) * 8 + c, {dbl:true}); }
+        for (const dc of [-1, 1]){ if (!on(r + d, c + dc)) continue; const x = (r + d) * 8 + c + dc;
+          if (B[x] && B[x][0] === opp) add(x, (r + d) === last ? {promo:'Q'} : null);
+          if (x === ep) add(x, {ep:true}); }
+      } else if (t === 'N' || t === 'K'){
+        const ds = t === 'N' ? [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+        for (const [dr, dc] of ds){ if (!on(r + dr, c + dc)) continue; const x = (r + dr) * 8 + c + dc; if (!B[x] || B[x][0] === opp) add(x); }
+        if (t === 'K'){ const row = side === 'w' ? 7 : 0;
+          if (r === row && c === 4){
+            if (cast[side + 'K'] && !B[row * 8 + 5] && !B[row * 8 + 6] && B[row * 8 + 7] === side + 'R') add(row * 8 + 6, {castle:'K'});
+            if (cast[side + 'Q'] && !B[row * 8 + 3] && !B[row * 8 + 2] && !B[row * 8 + 1] && B[row * 8] === side + 'R') add(row * 8 + 2, {castle:'Q'}); } }
+      } else {
+        const ds = t === 'B' ? [[1,1],[1,-1],[-1,1],[-1,-1]] : t === 'R' ? [[1,0],[-1,0],[0,1],[0,-1]] : [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+        for (const [dr, dc] of ds){ let rr = r + dr, cc = c + dc; while (on(rr, cc)){ const x = rr * 8 + cc; if (B[x]){ if (B[x][0] === opp) add(x); break; } add(x); rr += dr; cc += dc; } }
+      }
+    }
+    return mv;
+  }
+  function attacked(sq, by){
+    const r = sq >> 3, c = sq & 7, P = by + 'P', N = by + 'N', K = by + 'K', BQ = [by + 'B', by + 'Q'], RQ = [by + 'R', by + 'Q'];
+    const pd = by === 'w' ? 1 : -1; for (const dc of [-1, 1]) if (on(r + pd, c + dc) && B[(r + pd) * 8 + c + dc] === P) return true;
+    for (const [dr, dc] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) if (on(r + dr, c + dc) && B[(r + dr) * 8 + c + dc] === N) return true;
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) if (on(r + dr, c + dc) && B[(r + dr) * 8 + c + dc] === K) return true;
+    for (const [dr, dc, set] of [[1,1,BQ],[1,-1,BQ],[-1,1,BQ],[-1,-1,BQ],[1,0,RQ],[-1,0,RQ],[0,1,RQ],[0,-1,RQ]]){
+      let rr = r + dr, cc = c + dc; while (on(rr, cc)){ const x = B[rr * 8 + cc]; if (x){ if (set.includes(x)) return true; break; } rr += dr; cc += dc; } }
+    return false;
+  }
+  const kingSq = side => B.indexOf(side + 'K');
+  const inCheck = side => attacked(kingSq(side), side === 'w' ? 'b' : 'w');
+  function make(m){
+    const u = {m, cap:B[m.to], cast:{...cast}, ep, epCap:null};
+    if (m.ep){ const cs = m.to + (m.p[0] === 'w' ? 8 : -8); u.epCap = [cs, B[cs]]; B[cs] = null; }
+    B[m.to] = m.promo ? m.p[0] + m.promo : m.p; B[m.from] = null;
+    if (m.castle){ const row = m.p[0] === 'w' ? 56 : 0; if (m.castle === 'K'){ B[row + 5] = B[row + 7]; B[row + 7] = null; } else { B[row + 3] = B[row]; B[row] = null; } }
+    if (m.p[1] === 'K'){ cast[m.p[0] + 'K'] = cast[m.p[0] + 'Q'] = false; }
+    [[63,'wK'],[56,'wQ'],[7,'bK'],[0,'bQ']].forEach(([s, k]) => { if (m.from === s || m.to === s) cast[k] = false; });
+    ep = m.dbl ? (m.from + m.to) / 2 : -1; turn = turn === 'w' ? 'b' : 'w';
+    return u;
+  }
+  function unmake(u){
+    const m = u.m; B[m.from] = m.p; B[m.to] = u.cap;
+    if (u.epCap) B[u.epCap[0]] = u.epCap[1];
+    if (m.castle){ const row = m.p[0] === 'w' ? 56 : 0; if (m.castle === 'K'){ B[row + 7] = B[row + 5]; B[row + 5] = null; } else { B[row] = B[row + 3]; B[row + 3] = null; } }
+    cast = u.cast; ep = u.ep; turn = turn === 'w' ? 'b' : 'w';
+  }
+  function legal(side){
+    const out = [];
+    for (const m of pseudo(side)){
+      if (m.castle){ const opp = side === 'w' ? 'b' : 'w', mid = m.castle === 'K' ? m.from + 1 : m.from - 1; if (inCheck(side) || attacked(mid, opp)) continue; }
+      const u = make(m); if (!inCheck(side)) out.push(m); unmake(u);
+    }
+    return out;
+  }
+  function evalB(){ let s = 0; for (let i = 0; i < 64; i++){ const p = B[i]; if (!p) continue; const t = p[1], idx = p[0] === 'w' ? i : (7 - (i >> 3)) * 8 + (i & 7); const v = VAL[t] + PST[t][idx]; s += p[0] === 'w' ? v : -v; } return s; }
+  const order = ms => ms.sort((a, b) => ((B[b.to] ? VAL[B[b.to][1]] * 10 - VAL[b.p[1]] : 0) + (b.promo ? 800 : 0)) - ((B[a.to] ? VAL[B[a.to][1]] * 10 - VAL[a.p[1]] : 0) + (a.promo ? 800 : 0)));
+  function search(d, alpha, beta, side){
+    const ms = legal(side);
+    if (!ms.length) return inCheck(side) ? -100000 - d : 0;
+    if (d === 0) return quiesce(alpha, beta, side, 3);
+    order(ms);
+    for (const m of ms){ const u = make(m); const sc = -search(d - 1, -beta, -alpha, side === 'w' ? 'b' : 'w'); unmake(u); if (sc >= beta) return beta; if (sc > alpha) alpha = sc; }
+    return alpha;
+  }
+  function quiesce(alpha, beta, side, q){
+    const stand = (side === 'w' ? 1 : -1) * evalB(); if (stand >= beta || q === 0) return stand; if (stand > alpha) alpha = stand;
+    const caps = order(pseudo(side).filter(m => B[m.to] || m.promo));
+    for (const m of caps){ const u = make(m); if (inCheck(side)){ unmake(u); continue; } const sc = -quiesce(-beta, -alpha, side === 'w' ? 'b' : 'w', q - 1); unmake(u); if (sc >= beta) return beta; if (sc > alpha) alpha = sc; }
+    return alpha;
+  }
+  function best(side){
+    const ms = order(legal(side)); let bestM = ms[0], bestS = -Infinity;
+    for (const m of ms){ const u = make(m); const sc = -search(depth - 1, -Infinity, -bestS, side === 'w' ? 'b' : 'w') + Math.random() * 12; unmake(u); if (sc > bestS){ bestS = sc; bestM = m; } }
+    return bestM;
+  }
+  root.innerHTML = `<div class="gtable"><div class="chesswrap"><div class="board" role="grid"></div>
+    <div class="cside">${osay(pick(C.start))}<p class="gstatus"></p><div class="caps"></div>
+      <div class="gbtns"><button class="gbtn" data-a="new">${C.newGame}</button><button class="gbtn" data-a="undo">${C.undo}</button></div>
+      <div class="lvl">${C.level}: <button class="gbtn" data-lv="1">${C.sober}</button><button class="gbtn" data-lv="2">${C.tipsy}</button></div></div></div></div>`;
+  const G = root.querySelector('.gtable'), board = G.querySelector('.board');
+  const setLv = lv => { depth = lv === 1 ? 3 : 1; G.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lv === lv)); G.querySelectorAll('[data-lv]').forEach(b => b.style.outline = +b.dataset.lv === lv ? '2px solid #f1d88e' : ''); };
+  function draw(){
+    const targets = sel !== null ? legal('w').filter(m => m.from === sel) : [];
+    const chk = inCheck(turn) ? kingSq(turn) : -1;
+    board.innerHTML = B.map((p, i) => { const r = i >> 3, c = i & 7, t = targets.find(m => m.to === i);
+      const cls = ['sq', (r + c) % 2 ? 'dk' : '', sel === i ? 'sel' : '', last && (last.from === i || last.to === i) ? 'last' : '', chk === i ? 'chk' : '', t ? (B[i] || t.ep ? 'cap' : 'mv') : ''].join(' ');
+      return `<button type="button" class="${cls}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8 - r}${p ? ' ' + p : ''}">${p ? `<span class="pc ${p[0]}">${GLYPH[p]}</span>` : ''}${c === 0 ? `<span class="co">${8 - r}</span>` : ''}</button>`; }).join('');
+    G.querySelector('.caps').innerHTML = `<span>${capsW.map(p => GLYPH[p]).join('')}</span> <span style="opacity:.7">${capsB.map(p => GLYPH[p]).join('')}</span>`;
+    G.querySelector('.gstatus').textContent = over ? '' : turn === 'w' ? C.yourMove : C.olThinks;
+  }
+  function finish(){
+    const ms = legal(turn); if (ms.length) return false; over = true; draw();
+    if (inCheck(turn)){ if (turn === 'b'){ banner(G, C.youWin, true); say(G, C.youWinSay); } else { banner(G, C.olWin); say(G, C.olWinSay); } }
+    else { banner(G, C.draw, true); say(G, C.drawSay); }
+    return true;
+  }
+  function doMove(m){ const cap = B[m.to] || (m.ep ? (m.p[0] === 'w' ? 'bP' : 'wP') : null); hist.push(make(m)); last = m; if (cap) (m.p[0] === 'w' ? capsW : capsB).push(cap); return cap; }
+  function olMove(){
+    if (over) return; draw();
+    setTimeout(() => { const m = best('b'); if (!m) return finish(); const cap = doMove(m); sel = null;
+      if (inCheck('w')) say(G, pick(C.check)); else if (cap) say(G, pick(C.take));
+      if (!finish()) draw(); }, 60);
+  }
+  board.addEventListener('click', e => {
+    const sq = e.target.closest('.sq'); if (!sq || over || turn !== 'w') return; const i = +sq.dataset.i;
+    if (sel !== null){ const m = legal('w').find(x => x.from === sel && x.to === i);
+      if (m){ const cap = doMove(m); sel = null;
+        if (cap === 'bQ') say(G, pick(C.lostQueen)); else if (inCheck('b')) say(G, pick(C.inCheck));
+        if (!finish()){ draw(); setTimeout(olMove, 250); } return; } }
+    sel = B[i] && B[i][0] === 'w' ? i : null; draw();
+  });
+  G.addEventListener('click', e => { const a = e.target.closest('[data-a]'), lv = e.target.closest('[data-lv]');
+    if (lv){ setLv(+lv.dataset.lv); return; }
+    if (!a) return;
+    if (a.dataset.a === 'new'){ init(); G.querySelector('.banner')?.remove(); say(G, pick(C.start)); draw(); }
+    if (a.dataset.a === 'undo' && !over && turn === 'w' && hist.length >= 2){ for (let k = 0; k < 2; k++){ const u = hist.pop(); unmake(u); const cap = u.cap || (u.epCap && u.epCap[1]); if (cap) (u.m.p[0] === 'w' ? capsW : capsB).pop(); } last = hist.length ? hist[hist.length - 1].m : null; sel = null; draw(); }
+  });
+  init(); setLv(1); draw();
+}
+
+/* ================= РУЛЕТКА ================= */
+function Roulette(root){
+  const R = T.r;
+  const ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  const REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  const store = {get(){ try { return +localStorage.getItem('oleg-chips'); } catch (e) { return 0; } }, set(v){ try { localStorage.setItem('oleg-chips', v); } catch (e) {} }};
+  let bal = store.get() || 1000, stake = 50, betOn = null, spinning = false, rot = 0; const log = [];
+  const seg = 360 / 37;
+  let svg = '<svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="108" fill="#2a170c"/><circle r="104" fill="#c9a24c"/><g id="wheelRot">';
+  ORDER.forEach((n, k) => { const a0 = (k * seg - seg / 2 - 90) * Math.PI / 180, a1 = ((k + 1) * seg - seg / 2 - 90) * Math.PI / 180, r = 100;
+    const col = n === 0 ? '#1f6a40' : REDS.has(n) ? '#9a1f26' : '#151515';
+    svg += `<path d="M0 0L${(r * Math.cos(a0)).toFixed(2)} ${(r * Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(r * Math.cos(a1)).toFixed(2)} ${(r * Math.sin(a1)).toFixed(2)}Z" fill="${col}" stroke="#c9a24c" stroke-width=".5"/>`;
+    const am = (k * seg - 90) * Math.PI / 180; svg += `<text x="${(88 * Math.cos(am)).toFixed(2)}" y="${(88 * Math.sin(am)).toFixed(2)}" fill="#f4ead2" font-size="7" font-family="PT Serif,Georgia,serif" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(${k * seg} ${(88 * Math.cos(am)).toFixed(2)} ${(88 * Math.sin(am)).toFixed(2)})">${n}</text>`; });
+  svg += '<circle r="72" fill="#3a2214"/><circle r="70" fill="none" stroke="#c9a24c" stroke-width="1.5"/>';
+  for (let k = 0; k < 8; k++){ const a = k * 45 * Math.PI / 180; svg += `<path d="M0 0L${(60 * Math.cos(a)).toFixed(1)} ${(60 * Math.sin(a)).toFixed(1)}" stroke="#c9a24c" stroke-width="3"/>`; }
+  svg += '</g></svg>';
+  const B2 = [['red', 'r'], ['black', 'k'], ['even', ''], ['odd', ''], ['low', ''], ['high', ''], ['zero', 'z']];
+  root.innerHTML = `<div class="gtable">${osay(pick(R.say))}<div class="rwrap"><div class="wheelbox">${svg}<span class="ptr"></span><span class="rres">—</span></div>
+    <div><div class="bal"><span>${R.balance}: <b id="rBal"></b></span><span>${R.bet}: <b id="rStake"></b></span></div>
+      <div class="chipsel">${[10, 50, 100, 500].map(v => `<button type="button" data-st="${v}">${v}</button>`).join('')}</div>
+      <div class="bets">${B2.map(([k, c]) => `<button type="button" class="${c}" data-b="${k}">${R[k]}</button>`).join('')}<label class="num">${R.number}<input type="number" min="0" max="36" id="rNum" inputmode="numeric"></label></div>
+      <div class="gbtns"><button class="gbtn" data-a="spin">${R.spin}</button><button class="gbtn hot" data-a="all">${R.allIn}</button><button class="gbtn" data-a="redep" hidden>${R.redep}</button></div>
+      <p class="gstatus"></p><div class="meme" aria-live="polite"></div><div class="rlog"></div><p class="fake">${R.fake}</p></div></div></div>`;
+  const G = root.querySelector('.gtable');
+  const upd = () => { G.querySelector('#rBal').textContent = bal; G.querySelector('#rStake').textContent = stake;
+    G.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.st === stake));
+    G.querySelectorAll('[data-b]').forEach(b => b.setAttribute('aria-pressed', betOn === b.dataset.b));
+    G.querySelector('[data-a="redep"]').hidden = bal >= 10; G.querySelector('.rlog').innerHTML = log.slice(-14).map(n => `<span class="${n === 0 ? 'z' : REDS.has(n) ? 'r' : ''}">${n}</span>`).join(''); store.set(bal); };
+  const wins = (n, b) => b === 'red' ? REDS.has(n) : b === 'black' ? n > 0 && !REDS.has(n) : b === 'even' ? n > 0 && n % 2 === 0 : b === 'odd' ? n % 2 === 1 : b === 'low' ? n >= 1 && n <= 18 : b === 'high' ? n >= 19 : b === 'zero' ? n === 0 : b.startsWith('n') ? n === +b.slice(1) : false;
+  const mult = b => b === 'zero' || b.startsWith('n') ? 36 : 2;
+  function spin(amount){
+    if (spinning) return; const st = G.querySelector('.gstatus'), meme = G.querySelector('.meme');
+    if (!betOn){ st.textContent = R.pick; return; }
+    if (amount > bal || amount <= 0){ st.textContent = R.noMoney; G.querySelector('[data-a="redep"]').hidden = false; return; }
+    spinning = true; bal -= amount; st.textContent = ''; meme.textContent = ''; meme.className = 'meme'; upd();
+    const n = ORDER[(Math.random() * 37) | 0], k = ORDER.indexOf(n);
+    rot += 360 * 5 + ((360 - k * seg) - (rot % 360) + 360) % 360;
+    G.querySelector('#wheelRot').style.transform = `rotate(${rot}deg)`; G.querySelector('.rres').textContent = '…';
+    setTimeout(() => { spinning = false; log.push(n);
+      G.querySelector('.rres').textContent = n; G.querySelector('.rres').style.color = n === 0 ? '#7dff9a' : REDS.has(n) ? '#ff7a6a' : '#f1d88e';
+      if (wins(n, betOn)){ const m = mult(betOn); bal += amount * m; meme.textContent = (m > 2 ? pick(R.bigWin) : pick(R.win)) + ` +${amount * m}`; }
+      else { meme.textContent = pick(R.lose); meme.className = 'meme l'; }
+      say(G, pick(R.say)); upd(); }, 5300);
+  }
+  G.addEventListener('click', e => {
+    const s = e.target.closest('[data-st]'), b = e.target.closest('[data-b]'), a = e.target.closest('[data-a]');
+    if (s){ stake = +s.dataset.st; upd(); }
+    if (b){ betOn = b.dataset.b; G.querySelector('#rNum').value = ''; upd(); }
+    if (a){ if (a.dataset.a === 'spin') spin(stake);
+      if (a.dataset.a === 'all'){ say(G, R.allInSay); spin(bal); }
+      if (a.dataset.a === 'redep'){ bal += 500; say(G, R.redepSay); upd(); } }
+  });
+  G.querySelector('#rNum').addEventListener('input', e => { const v = parseInt(e.target.value, 10); if (v >= 0 && v <= 36){ betOn = 'n' + v; upd(); } });
+  upd();
+}
+})();

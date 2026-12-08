@@ -4,6 +4,7 @@
 
   Как поправить:
   · records  — пластинки: artist, title, year, note (записка Олега), c1/c2 — цвета конверта, secret:true — спрятанная
+               src — путь к mp3, например 'assets/oleg/music/take-five.mp3' (без src пластинка крутится без звука)
   · book     — записная книжка: буква → записи {name, tel, note, cross:true — номер зачёркнут}
   · album    — фотоальбом: страницы по две-три фотографии {cap — подпись, img — путь к картинке или пусто}
                Картинку можно положить в assets/oleg/ и вписать путь, например "assets/oleg/dvor-1974.webp"
@@ -16,8 +17,8 @@ ru:{
   where:'Васильевский остров · пентхаус · декабрь 1996',
   hint:'Хозяина нет, но тётя Зина разрешила посмотреть. Нажимайте на вещи.',
   welcome:['тётя Зина', 'Проходите. Только ничего не трогайте! Хотя трогайте, он всё равно не заметит.'],
-  nav:{room:'Гостиная', records:'Пластинки', book:'Записная книжка', album:'Фотоальбом', letters:'Письма', dossier:'Досье', back:'← Все двери', backShort:'←', close:'← В гостиную', lang:'EN', langHref:'oleg.en.html'},
-  tags:{records:'Пластинки', book:'Записная книжка', album:'Фотоальбом', letters:'Письма', dossier:'Досье'},
+  nav:{room:'Гостиная', records:'Пластинки', book:'Записная книжка', album:'Фотоальбом', letters:'Письма', dossier:'Досье', igry:'Игровая', back:'← Все двери', backShort:'←', close:'← В гостиную', lang:'EN', langHref:'oleg.en.html'},
+  tags:{records:'Пластинки', book:'Записная книжка', album:'Фотоальбом', letters:'Письма', dossier:'Досье', igry:'Сыграть с Олегом'},
   cards:[
     ['records', 'Пластинки', 'Синатра, когда не спится. «Кино», когда никто не видит.'],
     ['book', 'Записная книжка', 'Кому он звонит, кому нет и что пишет на полях.'],
@@ -25,7 +26,7 @@ ru:{
     ['letters', 'Письма', 'Витины треугольники с полевой почты и его собственные тетрадные листы. 1979–1981.'],
     ['dossier', 'Досье', 'Кто он такой, как говорит и чего не выносит.']
   ],
-  nowPlaying:'Сейчас играет', stop:'Снять пластинку', nothing:'Тишина. Выберите конверт.',
+  nowPlaying:'Сейчас играет', stop:'Пауза', play:'Поставить', volume:'Громкость', onDeck:'На проигрывателе', noSound:'звук скоро', nothing:'Тишина. Выберите конверт.',
   table:{h:'Ломберный стол', sub:'Зелёное сукно у окна. Здесь он раскладывает пасьянс, считает фишки и оставляет то, что не успел убрать.',
     card:['О. Л. БАРИНОВ', 'генеральный директор', 'ТОО «Балт-Импорт»', 'Морской порт · 251-30-12'], cardNote:'Визитка. Открыть досье →',
     invite:['Казино «Белые ночи»', 'встречает 1997‑й', '31 декабря · 22:00', 'наб. Лейтенанта Шмидта'], inviteHand:'Вам. О.', inviteNote:'Старты для Олега пишутся. Когда бот выйдет, они появятся здесь.',
@@ -108,7 +109,8 @@ ru:{
     phone:'Радиотелефон «Панасоник». Звонит по ночам, и он всегда берёт трубку.',
     turntable:'Проигрыватель. Пластинки ставит сам, тётю Зину к нему не подпускает.',
     portrait:'Его портрет. Говорит, что повесил ради интерьера.',
-    pouf:'Пуф и колода карт. Казино «Белые ночи» он, между прочим, выиграл в преферанс.'
+    pouf:'Пуф и колода карт. Казино «Белые ночи» он, между прочим, выиграл в преферанс.',
+    tree:'Ёлку принесла тётя Зина. Он сказал, что ему всё равно, а потом час распутывал гирлянду и не дал никому помочь.'
   }
 },
 en:{
@@ -116,15 +118,15 @@ en:{
   where:'Vasilievsky Island · penthouse · December 1996',
   hint:'The owner is out, but Aunt Zina said you can look around. Click on things.',
   welcome:['Aunt Zina', 'Come in. Just don’t touch anything! Oh, touch it, he won’t notice anyway.'],
-  nav:{room:'Living room', records:'Records', book:'Address book', album:'Photo album', dossier:'File', back:'← All doors', backShort:'←', close:'← Back to the room', lang:'RU', langHref:'oleg.html'},
-  tags:{records:'Records', book:'Address book', album:'Photo album', dossier:'File'},
+  nav:{room:'Living room', records:'Records', book:'Address book', album:'Photo album', dossier:'File', igry:'Games', back:'← All doors', backShort:'←', close:'← Back to the room', lang:'RU', langHref:'oleg.html'},
+  tags:{records:'Records', book:'Address book', album:'Photo album', dossier:'File', igry:'Play with Oleg'},
   cards:[
     ['records', 'Records', 'Sinatra when he can’t sleep. Kino when nobody’s looking.'],
     ['book', 'Address book', 'Who he calls, who he doesn’t, and what he writes in the margins.'],
     ['album', 'Photo album', 'The Stachek courtyard, Alina, Daisy and the White Nights.'],
     ['dossier', 'File', 'Who he is, how he talks and what he can’t stand.']
   ],
-  nowPlaying:'Now playing', stop:'Take the record off', nothing:'Silence. Pick a sleeve.',
+  nowPlaying:'Now playing', stop:'Pause', play:'Play', volume:'Volume', onDeck:'On the turntable', noSound:'sound coming soon', nothing:'Silence. Pick a sleeve.',
   table:{h:'The card table', sub:'Green baize by the window. He plays patience here, counts chips and leaves whatever he hasn’t put away.',
     card:['O. L. BARINOV', 'managing director', 'Balt-Import Ltd', 'Sea Port · 251-30-12'], cardNote:'Business card. Open the file →',
     invite:['White Nights casino', 'welcomes 1997', '31 December · 10 pm', 'Lieutenant Schmidt Emb.'], inviteHand:'For you. O.', inviteNote:'Oleg’s starts are being written. They will appear here when the bot is released.',
@@ -191,7 +193,8 @@ en:{
     phone:'A Panasonic cordless. It rings at night, and he always picks up.',
     turntable:'The record player. He puts the records on himself and won’t let Aunt Zina near it.',
     portrait:'His portrait. He says he hung it for the interior.',
-    pouf:'A pouffe and a deck of cards. He won the White Nights casino at preference, by the way.'
+    pouf:'A pouffe and a deck of cards. He won the White Nights casino at preference, by the way.',
+    tree:'Aunt Zina brought the tree. He said he didn’t care, then spent an hour untangling the lights and wouldn’t let anyone help.'
   }
 }
 };
