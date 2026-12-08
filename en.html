@@ -281,15 +281,17 @@ footer a{color:#d9c9a4}
 /* ================= ПЛАНШЕТ И ТЕЛЕФОН ================= */
 @media (max-width:1000px){ .cast{grid-template-columns:repeat(2,minmax(0,1fr))} .ads{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px), (max-aspect-ratio:1/1){
-  .scene{--H:min(calc(100vw * 1.08), calc(100svh - 110px), 540px); height:calc(var(--H) + 64px); min-height:0}
-  .scroller{bottom:64px}
+  /* телефон: сцена на весь экран, небо с Петропавловкой сверху, двери и герои внизу на асфальте */
+  .scene{--H:min(calc(100vw * 1.22), calc(100svh - 250px), 620px); height:100svh; min-height:560px}
+  .scroller{top:auto; bottom:100px; height:var(--H)}
   .stage{position:relative; width:auto; height:100%; aspect-ratio:16/9; left:auto; bottom:auto; margin:0 auto}
-  .scene::after{content:""; position:absolute; left:0; right:0; bottom:0; height:64px; background:#07080b}
+  .bg-img{object-position:50% 62%}
+  .scene::after{content:""; position:absolute; z-index:9; left:0; right:0; bottom:0; height:96px; pointer-events:none; background:linear-gradient(rgba(7,8,11,0), #07080b 70%)}
   .top .nav{display:none}
   .lead{top:14px}
   .lead h1{font-size:34px}
   .lead .sub{font-size:14px; margin-top:2px}
-  .hint{bottom:auto; top:calc(var(--H) - 34px); font-size:16px}
+  .hint{bottom:62px; top:auto; font-size:15px}
   .bubble{max-width:160px; font-size:14px; padding:7px 10px 9px}
   .hero[data-who="lesha"] .bubble{--bxu:.04 !important; --bo:36%}
   .hero[data-who="vitya"] .bubble{--bxu:-.09 !important; --bo:78%}
@@ -299,7 +301,7 @@ footer a{color:#d9c9a4}
   .switch button{border:0; background:none; color:#cdbb92; padding:8px 14px; border-radius:24px; font:16px/1 var(--hand); white-space:nowrap}
   .switch button[aria-pressed="true"]{background:#e7d6b0; color:#1d2a52}
   .hero .bubble{display:none}
-  .dlg{display:block; position:absolute; z-index:17; left:10px; right:10px; top:calc(var(--H) - 112px); min-height:96px; padding:10px 14px 12px;
+  .dlg{display:block; position:absolute; z-index:17; left:10px; right:10px; top:auto; bottom:76px; min-height:96px; padding:10px 14px 12px;
     background:rgba(244,236,214,.96); color:#1f2a46; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.6); border:2px solid #c9a75a;
     font:17px/1.25 var(--hand); animation:dlgIn .3s cubic-bezier(.3,1.4,.5,1)}
   .dlg[hidden]{display:none}
@@ -310,6 +312,12 @@ footer a{color:#d9c9a4}
   .scene.talking .hint{visibility:hidden}
   @keyframes dlgIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
   .plateL{font-size:clamp(6px,1.3vh,10px); width:56%} .noteL{font-size:clamp(7px,1.4vh,11px)} .plateR{font-size:clamp(6px,1.3vh,10px); letter-spacing:.05em} .tagR{font-size:clamp(6px,1.2vh,10px)}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .scene{--SH:100svh; --H:min(100svh, calc(100vw * 9 / 16))}
+  .lead{top:8px} .lead h1{font-size:30px} .lead .sub{display:none}
+  .top .nav{display:none}
+  .hint{font-size:15px}
 }
 @media (max-width:760px){
   .residents,.board{margin-top:40px}
@@ -436,9 +444,9 @@ const CONFIG = {
   },
   lamps:[{x:470, y:168, s:260, cls:'flicker'}, {x:935, y:238, s:300, cls:'soft'}, {x:972, y:420, s:150, cls:'soft'}, {x:1248, y:420, s:150, cls:'soft'}],
   people:[
-    {id:'lesha', side:'L', x:228, g:842, h:612, idle:'assets/main/lesha.webp', hover:'assets/main/lesha-hover.webp', d:'4.9s', sd:'12s', dl:'-1.3s', lean:'.9deg', bxu:-.02, bo:'56%'},
-    {id:'vitya', side:'L', x:698, g:844, h:626, idle:'assets/main/vitya.webp', hover:'assets/main/vitya-hover.webp', flip:true, d:'5.4s', sd:'14s', dl:'-3s', lean:'-1.2deg', bxu:.02, bo:'42%'},
-    {id:'oleg', side:'R', x:1368, g:846, h:668, idle:'assets/main/oleg.webp', hover:'assets/main/oleg-hover.webp', d:'5.1s', sd:'13s', dl:'-2.2s', lean:'-1deg', bxu:-.03, bo:'58%'}
+    {id:'lesha', side:'L', x:214, g:878, h:612, idle:'assets/main/lesha.webp', hover:'assets/main/lesha-hover.webp', d:'4.9s', sd:'12s', dl:'-1.3s', lean:'.9deg', bxu:-.02, bo:'56%'},
+    {id:'vitya', side:'L', x:745, g:880, h:626, idle:'assets/main/vitya.webp', hover:'assets/main/vitya-hover.webp', flip:true, d:'5.4s', sd:'14s', dl:'-3s', lean:'-1.2deg', bxu:.02, bo:'42%'},
+    {id:'oleg', side:'R', x:1408, g:882, h:668, idle:'assets/main/oleg.webp', hover:'assets/main/oleg-hover.webp', d:'5.1s', sd:'13s', dl:'-2.2s', lean:'-1deg', bxu:-.03, bo:'58%'}
   ],
   snaps:{L:465, R:1200}
 };
@@ -459,7 +467,7 @@ const T = {
       [['oleg','Прошу, мадемуазель. Дверь, как видите, открыта.']],
       [['oleg','Сударыня, вы как раз к ужину. Тётя Зина, у нас гости!']],
       [['oleg','Бот ещё в работе, но квартиру показать могу. Только Дейзи не будите.']],
-      [['oleg','Не разувайтесь. Это вам не Стачек.']]
+      [['oleg','Вытирайте ноги. Это вам не на Стачек.']]
     ],
     cast:[
       {who:'vitya', k:'проспект Стачек', h:'Виктор Громов', nick:'Витя · Шатун · Семёныч', p:'Майор убойного отдела. Афган за плечами, нарды на кухне, Найда под столом. Не врёт никогда, поэтому чаще молчит.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'В гости к Вите →', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
@@ -502,7 +510,7 @@ const T = {
       [['oleg','After you, mademoiselle. The door, as you see, is open.']],
       [['oleg','Just in time for dinner, madam. Aunt Zina, we have guests!']],
       [['oleg','The bot is still in the works, but I can show you the flat. Just don’t wake Daisy.']],
-      [['oleg','Keep your shoes on. This isn’t Stachek.']]
+      [['oleg','Wipe your feet. This isn’t Stachek.']]
     ],
     cast:[
       {who:'vitya', k:'Stachek Avenue', h:'Viktor Gromov', nick:'Vitya · Shatun · Semyonych', p:'Homicide major. Afghanistan behind him, backgammon in the kitchen, Naida under the table. Never lies, so he mostly keeps quiet.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'Visit Vitya →', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
@@ -547,14 +555,23 @@ function drawBg(){
     <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d24"/><stop offset=".3" stop-color="#121318"/><stop offset="1" stop-color="#060709"/></linearGradient>
     <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c49a6a" stop-opacity="0"/><stop offset=".7" stop-color="#c49a6a" stop-opacity=".10"/><stop offset="1" stop-color="#c49a6a" stop-opacity="0"/></linearGradient>
     <radialGradient id="gMoon"><stop offset="0" stop-color="#dfe3e8" stop-opacity=".35"/><stop offset=".3" stop-color="#9fb0c8" stop-opacity=".12"/><stop offset="1" stop-color="#9fb0c8" stop-opacity="0"/></radialGradient>
-    <linearGradient id="gPlaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4840"/><stop offset=".5" stop-color="#5f5b4f"/><stop offset="1" stop-color="#4f4b42"/></linearGradient>
-    <linearGradient id="gPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a3f"/><stop offset="1" stop-color="#1c2c25"/></linearGradient>
+    <linearGradient id="gPlaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3833"/><stop offset=".5" stop-color="#58544a"/><stop offset="1" stop-color="#4a463e"/></linearGradient>
+    <linearGradient id="gPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34483f"/><stop offset="1" stop-color="#1e2b25"/></linearGradient>
     <linearGradient id="gDerm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset=".55" stop-color="#40211a"/><stop offset="1" stop-color="#2a1510"/></linearGradient>
     <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170c"/><stop offset=".5" stop-color="#4b2b16"/><stop offset="1" stop-color="#2a170c"/></linearGradient>
     <linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a351b"/><stop offset="1" stop-color="#3a210f"/></linearGradient>
-    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2925"/><stop offset=".5" stop-color="#3a352f"/><stop offset="1" stop-color="#25221e"/></linearGradient>
+    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3631"/><stop offset=".5" stop-color="#4d463e"/><stop offset="1" stop-color="#332f2a"/></linearGradient>
     <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d891"/><stop offset=".5" stop-color="#b88f3a"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient>
     <radialGradient id="gCone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd79a" stop-opacity=".28"/><stop offset=".6" stop-color="#ffc070" stop-opacity=".06"/><stop offset="1" stop-color="#ffc070" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <linearGradient id="gFadeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="mWallLv" maskUnits="userSpaceOnUse" x="440" y="30" width="440" height="800"><rect x="450" y="40" width="420" height="790" fill="url(#gFadeV)"/></mask>
+    <mask id="mWallLh" maskUnits="userSpaceOnUse" x="440" y="30" width="440" height="800"><rect x="450" y="40" width="420" height="790" fill="url(#gFadeH)"/></mask>
+    <mask id="mWallRv" maskUnits="userSpaceOnUse" x="900" y="30" width="440" height="800"><rect x="910" y="40" width="420" height="790" fill="url(#gFadeV)"/></mask>
+    <mask id="mWallRh" maskUnits="userSpaceOnUse" x="900" y="30" width="440" height="800"><rect x="910" y="40" width="420" height="790" fill="url(#gFadeH)"/></mask>
+    <clipPath id="cDoorL"><rect x="545" y="215" width="230" height="597"/></clipPath>
+    <radialGradient id="gWarmL" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#ffcf87" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gWarmR" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffcf87" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
     <filter id="fBlur8"><feGaussianBlur stdDeviation="8"/></filter>
     <filter id="fBlur3"><feGaussianBlur stdDeviation="3"/></filter>
     <filter id="fRough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
@@ -606,51 +623,68 @@ function drawBg(){
   // тени стен на асфальте
   const sh = S('g', {fill:'#000', filter:'url(#fBlur8)'}, PG);
   [[510,818,230,14,.7],[1150,818,230,14,.7],[925,816,40,8,.6]].forEach(([cx, cy, rx, ry, o]) => S('ellipse', {cx, cy, rx, ry, opacity:o}, sh));
-  /* --- фрагмент стены Громова: облезлая сталинка, коричнево-зелёная покраска --- */
+  /* --- стена Громова: парадная сталинки. Верх и края тают в ночи, дверь стоит на бетонном крыльце --- */
   const L = S('g', {transform:'translate(-150 0)'}, PG);
-  const lw = 'M470 812 L470 160 L492 150 L520 158 L560 140 L610 152 L650 132 L700 150 L742 138 L790 156 L828 146 L850 162 L850 812 Z';
-  S('path', {d:lw, fill:'url(#gPlaster)'}, L);
-  S('path', {d:'M470 812 L470 560 L850 560 L850 812 Z', fill:'url(#gPaint)'}, L);
-  S('path', {d:'M470 560 L850 560', stroke:'#7a2d22', 'stroke-width':5}, L);
-  S('path', {d:lw, fill:'#000', filter:'url(#fRough)', opacity:.9}, L);
-  [[492,300,30,14],[805,420,24,18],[800,240,18,10],[500,650,26,14],[820,700,20,26]].forEach(([cx, cy, rx, ry]) => S('ellipse', {cx, cy, rx, ry, fill:'#3a372f', opacity:.8}, L));
-  S('path', {d:'M820 300 l-14 30 l8 22 l-10 26 M500 400 l12 20 l-4 18', stroke:'#2b2923', 'stroke-width':1.6, fill:'none'}, L);
-  S('text', {x:478, y:532, 'font-family':'Caveat, cursive', 'font-size':22, fill:'#b8ad8e', opacity:.55, transform:'rotate(-6 478 532)'}, L).textContent = 'Зенит — чемпион';
-  // кронштейн и лампочка
-  S('path', {d:'M660 150 L660 168', stroke:'#151515', 'stroke-width':3}, L);
-  S('circle', {cx:660, cy:176, r:9, fill:'#ffe2a8'}, L);
-  S('path', {d:'M651 176 a9 9 0 0 1 18 0 L666 166 L654 166 Z', fill:'#2a2a2a'}, L);
-  S('path', {d:'M560 215 L660 180 L760 215 Z', fill:'url(#gCone)'}, L);
-  // коробка и дверь (дерматин с гвоздиками)
-  S('rect', {x:530, y:202, width:260, height:612, fill:'#1d1a16'}, L);
+  const LF = S('g', {mask:'url(#mWallLh)'}, S('g', {mask:'url(#mWallLv)'}, L));
+  S('rect', {x:450, y:40, width:420, height:772, fill:'url(#gPlaster)'}, LF);
+  S('rect', {x:450, y:575, width:420, height:237, fill:'url(#gPaint)'}, LF);
+  S('rect', {x:450, y:571, width:420, height:4, fill:'#5b2a22', opacity:.8}, LF);
+  S('rect', {x:450, y:40, width:420, height:772, fill:'#000', filter:'url(#fRough)', opacity:.75}, LF);
+  [[500,330,26,12],[825,430,20,14],[815,250,16,9],[505,680,22,12]].forEach(([cx, cy, rx, ry]) => S('ellipse', {cx, cy, rx, ry, fill:'#2c2a25', opacity:.7}, LF));
+  S('path', {d:'M822 300 l-12 26 l7 20 l-9 24 M505 410 l10 18 l-3 16', stroke:'#24221d', 'stroke-width':1.4, fill:'none'}, LF);
+  // окно лестничной клетки над козырьком
+  S('rect', {x:610, y:60, width:100, height:70, fill:'#1a1813'}, LF);
+  S('rect', {x:614, y:64, width:92, height:62, fill:'#e2b768', opacity:.35}, LF);
+  S('path', {d:'M660 64 L660 126 M614 95 L706 95', stroke:'#1a1813', 'stroke-width':4}, LF);
+  S('rect', {x:450, y:40, width:420, height:772, fill:'url(#gWarmL)'}, LF);
+  S('text', {x:478, y:548, 'font-family':'Caveat, cursive', 'font-size':22, fill:'#a89f84', opacity:.45, transform:'rotate(-6 478 548)'}, LF).textContent = 'Зенит — чемпион';
+  // бетонный козырёк и лампочка над ним
+  S('path', {d:'M512 186 L808 186 L800 200 L520 200 Z', fill:'#3c3a35'}, L);
+  S('rect', {x:520, y:200, width:280, height:6, fill:'#000', opacity:.45}, L);
+  S('path', {d:'M660 150 L660 160', stroke:'#151515', 'stroke-width':3}, L);
+  S('circle', {cx:660, cy:168, r:8, fill:'#ffe2a8'}, L);
+  S('path', {d:'M652 168 a8 8 0 0 1 16 0 L665 159 L655 159 Z', fill:'#2a2a2a'}, L);
+  // наличник, коробка и дверь (дерматин с гвоздиками)
+  S('rect', {x:522, y:206, width:276, height:608, fill:'#2b2924'}, L);
+  S('rect', {x:530, y:206, width:260, height:608, fill:'#1d1a16'}, L);
   S('rect', {x:545, y:215, width:230, height:597, fill:'url(#gDerm)'}, L);
   const studs = S('g', {fill:'#c9a46a', opacity:.75}, L);
   for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++){ const sx = 572 + c * 58 + (r % 2 ? 29 : 0), sy = 250 + r * 64; if (sx < 760) S('circle', {cx:sx, cy:sy, r:2.4}, studs); }
-  const quilt = S('g', {stroke:'#2a1510', 'stroke-width':1.2, opacity:.6, fill:'none'}, L);
+  const quilt = S('g', {stroke:'#2a1510', 'stroke-width':1.2, opacity:.6, fill:'none', 'clip-path':'url(#cDoorL)'}, L);
   for (let k = -6; k < 12; k++){ S('path', {d:`M${545 + k * 58} 215 l230 ${230 * 64 / 58}`}, quilt); S('path', {d:`M${545 + k * 58} 215 l-230 ${230 * 64 / 58}`}, quilt); }
   S('rect', {x:545, y:215, width:230, height:597, fill:'none', stroke:'#120a07', 'stroke-width':6}, L);
-  S('rect', {x:540, y:212, width:240, height:603, fill:'none', stroke:'#000', 'stroke-width':3, opacity:.5}, L);
   S('circle', {cx:660, cy:300, r:5, fill:'#9aa0a6'}, L);
   S('rect', {x:742, y:530, width:12, height:30, rx:3, fill:'#8f9498'}, L);
   S('rect', {x:744, y:574, width:8, height:16, rx:2, fill:'#5c6064'}, L);
-  S('rect', {x:798, y:420, width:24, height:30, rx:3, fill:'#c8c2b0'}, L);
-  S('circle', {cx:810, cy:435, r:6, fill:'#1d1a16'}, L);
-  S('rect', {x:560, y:800, width:200, height:14, fill:'#2c2c28'}, L);
+  S('rect', {x:806, y:420, width:22, height:28, rx:3, fill:'#b8b2a0'}, L);
+  S('circle', {cx:817, cy:434, r:5, fill:'#1d1a16'}, L);
+  // крыльцо: две бетонные ступени
+  S('path', {d:'M512 812 L808 812 L826 828 L494 828 Z', fill:'#4a4740'}, L);
+  S('rect', {x:494, y:828, width:332, height:12, fill:'#2a2824'}, L);
+  S('path', {d:'M494 840 L826 840 L836 856 L484 856 Z', fill:'#3e3c36'}, L);
+  S('rect', {x:484, y:856, width:352, height:12, fill:'#22211d'}, L);
+  S('rect', {x:540, y:812, width:240, height:3, fill:'#000', opacity:.5}, L);
+  S('path', {d:'M520 832 l40 4 M700 848 l30 3', stroke:'#2a2824', 'stroke-width':1.5}, L);
 
-  /* --- фрагмент стены Баринова: евроремонт, камень, дубовая дверь, латунь --- */
+  /* --- стена Баринова: гранитный портал дома с евроремонтом, дубовая дверь, мраморные ступени --- */
   const R = S('g', {transform:'translate(30 0)'}, PG);
-  S('rect', {x:930, y:150, width:380, height:662, fill:'url(#gStone)'}, R);
-  S('rect', {x:930, y:150, width:380, height:16, fill:'#4a4339'}, R);
-  S('rect', {x:924, y:142, width:392, height:10, fill:'#5c5345'}, R);
-  const veins = S('g', {stroke:'#4c463c', 'stroke-width':1.2, fill:'none', opacity:.6}, R);
-  ['M940 260 q40 30 20 80 t30 90','M1290 210 q-30 50 -10 90 t-20 120','M960 600 q50 -20 70 30','M1250 640 q-40 30 -20 80'].forEach(d => S('path', {d}, veins));
-  S('rect', {x:930, y:150, width:380, height:662, fill:'#000', filter:'url(#fRough)', opacity:.35}, R);
+  const RF = S('g', {mask:'url(#mWallRh)'}, S('g', {mask:'url(#mWallRv)'}, R));
+  S('rect', {x:910, y:40, width:420, height:772, fill:'url(#gStone)'}, RF);
+  [120, 260, 400, 540, 680].forEach(y => S('path', {d:`M910 ${y} L1330 ${y}`, stroke:'#1c1a17', 'stroke-width':2, opacity:.7}, RF));
+  const veins = S('g', {stroke:'#4c463c', 'stroke-width':1.2, fill:'none', opacity:.5}, RF);
+  ['M940 290 q40 30 20 80 t30 90','M1300 210 q-30 50 -10 90 t-20 120','M950 600 q50 -20 70 30','M1290 640 q-40 30 -20 80'].forEach(d => S('path', {d}, veins));
+  S('rect', {x:910, y:40, width:420, height:772, fill:'#000', filter:'url(#fRough)', opacity:.3}, RF);
+  S('rect', {x:910, y:40, width:420, height:772, fill:'url(#gWarmR)'}, RF);
   // бра
   [982, 1258].forEach(cx => {
     S('rect', {x:cx - 4, y:400, width:8, height:30, fill:'url(#gBrass)'}, R);
     S('path', {d:`M${cx - 14} 404 L${cx + 14} 404 L${cx + 9} 432 L${cx - 9} 432 Z`, fill:'#f5d9a0', opacity:.9}, R);
   });
-  S('rect', {x:990, y:200, width:260, height:614, fill:'#140c06'}, R);
+  // портал с латунной полосой
+  S('rect', {x:976, y:176, width:288, height:26, fill:'#2b2723'}, R);
+  S('rect', {x:976, y:198, width:288, height:3, fill:'url(#gBrass)'}, R);
+  S('rect', {x:982, y:201, width:276, height:613, fill:'#1f1b17'}, R);
+  S('rect', {x:990, y:205, width:260, height:609, fill:'#140c06'}, R);
   S('rect', {x:1005, y:215, width:230, height:597, fill:'url(#gWood)'}, R);
   S('path', {d:'M1120 215 L1120 812', stroke:'#1a0f07', 'stroke-width':3}, R);
   [[1018,232],[1133,232]].forEach(([px, py]) => {
@@ -660,13 +694,21 @@ function drawBg(){
   S('rect', {x:1104, y:470, width:8, height:70, rx:4, fill:'url(#gBrass)'}, R);
   S('rect', {x:1128, y:470, width:8, height:70, rx:4, fill:'url(#gBrass)'}, R);
   S('rect', {x:1005, y:215, width:230, height:597, fill:'none', stroke:'#0c0703', 'stroke-width':5}, R);
-  S('rect', {x:1262, y:470, width:28, height:44, rx:3, fill:'#1d1d1f', stroke:'#555', 'stroke-width':1.5}, R);
-  S('circle', {cx:1276, cy:484, r:5, fill:'#2c3a4a'}, R);
-  S('circle', {cx:1284, cy:476, r:2, fill:'#d33', class:'blink'}, R);
-  S('rect', {x:1215, y:160, width:40, height:20, rx:3, fill:'#222'}, R);
-  S('rect', {x:1250, y:165, width:12, height:10, fill:'#111'}, R);
-  S('rect', {x:1020, y:800, width:200, height:14, fill:'#5a1a1a'}, R);
-  S('rect', {x:1020, y:800, width:200, height:3, fill:'#c9a75a', opacity:.6}, R);
+  S('rect', {x:1268, y:470, width:28, height:44, rx:3, fill:'#1d1d1f', stroke:'#555', 'stroke-width':1.5}, R);
+  S('circle', {cx:1282, cy:484, r:5, fill:'#2c3a4a'}, R);
+  S('circle', {cx:1290, cy:476, r:2, fill:'#d33', class:'blink'}, R);
+  S('rect', {x:1225, y:150, width:40, height:20, rx:3, fill:'#222'}, R);
+  S('rect', {x:1260, y:155, width:12, height:10, fill:'#111'}, R);
+  // мраморные ступени с ковровой дорожкой
+  S('path', {d:'M982 812 L1258 812 L1276 828 L964 828 Z', fill:'#6a6359'}, R);
+  S('rect', {x:964, y:828, width:312, height:12, fill:'#3a352f'}, R);
+  S('path', {d:'M964 840 L1276 840 L1286 856 L954 856 Z', fill:'#5c564d'}, R);
+  S('rect', {x:954, y:856, width:332, height:12, fill:'#2f2b26'}, R);
+  S('path', {d:'M1050 812 L1190 812 L1196 828 L1044 828 Z', fill:'#5a1a1a'}, R);
+  S('rect', {x:1044, y:828, width:152, height:12, fill:'#3c0f10'}, R);
+  S('path', {d:'M1044 840 L1196 840 L1202 856 L1038 856 Z', fill:'#5a1a1a'}, R);
+  S('rect', {x:1038, y:856, width:164, height:12, fill:'#3c0f10'}, R);
+  S('path', {d:'M1044 828 L1196 828 M1038 856 L1202 856', stroke:'#c9a75a', 'stroke-width':2, opacity:.6}, R);
 
   /* --- фонарь между дверьми --- */
   const lp = S('g', {transform:'translate(35 0)'}, PG);

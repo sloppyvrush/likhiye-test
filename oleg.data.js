@@ -13,7 +13,7 @@
 window.OLEG = {
 ru:{
   title:'Квартира Баринова',
-  where:'Васильевский остров · пентхаус · октябрь 1996',
+  where:'Васильевский остров · пентхаус · декабрь 1996',
   hint:'Хозяина нет, но тётя Зина разрешила посмотреть. Нажимайте на вещи.',
   welcome:['тётя Зина', 'Проходите. Только ничего не трогайте! Хотя трогайте, он всё равно не заметит.'],
   nav:{room:'Гостиная', records:'Пластинки', book:'Записная книжка', album:'Фотоальбом', letters:'Письма', dossier:'Досье', back:'← Все двери', backShort:'←', close:'← В гостиную', lang:'EN', langHref:'oleg.en.html'},
@@ -25,7 +25,14 @@ ru:{
     ['letters', 'Письма', 'Витины треугольники с полевой почты и его собственные тетрадные листы. 1979–1981.'],
     ['dossier', 'Досье', 'Кто он такой, как говорит и чего не выносит.']
   ],
-  nowPlaying:'Сейчас играет',
+  nowPlaying:'Сейчас играет', stop:'Снять пластинку', nothing:'Тишина. Выберите конверт.',
+  table:{h:'Ломберный стол', sub:'Зелёное сукно у окна. Здесь он раскладывает пасьянс, считает фишки и оставляет то, что не успел убрать.',
+    card:['О. Л. БАРИНОВ', 'генеральный директор', 'ТОО «Балт-Импорт»', 'Морской порт · 251-30-12'], cardNote:'Визитка. Открыть досье →',
+    invite:['Казино «Белые ночи»', 'встречает 1997‑й', '31 декабря · 22:00', 'наб. Лейтенанта Шмидта'], inviteHand:'Вам. О.', inviteNote:'Старты для Олега пишутся. Когда бот выйдет, они появятся здесь.',
+    bundle:'Витька, 79–81', bundleNote:'Пачка писем под шнурком →',
+    pulya:['ПУЛЯ', 'Барин', 'Шмидт', '«Х»'], pulyaNote:'Пуля той самой ночи. По ней «Белые ночи» и перешли к нему. Подробности только анекдотом.',
+    chipsNote:'Фишки «Белых ночей». Одна всегда в кармане: катает по костяшкам, когда думает.',
+    zina:'Олежа! Суп в холодильнике. Пальто НА ВЕШАЛКУ. Собаку я выгуляла. З. П.', zinaNote:'Тётя Зина пишет на обороте квитанций. Других записок она не признаёт.'},
   recordsH:'Пластинки', recordsSub:'Джаз на виниле, в алфавитном беспорядке. Нажмите на конверт, чтобы поставить.',
   play:'Поставить', playing:'Играет',
   records:[
@@ -106,7 +113,7 @@ ru:{
 },
 en:{
   title:'Barinov’s flat',
-  where:'Vasilievsky Island · penthouse · October 1996',
+  where:'Vasilievsky Island · penthouse · December 1996',
   hint:'The owner is out, but Aunt Zina said you can look around. Click on things.',
   welcome:['Aunt Zina', 'Come in. Just don’t touch anything! Oh, touch it, he won’t notice anyway.'],
   nav:{room:'Living room', records:'Records', book:'Address book', album:'Photo album', dossier:'File', back:'← All doors', backShort:'←', close:'← Back to the room', lang:'RU', langHref:'oleg.html'},
@@ -117,7 +124,14 @@ en:{
     ['album', 'Photo album', 'The Stachek courtyard, Alina, Daisy and the White Nights.'],
     ['dossier', 'File', 'Who he is, how he talks and what he can’t stand.']
   ],
-  nowPlaying:'Now playing',
+  nowPlaying:'Now playing', stop:'Take the record off', nothing:'Silence. Pick a sleeve.',
+  table:{h:'The card table', sub:'Green baize by the window. He plays patience here, counts chips and leaves whatever he hasn’t put away.',
+    card:['O. L. BARINOV', 'managing director', 'Balt-Import Ltd', 'Sea Port · 251-30-12'], cardNote:'Business card. Open the file →',
+    invite:['White Nights casino', 'welcomes 1997', '31 December · 10 pm', 'Lieutenant Schmidt Emb.'], inviteHand:'For you. O.', inviteNote:'Oleg’s starts are being written. They will appear here when the bot is released.',
+    bundle:'Vitka, 79–81', bundleNote:'A bundle of letters →',
+    pulya:['SCORE', 'Barin', 'Schmidt', '“X”'], pulyaNote:'The score sheet from that night. That is how the White Nights became his. Details only as a joke.',
+    chipsNote:'White Nights chips. One is always in his pocket: he rolls it over his knuckles when he thinks.',
+    zina:'Olezha! Soup in the fridge. Coat ON THE HANGER. I walked the dog. Z. P.', zinaNote:'Aunt Zina writes on the backs of receipts. She does not believe in any other notepaper.'},
   recordsH:'Records', recordsSub:'Jazz on vinyl, in alphabetical disorder. Click a sleeve to put it on.',
   play:'Put it on', playing:'Playing',
   records:[

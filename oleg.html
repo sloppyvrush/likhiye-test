@@ -115,29 +115,104 @@ footer a{color:#cdbf98}
 .block.intro .rooms{margin-top:26px; width:auto}
 .scene-wrap{scroll-margin-top:58px}
 
-/* пластинки */
-.shelf{padding:28px clamp(14px,3vw,34px) 34px; background:linear-gradient(#1d120b,#120a06); border:1px solid #3d2a15; box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
-.recs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 24px}
-.rec{position:relative; text-align:left; background:none; border:0; padding:0; cursor:pointer}
-.rec .sl{position:relative; aspect-ratio:1; overflow:visible}
-.rec .vinyl{position:absolute; top:3%; left:3%; width:94%; aspect-ratio:1; border-radius:50%; background:
-  radial-gradient(circle, var(--lab,#a8261f) 0 15%, #111 15.5% 17%, transparent 17.5%),
-  repeating-radial-gradient(circle, #141414 0 2px, #1d1d1d 2px 3px); box-shadow:0 4px 10px rgba(0,0,0,.5); transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
-.rec:hover .vinyl,.rec.on .vinyl{transform:translateX(22%)}
-.rec.on .vinyl{animation:spin 1.8s linear infinite}
-@keyframes spin{from{transform:translateX(22%) rotate(0)}to{transform:translateX(22%) rotate(360deg)}}
-.rec .cover{position:absolute; inset:0; z-index:1; padding:9%; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; box-shadow:0 8px 18px rgba(0,0,0,.55); background:var(--c1)}
+/* пластинки: лаковая полка, конверты стоят в ряд, нажатая уезжает на проигрыватель */
+.shelf{position:relative; padding:26px clamp(14px,3vw,34px) 22px; background:linear-gradient(#17110c,#0d0907); border:1px solid #3d2a15; box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
+.shelf-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px 24px; flex-wrap:wrap}
+.shelf-head .sub{margin:6px 0 0}
+.nowline{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:0; font:14px/1.3 var(--mono); color:#9c9070}
+.nowline b{font:700 18px/1.2 var(--serif); color:var(--brass-hi)}
+.nowline button{padding:6px 11px; border:1px solid #8a6a2c; background:#120c08; color:var(--brass-hi); font:15px/1 var(--deco); letter-spacing:.06em; cursor:pointer}
+.nowline button:hover{background:#21160b}
+.nowline button[hidden]{display:none}
+.srow{display:flex; align-items:flex-start; gap:28px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-left:8px; padding:34px 70px 6px 8px; scrollbar-width:thin; scrollbar-color:#6d4c16 transparent;
+  background:linear-gradient(90deg, transparent, rgba(241,216,142,.75) 12%, rgba(241,216,142,.75) 88%, transparent) 0 190px/100% 2px no-repeat,
+    linear-gradient(#2e2b28, #0b0b0c) 0 192px/100% 16px no-repeat,
+    linear-gradient(rgba(0,0,0,.55), transparent) 0 208px/100% 14px no-repeat}
+.rec{display:block; flex:0 0 auto; width:156px; scroll-snap-align:start; position:relative; text-align:left; background:none; border:0; padding:0; cursor:pointer; color:var(--cream)}
+.rec .sl{position:relative; display:block; width:156px; height:156px; margin-bottom:36px}
+.rec .vinyl{position:absolute; top:4px; left:4px; width:148px; height:148px; border-radius:50%; background:
+  radial-gradient(circle, #e9e1cf 0 2.5%, var(--lab,#a8261f) 3% 15%, #111 15.5% 17%, transparent 17.5%),
+  repeating-radial-gradient(circle, #141414 0 2px, #1d1d1d 2px 3px); box-shadow:0 4px 10px rgba(0,0,0,.5); transform:translateX(10%); transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
+.rec .vinyl::after{content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 30deg, transparent 0 10%, rgba(255,255,255,.13) 14%, transparent 20% 55%, rgba(255,255,255,.09) 66%, transparent 72%)}
+.rec:hover .vinyl{transform:translateX(24%)}
+.rec.on .vinyl{transform:translateX(44%); animation:spin 1.8s linear infinite}
+@keyframes spin{from{transform:translateX(44%) rotate(0)}to{transform:translateX(44%) rotate(360deg)}}
+.rec .cover{position:absolute; inset:0; z-index:1; padding:9%; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; box-shadow:0 8px 18px rgba(0,0,0,.55); background:var(--c1); transition:outline-color .3s}
 .rec .cover::before{content:""; position:absolute; inset:0; background:var(--art)}
-.rec .cover .lb{position:relative; margin:0 -9% -9%; padding:8% 9% 9%; background:linear-gradient(transparent, var(--c1) 30%)}
-.rec .cover span{position:relative; font:400 clamp(12px,1.1vw,15px)/1.1 var(--deco); letter-spacing:.06em; color:var(--c2); text-transform:uppercase}
-.rec .cover strong{position:relative; display:block; margin-top:4px; font:700 clamp(15px,1.5vw,21px)/1.05 var(--serif); color:var(--c2)}
-.rec .meta{margin-top:10px; font:13px var(--mono); color:#9c9070; letter-spacing:.05em}
-.rec .note{margin-top:4px; font:21px/1.1 var(--hand); color:#e9dbb8}
-.rec .badge{position:absolute; z-index:2; right:-8px; top:-8px; padding:3px 8px; background:var(--brass); color:#1a1006; font:700 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; opacity:0; transition:.3s}
+.rec .cover .lb{position:relative; display:block; margin:0 -9% -9%; padding:8% 9% 9%; background:linear-gradient(transparent, var(--c1) 30%)}
+.rec .cover span{position:relative; display:block; font:400 13px/1.1 var(--deco); letter-spacing:.06em; color:var(--c2); text-transform:uppercase}
+.rec .cover strong{position:relative; display:block; margin-top:4px; font:700 17px/1.05 var(--serif); color:var(--c2)}
+.rec.on .cover{outline:3px solid var(--brass-hi); outline-offset:3px}
+.rec .meta{display:block; font:13px var(--mono); color:#9c9070; letter-spacing:.05em}
+.rec .note{display:block; margin-top:4px; font:20px/1.1 var(--hand); color:#e9dbb8}
+.rec .badge{position:absolute; z-index:2; right:-8px; top:-10px; padding:3px 8px; background:var(--brass); color:#1a1006; font:700 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; opacity:0; transition:.3s}
 .rec.on .badge{opacity:1}
 .rec.secret .cover{filter:grayscale(.2)}
 .rec.secret .sl::after{content:"НЕ ТРОГАТЬ"; position:absolute; z-index:2; left:8%; top:10%; padding:2px 6px; font:700 11px var(--mono); letter-spacing:.1em; color:#c22a22; border:2px solid #c22a22; transform:rotate(-10deg); background:rgba(255,255,255,.85)}
 html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
+
+/* ломберный стол: вещи Олега вместо Витиных ксив */
+.baize{position:relative; height:clamp(440px, 44vw, 560px); border-radius:16px; border:16px solid #2a170c;
+  background:radial-gradient(ellipse at 45% 38%, rgba(255,255,255,.08), transparent 62%), repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px), #1b5536;
+  box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 80px rgba(0,0,0,.6), 0 0 0 2px #120a05, 0 26px 46px rgba(0,0,0,.55)}
+.baize::before{content:""; position:absolute; inset:14px; border:1px solid rgba(241,216,142,.3); border-radius:6px; pointer-events:none}
+.baize .fan{position:absolute; left:36%; top:52%; width:15%; pointer-events:none; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.ti{position:absolute; z-index:1; container-type:inline-size; border:0; padding:0; background:none; color:inherit; text-align:left; cursor:pointer; transform:rotate(var(--r,0deg)); transition:transform .25s, filter .25s; filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.ti:hover,.ti:focus-visible{z-index:3; transform:rotate(var(--r,0deg)) translateY(-6px) scale(1.03); filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.ti .face{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:100%}
+.vcard{left:6%; top:11%; width:30%; aspect-ratio:1.75; --r:-6deg}
+.vcard .face{gap:2.4cqw; background:#f6efdc; color:#2a2016; border-radius:1.4cqw; box-shadow:inset 0 0 0 1px rgba(90,61,16,.25)}
+.vcard b{font:400 9cqw/1 var(--deco); letter-spacing:.14em; color:#1d1712}
+.vcard .rl{display:block; width:44%; height:1px; background:#b88f3a}
+.vcard i{font:italic 500 6.4cqw/1 var(--serif); color:#5a5144}
+.vcard em{font:normal 700 7cqw/1 var(--serif); color:#5a3d10}
+.vcard small{font:4.6cqw/1 var(--mono); letter-spacing:.06em; color:#6a5a3a}
+.invite{left:41%; top:7%; width:22%; aspect-ratio:.72; --r:4deg}
+.invite .face{gap:3.4cqw; padding:12cqw 8cqw; background:linear-gradient(160deg,#1c1c1e,#0a0a0b); color:var(--brass-hi); box-shadow:inset 0 0 0 2.5cqw #0a0a0b, inset 0 0 0 3.2cqw #c9a24c, inset 0 0 0 5cqw #0a0a0b, inset 0 0 0 5.5cqw rgba(201,162,76,.6)}
+.invite .sun{width:34cqw; height:17cqw; background:repeating-conic-gradient(from -90deg at 50% 100%, #c9a24c 0 4deg, transparent 4deg 12deg); -webkit-mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%); mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%)}
+.invite i{font:italic 500 8cqw/1.1 var(--serif); color:var(--cream)}
+.invite b{font:400 10cqw/1.05 var(--deco); letter-spacing:.04em; white-space:nowrap}
+.invite .rl{display:block; width:50%; height:1px; background:#c9a24c}
+.invite em{font:normal 700 8cqw/1 var(--serif); color:var(--cream)}
+.invite small{font:5.4cqw/1.2 var(--mono); color:#cdbf98}
+.invite .hand{position:absolute; right:10cqw; bottom:7cqw; font:700 11cqw/1 var(--hand); color:#9fb6ff; transform:rotate(-8deg)}
+.ltrs{right:6%; top:12%; width:23%; aspect-ratio:1.35; --r:9deg}
+.ltrs .pp{position:absolute; inset:0; background:#efe5c9; box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.ltrs .pp:nth-child(1){transform:translate(-5%,-7%) rotate(-5deg); background:#e2d6b6}
+.ltrs .pp:nth-child(2){transform:translate(4%,4%) rotate(4deg); background:#fbfaf4; background-image:linear-gradient(rgba(70,110,190,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,190,.22) 1px, transparent 1px); background-size:7cqw 7cqw}
+.ltrs .pp:nth-child(3){background:linear-gradient(to top right, transparent 49.3%, rgba(90,80,60,.4) 50%, transparent 50.7%), linear-gradient(to top left, transparent 49.3%, rgba(90,80,60,.4) 50%, transparent 50.7%) 0 0/100% 60% no-repeat, #efe5c9}
+.ltrs .tw{position:absolute; background:#b9a37a; box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.ltrs .tw.h{left:-6%; right:-6%; top:54%; height:1.6cqw}
+.ltrs .tw.v{top:-8%; bottom:-8%; left:38%; width:1.6cqw}
+.ltrs .lbl{position:absolute; left:30%; top:44%; padding:2cqw 4cqw 2.4cqw; background:#f4ead2; color:#1f2f6b; font:700 9cqw/1 var(--hand); transform:rotate(-7deg); box-shadow:0 2px 4px rgba(0,0,0,.35); white-space:nowrap}
+.pulya{left:7%; bottom:8%; width:25%; aspect-ratio:1.1; --r:3deg}
+.pulya svg{display:block; width:100%; height:100%}
+.chips{left:40%; bottom:9%; width:14%; aspect-ratio:1.2; --r:0deg}
+.chips svg{display:block; width:100%; height:100%}
+.zinan{right:7%; bottom:8%; width:25%; --r:-5deg}
+.zinan .face{display:block; padding:9cqw 8cqw 10cqw; text-align:left; background:#ece7da; color:#22357a; box-shadow:inset 0 9cqw 0 #e2dccb; clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,88% 94%,82% 100%,76% 94%,70% 100%,64% 94%,58% 100%,52% 94%,46% 100%,40% 94%,34% 100%,28% 94%,22% 100%,16% 94%,10% 100%,4% 94%,0 100%)}
+.zinan .face::before{content:"КВИТАНЦИЯ № 0417"; position:absolute; left:8cqw; top:2.6cqw; font:4.6cqw/1 var(--mono); letter-spacing:.1em; color:#8a8270}
+html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
+.zinan span{font:700 10cqw/1.1 var(--hand)}
+.baize.nolt .zinan{top:14%; bottom:auto; --r:6deg}
+.tnote{position:absolute; z-index:4; left:50%; bottom:5%; width:min(520px, 86%); margin:0; padding:10px 16px 12px; background:#120c08; border:1px solid #8a6a2c; color:var(--cream); font:italic 500 17px/1.35 var(--serif); text-align:center;
+  transform:translate(-50%, 10px); opacity:0; transition:.3s; pointer-events:none; box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.tnote.on{opacity:1; transform:translate(-50%,0)}
+
+/* вкладки: каждая вещь открывает свою страницу, как у Вити */
+.page{display:none} .page.on{display:block}
+.page:not([data-route="room"]) .block{margin-top:34px}
+.back{display:inline-block; margin:0 0 18px; padding:7px 13px 8px; border:1px solid #8a6a2c; background:#120c08; color:var(--brass-hi); font:400 17px/1 var(--deco); letter-spacing:.06em; text-decoration:none}
+.back:hover{background:#21160b}
+.nav-tg{display:none; align-items:center; gap:10px; margin-right:auto; padding:7px 12px 7px 10px; border:1px solid rgba(201,162,76,.45); border-radius:2px; background:rgba(0,0,0,.25); color:var(--cream); font:17px/1 var(--deco); letter-spacing:.04em; cursor:pointer}
+.nav-tg .nb{display:grid; gap:4px; width:18px}
+.nav-tg .nb i{display:block; height:2px; border-radius:1px; background:var(--brass-hi); transition:transform .25s, opacity .2s}
+.nav-tg .caret{width:0; height:0; margin-top:3px; border:5px solid transparent; border-top-color:currentColor; border-bottom:0; opacity:.75; transition:transform .25s}
+.bar.open .nav-tg .caret{transform:rotate(180deg)}
+.bar.open .nav-tg .nb i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.bar.open .nav-tg .nb i:nth-child(2){opacity:0}
+.bar.open .nav-tg .nb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@keyframes navDrop{from{opacity:0; transform:translateY(-8px)}}
 
 /* записная книжка */
 .book{display:grid; grid-template-columns:auto 1fr; max-width:900px; margin:0 auto; padding:16px; background:linear-gradient(135deg,#4a2414,#2a120a); border-radius:6px; box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 0 0 2px #6b3a1e}
@@ -145,8 +220,8 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
 .book .tabs button{width:44px; padding:8px 0; border:0; border-radius:6px 0 0 6px; background:#d8c7a0; color:#3a2a15; font:700 18px var(--serif); cursor:pointer; box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.4)}
 .book .tabs button:nth-child(odd){background:#cdb98e}
 .book .tabs button[aria-selected="true"]{background:#f6eedb; color:#7a1c22; box-shadow:none; transform:translateX(3px)}
-.book .page{min-height:420px; padding:26px clamp(18px,4vw,44px) 30px; background:#f6eedb repeating-linear-gradient(transparent 0 33px, rgba(43,74,139,.18) 33px 34px); color:var(--ink); border-radius:0 4px 4px 0; position:relative}
-.book .page::before{content:""; position:absolute; left:clamp(10px,3vw,30px); top:0; bottom:0; width:1px; background:rgba(168,38,31,.35)}
+.book .bpage{min-height:420px; padding:26px clamp(18px,4vw,44px) 30px; background:#f6eedb repeating-linear-gradient(transparent 0 33px, rgba(43,74,139,.18) 33px 34px); color:var(--ink); border-radius:0 4px 4px 0; position:relative}
+.book .bpage::before{content:""; position:absolute; left:clamp(10px,3vw,30px); top:0; bottom:0; width:1px; background:rgba(168,38,31,.35)}
 .book .letter{font:400 48px/1 var(--deco); color:#7a1c22}
 .entry{margin-top:16px}
 .entry .n{font:700 30px/1.05 var(--hand); color:#1f2f6b}
@@ -231,7 +306,6 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
 @media (max-width:760px){ .bundle{grid-template-columns:1fr} .lstack{position:static; max-height:none; grid-auto-flow:column; grid-auto-columns:minmax(150px,1fr); overflow-x:auto; padding:10px} .lstack .twine{display:none} .lstack button:hover,.lstack button[aria-current="true"]{transform:translateY(-3px)} .lsheet{min-height:0} }
 @media (max-width:900px){
   .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .recs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .traits{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
@@ -242,7 +316,6 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
   .bar .long{display:none} .bar .short{display:inline}
   .pan-hint{display:block}
   .scene{max-height:none; height:min(64svh, 520px); width:auto; aspect-ratio:16/9}
-  .recs{grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 16px}
   .book{grid-template-columns:auto 1fr; padding:10px}
   .book .tabs button{width:36px; font-size:16px}
   .spread{grid-template-columns:1fr}
@@ -253,6 +326,24 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
   .cap{width:min(260px, 70vw)}
 }
 @media (max-width:420px){ .rooms{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .nav-tg{display:flex}
+  .bar nav{position:absolute; left:0; right:0; top:100%; margin:0; display:none; flex-direction:column; gap:0; padding:4px 0 10px; overflow:visible;
+    background:linear-gradient(#101c19,#0a1210); border-bottom:1px solid #3a3420; box-shadow:0 16px 28px rgba(0,0,0,.6)}
+  .bar.open nav{display:flex; animation:navDrop .22s ease}
+  .bar nav a{padding:13px max(22px, env(safe-area-inset-left)); font-size:19px; letter-spacing:.06em; border-radius:0; border-top:1px solid rgba(201,162,76,.12)}
+  .bar nav a[aria-current="page"]{box-shadow:inset 4px 0 0 var(--brass)}
+  .bar nav .long{display:inline} .bar nav .short{display:none}
+  .baize{height:auto; display:grid; grid-template-columns:1fr 1fr; gap:26px 18px; padding:26px 16px 30px; border-width:10px; align-items:center}
+  .baize .fan{display:none}
+  .ti{position:relative; left:auto; right:auto; top:auto; bottom:auto; width:100%}
+  .vcard{grid-column:1 / -1; width:78%; justify-self:center}
+  .baize.nolt .zinan{top:auto}
+  .ltrs{width:86%; justify-self:center}
+  .chips{width:60%; justify-self:center}
+  .tnote{position:fixed; bottom:calc(14px + env(safe-area-inset-bottom)); width:calc(100% - 28px)}
+  .srow{gap:20px; padding-right:40px}
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
 </style>
 </head>
@@ -260,11 +351,13 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
 
 <header class="bar">
   <a class="brand" href="index.html" id="brand">Лихие</a>
+  <button class="nav-tg" type="button" id="navTg" aria-expanded="false" aria-controls="nav"><span class="nb" aria-hidden="true"><i></i><i></i><i></i></span><span class="cur" id="navCur"></span><span class="caret" aria-hidden="true"></span></button>
   <nav aria-label="Комнаты" id="nav"></nav>
   <a class="sw" href="index.html" id="backSw"><span class="long"></span><span class="short"></span></a>
   <a class="sw" href="oleg.en.html" id="langSw"></a>
 </header>
 
+<main class="page" data-route="room">
 <div class="scene-wrap" id="sceneWrap">
  <div class="scene" id="scene">
   <svg viewBox="0 0 1600 900" id="room" role="img" aria-label="Гостиная Олега Баринова">
@@ -279,7 +372,8 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
       <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0a10"/><stop offset=".3" stop-color="#5a1420"/><stop offset=".55" stop-color="#3a0d15"/><stop offset=".8" stop-color="#62192a"/><stop offset="1" stop-color="#2a0a10"/></linearGradient>
       <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e110a"/><stop offset="1" stop-color="#3a2214"/></linearGradient>
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-      <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a62"/><stop offset="1" stop-color="#8f6a3e"/></linearGradient>
+      <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2a56b"/><stop offset=".55" stop-color="#b88a52"/><stop offset="1" stop-color="#8f6a3e"/></linearGradient>
+      <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2e1a"/><stop offset=".5" stop-color="#3a2213"/><stop offset="1" stop-color="#24140a"/></linearGradient>
       <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd690" stop-opacity=".8"/><stop offset=".35" stop-color="#ffbf66" stop-opacity=".22"/><stop offset="1" stop-color="#ffbf66" stop-opacity="0"/></radialGradient>
       <radialGradient id="greenGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9ffb0" stop-opacity=".55"/><stop offset=".4" stop-color="#ffd690" stop-opacity=".18"/><stop offset="1" stop-color="#ffd690" stop-opacity="0"/></radialGradient>
       <radialGradient id="moonG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e0"/><stop offset=".3" stop-color="#e8e3cf" stop-opacity=".6"/><stop offset="1" stop-color="#e8e3cf" stop-opacity="0"/></radialGradient>
@@ -339,6 +433,31 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
     <path d="M680 136h0" stroke="none"/>
     <g><rect x="640" y="126" width="80" height="8" rx="3" fill="url(#brassH)"/><circle class="glowb" cx="680" cy="150" r="150" fill="url(#lampGlow)" opacity=".5" pointer-events="none"/></g>
 
+    <!-- полочка под портретом: часы, одеколон, еловая ветка -->
+    <g>
+      <ellipse cx="680" cy="442" rx="100" ry="8" fill="#000" opacity=".45" filter="url(#soft3)"/>
+      <path d="M606 433h16l-16 28z M754 433h-16l16 28z" fill="#a98238"/>
+      <rect x="586" y="424" width="188" height="10" fill="#151516"/>
+      <rect x="586" y="424" width="188" height="2.5" fill="#e0bf6a"/>
+      <g>
+        <path d="M600 424v-26q0-8 18-8t18 8v26z" fill="#1b1b1c" stroke="#c9a24c" stroke-width="1.6"/>
+        <circle cx="618" cy="404" r="9.5" fill="#efe3c6" stroke="#c9a24c" stroke-width="1"/>
+        <path d="M618 404v-6.5M618 404l4.5 3" stroke="#1d1712" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g>
+        <rect x="664" y="397" width="24" height="27" rx="2" fill="#cfe3e6" opacity=".35" stroke="#e9f4f6" stroke-width="1"/>
+        <rect x="667" y="408" width="18" height="15" fill="#b8732a" opacity=".6"/>
+        <rect x="670" y="387" width="12" height="10" fill="#1b1b1c" stroke="#c9a24c" stroke-width=".8"/>
+      </g>
+      <g>
+        <path d="M752 392q-10-12-24-18M752 392q8-14 22-20M752 392q0-18 1-32M752 394q-16-2-26 6" stroke="#2c6444" stroke-width="7" stroke-dasharray="1.4 2.2" fill="none"/>
+        <path d="M752 392q-10-12-24-18M752 392q8-14 22-20M752 392q0-18 1-32" stroke="#3b2414" stroke-width="1.2" fill="none"/>
+        <circle cx="733" cy="382" r="4.2" fill="#a8261f"/><circle cx="732" cy="381" r="1.2" fill="#fff" opacity=".6"/>
+        <path d="M741 424h22l-4-32h-14z" fill="#ece6d8"/>
+        <path d="M744 398h16" stroke="#c9a24c" stroke-width="1.2"/>
+      </g>
+    </g>
+
     <!-- стеллаж с пластинками -->
     <g class="egg" data-egg="shelf" data-open="records" role="button" tabindex="0" aria-label="Стеллаж с пластинками">
       <rect x="40" y="110" width="500" height="420" fill="#000" opacity=".5" filter="url(#soft)" transform="translate(10 10)"/>
@@ -382,12 +501,7 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
     </g>
 
     <!-- торшер ар-деко -->
-    <g>
-      <path d="M565 700V300" stroke="url(#brassH)" stroke-width="5"/>
-      <ellipse cx="565" cy="702" rx="28" ry="6" fill="url(#brass)"/>
-      <path d="M535 300h60l-12-46h-36z" fill="#f1e2c0"/>
-      <circle class="glowb" cx="565" cy="290" r="220" fill="url(#lampGlow)" pointer-events="none"/>
-    </g>
+    <circle class="glowb" cx="566" cy="286" r="220" fill="url(#lampGlow)" pointer-events="none"/>
 
     <!-- пол: ёлочка в перспективе, лунный свет, ковёр -->
     <rect y="690" width="1600" height="210" fill="url(#floorG)"/>
@@ -399,13 +513,31 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
     <g id="rugDeco"></g>
     <rect y="690" width="1600" height="30" fill="#000" opacity=".45" filter="url(#soft3)"/>
 
+    <!-- торшер: латунная ножка, ступенчатое основание, абажур-ступенька -->
+    <g>
+      <ellipse cx="566" cy="716" rx="42" ry="7" fill="#000" opacity=".6" filter="url(#soft3)"/>
+      <path d="M530 715h72l-8-10h-56z" fill="#7a5a22"/>
+      <path d="M538 705h56l-6-9h-44z" fill="#c9a24c"/>
+      <path d="M538 705h56" stroke="#f3dc92" stroke-width="1.2" opacity=".7"/>
+      <rect x="555" y="684" width="22" height="12" fill="#a98238"/>
+      <rect x="562" y="300" width="7" height="386" fill="#a98238"/>
+      <rect x="563.5" y="300" width="2" height="386" fill="#f3dc92" opacity=".8"/>
+      <rect x="557" y="476" width="17" height="8" rx="2" fill="#c9a24c"/>
+      <rect x="557" y="296" width="17" height="10" fill="#c9a24c"/>
+      <path d="M529 302h74l-7-15h-60z" fill="#ead6ac"/>
+      <path d="M536 287h60l-6-16h-48z" fill="#f3e4c2"/>
+      <path d="M542 271h48l-6-18h-36z" fill="#faf0d8"/>
+      <path d="M529 302h74" stroke="#c9a24c" stroke-width="3"/>
+      <path d="M536 287h60M542 271h48M548 253h36" stroke="#c9a24c" stroke-width="1.5"/>
+    </g>
+
     <!-- приставной столик: лампа, телефон, записная книжка -->
     <g>
       <ellipse cx="810" cy="720" rx="70" ry="10" fill="#000" opacity=".5" filter="url(#soft3)"/>
       <rect x="750" y="596" width="120" height="10" fill="url(#lacq)"/>
       <path d="M760 606l6 110M860 606l-6 110M766 670h88" stroke="url(#brassH)" stroke-width="4"/>
       <g class="egg" data-egg="lamp" role="button" tabindex="0" aria-label="Лампа с зелёным абажуром">
-        <path d="M842 596v-50" stroke="url(#brassH)" stroke-width="4"/>
+        <rect x="840" y="546" width="4" height="50" fill="#c9a24c"/>
         <ellipse cx="842" cy="598" rx="18" ry="4" fill="url(#brass)"/>
         <path d="M812 548h60l-6-20h-48z" fill="#1d5a3a"/>
         <path d="M812 548h60" stroke="#e9ffb0" stroke-width="2" opacity=".6"/>
@@ -438,22 +570,39 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
       <rect x="890" y="728" width="520" height="12" fill="#2a080b"/>
       <g fill="url(#brass)"><rect x="900" y="740" width="10" height="18"/><rect x="1390" y="740" width="10" height="18"/></g>
     </g>
-    <!-- пальто брошено на спинку дивана -->
+    <!-- пальто брошено на спинку дивана: рукав свисает с подлокотника -->
     <g class="egg" data-egg="coat" role="button" tabindex="0" aria-label="Пальто">
-      <path d="M968 548q60-18 150-8q20 2 24 12q-4 8-24 10q-60 4-90 14q-16 30-14 74l-34 4q-10-40-20-70q-8-22 8-36z" fill="#000" opacity=".3" filter="url(#soft3)" transform="translate(4 6)"/>
-      <path d="M968 548q60-18 150-8q20 2 24 12q-4 8-24 10q-60 4-90 14q-16 30-14 74l-34 4q-10-40-20-70q-8-22 8-36z" fill="url(#coat)"/>
-      <path d="M980 552q60-12 140-6M1000 580q-8 34 4 70M1030 576q-14 30-12 70" stroke="#7a5630" stroke-width="2" fill="none" opacity=".8"/>
-      <path d="M972 548q60-16 146-8" stroke="#e0bb85" stroke-width="3" fill="none"/>
-      <circle cx="1060" cy="556" r="3" fill="#5a3a1a"/>
+      <path d="M962 536Q1040 522 1126 534Q1136 592 1142 652Q1148 692 1128 706Q1060 714 992 706Q966 676 962 620Q958 572 962 536Z M968 548Q940 540 916 552Q900 562 902 592L906 678Q908 692 926 692L946 690Q950 640 946 600Q948 576 968 578Z" fill="#000" opacity=".4" filter="url(#soft3)" transform="translate(5 8)"/>
+      <path d="M962 536Q1040 522 1126 534Q1136 592 1142 652Q1148 692 1128 706Q1060 714 992 706Q966 676 962 620Q958 572 962 536Z" fill="url(#coat)"/>
+      <path d="M994 704Q1060 712 1128 704L1126 711Q1060 719 996 711Z" fill="#6a1a28"/>
+      <path d="M964 536Q1044 518 1124 532L1120 522Q1044 510 970 524Z" fill="#8f6a3e"/>
+      <path d="M970 540Q1000 530 1034 533L1026 568Q1000 562 978 568Z" fill="#a57c4b"/>
+      <path d="M1026 568L1042 604L1034 646" stroke="#7a5630" stroke-width="2" fill="none"/>
+      <path d="M1034 540Q1040 610 1054 704" stroke="#7a5630" stroke-width="2.4" fill="none"/>
+      <path d="M1038 540Q1044 610 1058 704" stroke="#e0bb85" stroke-width="1.2" fill="none" opacity=".6"/>
+      <path d="M1002 582Q994 632 1004 700M1100 560Q1112 620 1106 700M1124 600Q1132 650 1126 700" stroke="#7a5630" stroke-width="3" fill="none" opacity=".45"/>
+      <g fill="#4a2e14"><circle cx="1066" cy="608" r="3.6"/><circle cx="1070" cy="648" r="3.6"/></g>
+      <g fill="#e0bb85" opacity=".7"><circle cx="1065" cy="607" r="1"/><circle cx="1069" cy="647" r="1"/></g>
+      <path d="M1084 664l36-3l1 9l-36 3z" fill="#a57c4b" stroke="#7a5630" stroke-width="1"/>
+      <path d="M968 548Q940 540 916 552Q900 562 902 592L906 678Q908 692 926 692L946 690Q950 640 946 600Q948 576 968 578Z" fill="url(#coat)"/>
+      <path d="M918 568Q912 620 918 668M934 566Q936 620 932 670" stroke="#7a5630" stroke-width="2" fill="none" opacity=".5"/>
+      <path d="M906 672L946 670L946 690Q926 694 906 692Z" fill="#a57c4b"/>
+      <path d="M906 672L946 670" stroke="#7a5630" stroke-width="1.4"/>
+      <path d="M966 538Q1040 526 1122 536" stroke="#e0bb85" stroke-width="2.5" fill="none" opacity=".8"/>
     </g>
 
     <!-- журнальный столик: шахматы, альбом, очки с Бродским, фишка, кофе -->
     <g>
       <ellipse cx="1150" cy="850" rx="290" ry="16" fill="#000" opacity=".55" filter="url(#soft)"/>
-      <path d="M900 780h500l30 36H870z" fill="#cfe3e6" opacity=".22"/>
-      <path d="M870 816h560" stroke="url(#brassH)" stroke-width="4"/>
-      <path d="M900 780h500" stroke="url(#brassH)" stroke-width="3"/>
-      <path d="M884 818l-6 50M1416 818l6 50M1150 818v50" stroke="url(#brassH)" stroke-width="5"/>
+      <path d="M886 826l-9 46M1414 826l9 46" stroke="#a98238" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="877" cy="873" rx="9" ry="3" fill="#c9a24c"/><ellipse cx="1423" cy="873" rx="9" ry="3" fill="#c9a24c"/>
+      <path d="M870 816h560v14H870z" fill="#170d07"/>
+      <path d="M870 829h560" stroke="#c9a24c" stroke-width="1.5" opacity=".7"/>
+      <path d="M900 780h500l30 36H870z" fill="url(#tableTop)"/>
+      <path d="M940 786h420l14 16H926z" fill="#fff" opacity=".04"/>
+      <path d="M904 783h492" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+      <path d="M900 780h500l30 36H870z" fill="none" stroke="#c9a24c" stroke-width="2"/>
+      <path d="M870 816h560" stroke="#e0bf6a" stroke-width="3"/>
       <g class="egg" data-egg="chess" role="button" tabindex="0" aria-label="Шахматы">
         <path d="M930 806l18-26h96l14 26z" fill="#d9cfb8"/>
         <g id="chessSq"></g>
@@ -510,35 +659,58 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
 </div>
 <p class="pan-hint" id="panHint"></p>
 
-<main class="blocks">
+<div class="blocks">
   <section class="block intro" id="about">
     <h1 id="title"></h1>
     <p class="where" id="where"></p>
     <span class="deco-rule" aria-hidden="true"></span>
     <p class="hint" id="hint"></p>
-    <div class="rooms" id="rooms"></div>
   </section>
   <section class="block" id="records" aria-labelledby="hRec">
-    <div class="shelf"><h2 id="hRec"></h2><p class="sub" id="subRec"></p><div class="recs" id="recs"></div></div>
+    <div class="shelf">
+      <div class="shelf-head"><div><h2 id="hRec"></h2><p class="sub" id="subRec"></p></div><p class="nowline"><span id="nowTxt"></span><button type="button" id="stopBtn" hidden></button></p></div>
+      <div class="srow" id="recs"></div>
+    </div>
   </section>
+  <section class="block" id="table" aria-labelledby="hTab">
+    <h2 id="hTab"></h2><p class="sub" id="subTab"></p>
+    <div class="baize" id="baize"></div>
+  </section>
+</div>
+</main>
+
+<main class="page" data-route="book"><div class="blocks">
   <section class="block" id="book" aria-labelledby="hBook">
+    <a class="back" href="#/"></a>
     <h2 id="hBook"></h2><p class="sub" id="subBook"></p>
-    <div class="book"><div class="tabs" role="tablist" id="bookTabs"></div><div class="page" id="bookPage" role="tabpanel"></div></div>
+    <div class="book"><div class="tabs" role="tablist" id="bookTabs"></div><div class="bpage" id="bookPage" role="tabpanel"></div></div>
   </section>
+</div></main>
+
+<main class="page" data-route="album"><div class="blocks">
   <section class="block" id="album" aria-labelledby="hAlbum">
+    <a class="back" href="#/"></a>
     <h2 id="hAlbum"></h2><p class="sub" id="subAlbum"></p>
     <div class="album"><div class="spread" id="spread"></div></div>
     <div class="apager"><button type="button" id="aPrev"></button><span id="aNum"></span><button type="button" id="aNext"></button></div>
   </section>
+</div></main>
+
+<main class="page" data-route="letters"><div class="blocks">
   <section class="block" id="letters" aria-labelledby="hLet">
+    <a class="back" href="#/"></a>
     <h2 id="hLet"></h2><p class="sub" id="subLet"></p>
     <div class="bundle"><ol class="lstack" id="lstack"></ol><article class="lsheet" id="lsheet" aria-live="polite"></article></div>
     <div class="apager lpager"><button type="button" id="lPrev"></button><span id="lNum"></span><button type="button" id="lNext"></button></div>
   </section>
+</div></main>
+
+<main class="page" data-route="dossier"><div class="blocks">
   <section class="block" id="dossier-sec">
+    <a class="back" href="#/"></a>
     <div class="dossier" id="dossier"></div>
   </section>
-</main>
+</div></main>
 
 <footer><span id="foot"></span></footer>
 
@@ -561,10 +733,11 @@ $('#backSw .long').textContent = D.nav.back; $('#backSw .short').textContent = D
 $('#langSw').textContent = D.nav.lang; $('#langSw').href = D.nav.langHref;
 $('#panHint').textContent = LANG === 'en' ? '← swipe the room sideways →' : '← комнату можно листать вбок →';
 $('#foot').innerHTML = (LANG === 'en' ? 'Likhiye · Oleg Barinov · the bot is in the works' : 'Лихие · Олег Баринов · бот в работе') + ` · <a href="${HALL}">${D.nav.back}</a>`;
+const PAGES = ['room', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['dossier']);
 const routes = ['room', 'records', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['dossier']);
 const SHORT = LANG === 'en' ? {room:'Room', records:'Records', book:'Book', album:'Album', letters:'Letters', dossier:'File'} : {room:'Комната', records:'Пластинки', book:'Книжка', album:'Альбом', letters:'Письма', dossier:'Досье'};
-$('#nav').innerHTML = routes.map(r => `<a href="#${r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
-$('#rooms').innerHTML = D.cards.map(([r, h, p]) => `<button class="room-card" type="button" data-go="${r}"><i>→</i><b>${h}</b><span>${p}</span></button>`).join('');
+$('#nav').innerHTML = routes.map(r => `<a href="#/${r === 'room' ? '' : r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
+document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
 
 /* ---------- сцена: генерируемые детали ---------- */
 (() => { const g = $('#stripes'); for (let x = 60; x < 1600; x += 120){ S('rect', {x, y:52, width:2, height:640, fill:'#c9a24c', opacity:.22}, g); S('rect', {x:x + 8, y:52, width:1, height:640, fill:'#c9a24c', opacity:.12}, g); } })();
@@ -635,7 +808,7 @@ document.querySelectorAll('#room .egg').forEach(el => {
     e.stopPropagation();
     const k = el.dataset.egg;
     if (el.dataset.open){ caption(el, D.eggs[k] || D.tags[el.dataset.open] || ''); setTimeout(() => go(el.dataset.open), 700); return; }
-    caption(el, D.eggs[k]);
+    if (D.eggs[k]) caption(el, D.eggs[k]);
   };
   el.addEventListener('click', fire);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(e); } });
@@ -658,22 +831,55 @@ const arts = [
   c => `radial-gradient(ellipse at 50% 120%, ${c} 0 45%, transparent 46%)`,
   c => `linear-gradient(${c} 0 0) 0 46%/100% 8% no-repeat`
 ];
-let playing = null;
-$('#recs').innerHTML = D.records.map((r, i) => `<button class="rec${r.secret ? ' secret' : ''}" type="button" data-i="${i}" style="--c1:${r.c1}; --c2:${r.c2}; --art:${arts[i % arts.length](r.c2)}; --lab:${r.c2}">
-  <div class="sl"><span class="vinyl"></span><span class="cover"><span class="lb"><span>${esc(r.artist)}</span><strong>${esc(r.title)}</strong></span></span><span class="badge">${D.playing}</span></div>
-  <div class="meta">${esc(r.artist)} · ${r.year}</div><div class="note">${esc(r.note)}</div></button>`).join('');
-$('#nowLbl').textContent = D.nowPlaying;
-let spin;
-document.querySelectorAll('.rec').forEach(b => b.addEventListener('click', () => {
-  const i = +b.dataset.i, on = playing !== i;
-  document.querySelectorAll('.rec').forEach(x => x.classList.toggle('on', on && x === b));
+let playing = null, spin;
+$('#recs').innerHTML = D.records.map((r, i) => `<button class="rec${r.secret ? ' secret' : ''}" type="button" data-i="${i}" aria-pressed="false" style="--c1:${r.c1}; --c2:${r.c2}; --art:${arts[i % arts.length](r.c2)}; --lab:${r.c2}">
+  <span class="sl"><span class="vinyl"></span><span class="cover"><span class="lb"><span>${esc(r.artist)}</span><strong>${esc(r.title)}</strong></span></span><span class="badge">${D.playing}</span></span>
+  <span class="meta">${esc(r.artist)} · ${r.year}</span><span class="note">${esc(r.note)}</span></button>`).join('');
+$('#nowLbl').textContent = D.nowPlaying; $('#stopBtn').textContent = D.stop;
+function play(i){
+  const on = i !== null && playing !== i;
+  document.querySelectorAll('.rec').forEach(x => { const me = on && +x.dataset.i === i; x.classList.toggle('on', me); x.setAttribute('aria-pressed', me); });
   playing = on ? i : null;
-  const r = D.records[i];
-  $('#arm').classList.toggle('on', on); $('#powerLed').setAttribute('opacity', on ? 1 : 0);
-  $('#discLabel').setAttribute('fill', r.c2);
-  $('#now').classList.toggle('on', on); $('#nowTitle').textContent = `${r.artist} — ${r.title}`;
+  $('#arm').classList.toggle('on', on); $('#powerLed').setAttribute('opacity', on ? 1 : 0); $('#now').classList.toggle('on', on);
+  $('#stopBtn').hidden = !on;
+  if (on){ const r = D.records[i]; $('#discLabel').setAttribute('fill', r.c2); $('#nowTitle').textContent = `${r.artist} — ${r.title}`;
+    $('#nowTxt').innerHTML = `${esc(D.nowPlaying)}: <b>${esc(r.artist)} — ${esc(r.title)}</b>`; }
+  else $('#nowTxt').textContent = D.nothing;
   clearInterval(spin); if (on){ let a = 0; spin = setInterval(() => { a = (a + 12) % 360; $('#discShine').setAttribute('transform', `rotate(${(Math.sin(a * Math.PI / 180) * 4).toFixed(2)} 236 488)`); }, 60); }
-}));
+}
+document.querySelectorAll('.rec').forEach(b => b.addEventListener('click', () => play(+b.dataset.i)));
+$('#stopBtn').addEventListener('click', () => play(null));
+play(null);
+
+/* ---------- ломберный стол ---------- */
+(() => {
+  const T = D.table; if (!T) { $('#table').remove(); return; }
+  $('#hTab').textContent = T.h; $('#subTab').textContent = T.sub;
+  const c = T.card, v = T.invite, pu = T.pulya;
+  const fan = `<svg class="fan" viewBox="0 0 160 120" aria-hidden="true"><g transform="rotate(-16 60 110)"><rect x="30" y="10" width="64" height="92" rx="5" fill="#f6f1e4" stroke="#c9bfa5"/><text x="40" y="32" font-family="PT Serif,Georgia,serif" font-size="18" fill="#a8261f">A</text><text x="62" y="70" font-family="PT Serif,Georgia,serif" font-size="30" fill="#a8261f">♥</text></g><g transform="rotate(4 80 110)"><rect x="52" y="8" width="64" height="92" rx="5" fill="#f6f1e4" stroke="#c9bfa5"/><text x="60" y="30" font-family="PT Serif,Georgia,serif" font-size="18" fill="#1d1712">K</text><text x="76" y="68" font-family="PT Serif,Georgia,serif" font-size="30" fill="#1d1712">♠</text></g><g transform="rotate(22 100 110)"><rect x="74" y="12" width="64" height="92" rx="5" fill="#7a1c22" stroke="#c9a24c"/><rect x="80" y="18" width="52" height="80" rx="3" fill="none" stroke="#c9a24c" stroke-dasharray="3 3"/></g></svg>`;
+  const pulya = `<svg viewBox="0 0 220 200" role="img" aria-label="${esc(pu[0])}"><rect x="4" y="4" width="212" height="192" fill="#f7f3e6"/><g stroke="#2b4a8b" stroke-width="1.6" fill="none"><rect x="14" y="14" width="192" height="172"/><rect x="36" y="34" width="148" height="132"/><path d="M14 14L110 100L206 14M110 100V186"/><circle cx="110" cy="100" r="17" fill="#f7f3e6"/></g>
+    <g font-family="Caveat,Neucha,cursive" fill="#1f2f6b"><text x="110" y="106" text-anchor="middle" font-size="18" font-weight="700">50</text>
+    <text x="22" y="120" font-size="15" transform="rotate(-90 22 120)">${esc(pu[1])}</text><text x="198" y="80" font-size="15" transform="rotate(90 198 80)">${esc(pu[2])}</text><text x="110" y="30" text-anchor="middle" font-size="15">${esc(pu[3])}</text>
+    <text x="44" y="150" font-size="12">2.6.10.18.26</text><text x="126" y="174" font-size="12">2.4.6.8</text><text x="66" y="60" font-size="13">4.8</text>
+    <path d="M150 150l40 -14M132 64l46 20" stroke="#a8261f" stroke-width="1.4"/></g></svg>`;
+  const chip = (x, y, col) => Array.from({length:5}, (_, k) => `<g transform="translate(${x} ${y - k * 7})"><ellipse rx="26" ry="9" cy="5" fill="${col}" opacity=".75"/><ellipse rx="26" ry="9" fill="${col}"/><ellipse rx="26" ry="9" fill="none" stroke="#f1e2b8" stroke-width="3" stroke-dasharray="5 6"/><ellipse rx="13" ry="4.5" fill="none" stroke="#f1e2b8" stroke-width="1"/></g>`).join('');
+  const chips = `<svg viewBox="0 0 140 110" aria-hidden="true">${chip(40, 84, '#a8261f')}${chip(98, 92, '#1b1b1c')}<g transform="translate(76 40) rotate(-12)"><ellipse rx="26" ry="9" fill="#efe3c6"/><ellipse rx="26" ry="9" fill="none" stroke="#a8261f" stroke-width="3" stroke-dasharray="5 6"/></g></svg>`;
+  if (!D.letters) $('#baize').classList.add('nolt');
+  $('#baize').innerHTML = fan
+    + `<button type="button" class="ti vcard" data-go="dossier" data-n="cardNote"><span class="face"><b>${esc(c[0])}</b><span class="rl"></span><i>${esc(c[1])}</i><em>${esc(c[2])}</em><small>${esc(c[3])}</small></span></button>`
+    + `<button type="button" class="ti invite" data-n="inviteNote"><span class="face"><span class="sun"></span><i>${esc(v[0])}</i><b>${esc(v[1])}</b><span class="rl"></span><em>${esc(v[2])}</em><small>${esc(v[3])}</small><span class="hand">${esc(T.inviteHand)}</span></span></button>`
+    + (D.letters ? `<button type="button" class="ti ltrs" data-go="letters" data-n="bundleNote" aria-label="${esc(T.bundleNote)}"><span class="pp"></span><span class="pp"></span><span class="pp"></span><span class="tw h"></span><span class="tw v"></span><span class="lbl">${esc(T.bundle)}</span></button>` : '')
+    + `<button type="button" class="ti pulya" data-n="pulyaNote">${pulya}</button>`
+    + `<button type="button" class="ti chips" data-n="chipsNote" aria-label="${esc(T.chipsNote)}">${chips}</button>`
+    + `<button type="button" class="ti zinan" data-n="zinaNote"><span class="face"><span>${esc(T.zina)}</span></span></button>`
+    + `<p class="tnote" id="tnote" aria-live="polite"></p>`;
+  let tt;
+  document.querySelectorAll('#baize .ti').forEach(b => b.addEventListener('click', () => {
+    const n = $('#tnote'); n.textContent = T[b.dataset.n] || ''; n.classList.add('on'); clearTimeout(tt);
+    if (b.dataset.go) tt = setTimeout(() => { n.classList.remove('on'); go(b.dataset.go); }, 650);
+    else tt = setTimeout(() => n.classList.remove('on'), 5200);
+  }));
+})();
 
 /* ---------- записная книжка ---------- */
 $('#hBook').textContent = D.bookH; $('#subBook').textContent = D.bookSub;
@@ -725,7 +931,7 @@ if (D.letters){
   document.querySelectorAll('#lstack button').forEach(b => b.addEventListener('click', () => showL(+b.dataset.li, true)));
   $('#lPrev').addEventListener('click', () => showL(li - 1, true)); $('#lNext').addEventListener('click', () => showL(li + 1, true));
   showL(0);
-} else { $('#letters').remove(); document.querySelector('#room .drawer')?.removeAttribute('data-open'); }
+} else { document.querySelector('[data-route="letters"]').remove(); document.querySelector('#room .drawer')?.removeAttribute('data-open'); }
 
 /* ---------- досье ---------- */
 $('#dossier').innerHTML = `<h2 id="hDos">${D.dossierH}</h2><p class="sub">${esc(D.dossierSub)}</p>
@@ -738,16 +944,32 @@ $('#dossier').innerHTML = `<h2 id="hDos">${D.dossierH}</h2><p class="sub">${esc(
   <p class="soon">${esc(D.startsNote)}</p>`;
 if (LANG === 'en') document.querySelectorAll('.quotes li').forEach(li => li.textContent = li.textContent.replace(/^«/, '“').replace(/»$/, '”'));
 
-/* ---------- навигация: всё на одной странице, меню прокручивает ---------- */
-const target = r => document.getElementById(r === 'room' ? 'sceneWrap' : r === 'dossier' ? 'dossier-sec' : r);
-function go(r){ hideCaps(); target(r).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); history.replaceState(null, '', r === 'room' ? location.pathname : '#' + r); }
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
-document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.r); }));
-const mark = r => document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.r === r){ a.setAttribute('aria-current', 'page'); const n = $('#nav'); if (n.scrollWidth > n.clientWidth) n.scrollTo({left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'}); } else a.removeAttribute('aria-current'); });
-const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) mark(e.target.dataset.sec); }); }, {rootMargin:'-45% 0px -50% 0px'});
-routes.forEach(r => { const el = target(r); el.dataset.sec = r; io.observe(el); });
-mark('room');
-const h0 = location.hash.replace(/^#\/?/, ''); if (routes.includes(h0)) setTimeout(() => go(h0), 80);
+/* ---------- навигация: каждая вещь открывает свою вкладку (как у Вити) ---------- */
+const bar = document.querySelector('.bar'), tg = $('#navTg');
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mark = r => { document.querySelectorAll('#nav a').forEach(a => a.dataset.r === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#navCur').textContent = SHORT[r] || D.nav[r]; };
+const closeMenu = () => { bar.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); };
+tg.addEventListener('click', () => { const o = bar.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => { if (!e.target.closest('.bar')) closeMenu(); });
+let cur = null, panned = false;
+function route(){
+  let h = location.hash.replace(/^#\/?/, ''), anchor = null;
+  if (h === 'records' || h === 'table'){ anchor = h; h = 'room'; }
+  if (!PAGES.includes(h)) h = 'room';
+  const changed = cur !== h; cur = h;
+  document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('on', pg.dataset.route === h));
+  mark(anchor === 'records' ? 'records' : h); closeMenu(); hideCaps();
+  if (h === 'room' && !panned){ const w = $('#sceneWrap'); if (w.scrollWidth > w.clientWidth){ w.scrollLeft = (w.scrollWidth - w.clientWidth) * .45; panned = true; } }
+  if (h === 'album') renderAlbum();
+  if (anchor) requestAnimationFrame(() => document.getElementById(anchor).scrollIntoView({behavior: changed || reduce() ? 'auto' : 'smooth', block:'start'}));
+  else if (changed) scrollTo(0, 0);
+}
+function go(r){
+  const want = r === 'room' ? '#/' : '#/' + r;
+  if (location.hash === want) route(); else location.hash = want;
+}
+addEventListener('hashchange', route);
+route();
 
 /* ---------- вход из подъезда: тётя Зина встречает ---------- */
 const fromDoor = /[?&]door\b/.test(location.search);
@@ -756,8 +978,6 @@ if (fromDoor){
   const z = $('#zina'); z.querySelector('small').textContent = D.welcome[0]; z.querySelector('span').textContent = D.welcome[1];
   setTimeout(() => z.classList.add('on'), 500); setTimeout(() => z.classList.remove('on'), 5200);
 }
-// на телефоне сразу показать середину комнаты
-const wrap = $('#sceneWrap'); if (wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) * .45;
 })();
 </script>
 </body>
