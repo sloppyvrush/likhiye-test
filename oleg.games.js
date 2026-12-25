@@ -253,7 +253,7 @@ function Durak(root){
     if (deck.length) return false;
     if (!you.length || !ol.length){ over = true; render();
       if (!you.length && !ol.length){ banner(G, D.draw, true); say(G, D.drawSay); }
-      else if (!you.length){ banner(G, D.youWin, true); say(G, D.youWinSay); }
+      else if (!you.length){ banner(G, D.youWin, true); say(G, D.youWinSay); if (window.olegOnce) window.olegOnce('beat_oleg'); }
       else { banner(G, D.olWin); say(G, D.olWinSay); }
       return true; }
     return false;
@@ -435,7 +435,7 @@ function Chess(root){
   }
   function finish(){
     const ms = legal(turn); if (ms.length) return false; over = true; draw();
-    if (inCheck(turn)){ if (turn === 'b'){ banner(G, C.youWin, true); say(G, C.youWinSay); } else { banner(G, C.olWin); say(G, C.olWinSay); } }
+    if (inCheck(turn)){ if (turn === 'b'){ banner(G, C.youWin, true); say(G, C.youWinSay); if (window.olegOnce) window.olegOnce('beat_oleg'); } else { banner(G, C.olWin); say(G, C.olWinSay); } }
     else { banner(G, C.draw, true); say(G, C.drawSay); }
     return true;
   }
@@ -503,7 +503,7 @@ function Roulette(root){
     G.querySelector('#wheelRot').style.transform = `rotate(${rot}deg)`; G.querySelector('.rres').textContent = '…';
     setTimeout(() => { spinning = false; log.push(n);
       G.querySelector('.rres').textContent = n; G.querySelector('.rres').style.color = n === 0 ? '#7dff9a' : REDS.has(n) ? '#ff7a6a' : '#f1d88e';
-      if (wins(n, betOn)){ const m = mult(betOn); bal += amount * m; meme.textContent = (m > 2 ? pick(R.bigWin) : pick(R.win)) + ` +${amount * m}`; }
+      if (wins(n, betOn)){ const m = mult(betOn); bal += amount * m; meme.textContent = (m > 2 ? pick(R.bigWin) : pick(R.win)) + ` +${amount * m}`; if (window.olegOnce) window.olegOnce('beat_oleg'); }
       else { meme.textContent = pick(R.lose); meme.className = 'meme l'; }
       say(G, pick(R.say)); upd(); }, 5300);
   }
