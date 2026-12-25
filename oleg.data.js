@@ -9,9 +9,11 @@
   · album    — фотоальбом: страницы по две-три фотографии {cap — подпись, img — путь к картинке или пусто}
                Картинку можно положить в assets/oleg/ и вписать путь, например "assets/oleg/dvor-1974.webp"
   · dossier  — досье
-  · eggs     — подписи к мелочам в гостиной
+  · eggs      — подписи к мелочам в гостиной
+  · windowImg — вид за окном: положи картинку в assets/oleg/window.webp и впиши 'assets/oleg/window.webp'
 */
 window.OLEG = {
+windowImg:'assets/oleg/window.webp',
 ru:{
   title:'Квартира Баринова',
   where:'Васильевский остров · пентхаус · декабрь 1996',
@@ -26,7 +28,7 @@ ru:{
     ['letters', 'Письма', 'Витины треугольники с полевой почты и его собственные тетрадные листы. 1979–1981.'],
     ['dossier', 'Досье', 'Кто он такой, как говорит и чего не выносит.']
   ],
-  nowPlaying:'Сейчас играет', stop:'Пауза', play:'Поставить', volume:'Громкость', onDeck:'На проигрывателе', noSound:'звук скоро', nothing:'Тишина. Выберите конверт.',
+  nowPlaying:'Сейчас играет', stop:'Пауза', play:'Поставить', volume:'Громкость', onDeck:'На проигрывателе', noSound:'звук скоро', nothing:'Тишина. Выберите конверт.', labelsBtn:'Подсказки',
   table:{h:'Ломберный стол', sub:'Зелёное сукно у окна. Здесь он раскладывает пасьянс, считает фишки и оставляет то, что не успел убрать.',
     card:['О. Л. БАРИНОВ', 'генеральный директор', 'ТОО «Балт-Импорт»', 'Морской порт · 251-30-12'], cardNote:'Визитка. Открыть досье →',
     invite:['Казино «Белые ночи»', 'встречает 1997‑й', '31 декабря · 22:00', 'наб. Лейтенанта Шмидта'], inviteHand:'Вам. О.', inviteNote:'Старты для Олега пишутся. Когда бот выйдет, они появятся здесь.',
@@ -37,14 +39,14 @@ ru:{
   recordsH:'Пластинки', recordsSub:'Джаз на виниле, в алфавитном беспорядке. Нажмите на конверт, чтобы поставить.',
   play:'Поставить', playing:'Играет',
   records:[
-    {artist:'Frank Sinatra', title:'In the Wee Small Hours', year:1955, c1:'#1b2a44', c2:'#6f8fb8', note:'Для бессонницы. То есть на каждую ночь.'},
-    {artist:'Ella Fitzgerald & Louis Armstrong', title:'Ella and Louis', year:1956, c1:'#e9dcc0', c2:'#a8261f', note:'Ставлю, когда в доме гости и надо, чтобы все помолчали и улыбнулись.'},
-    {artist:'Chet Baker', title:'Chet Baker Sings', year:1954, c1:'#2c2c2c', c2:'#d9b56a', note:'Голос человека, который проиграл всё и всё равно улыбается. Знакомо.'},
-    {artist:'Miles Davis', title:'Kind of Blue', year:1959, c1:'#0f3b46', c2:'#e6e0cf', note:'Перед переговорами. Майлз учит главному: вовремя молчать.'},
-    {artist:'Dave Brubeck Quartet', title:'Time Out', year:1959, c1:'#b9461f', c2:'#f1e2b8', note:'Пять четвертей. Никто не понимает, как это устроено, но все кивают в такт. Как с моими делами.'},
-    {artist:'Frank Sinatra', title:'Songs for Swingin’ Lovers!', year:1956, c1:'#2f5a3a', c2:'#f3d27a', note:'Под эту можно танцевать на кухне. Проверено. Почти.'},
-    {artist:'Billie Holiday', title:'Lady in Satin', year:1958, c1:'#5a1a3a', c2:'#e8c3c9', note:'Только после второго бокала и только одну сторону.'},
-    {artist:'Кино', title:'Группа крови', year:1988, c1:'#111', c2:'#c22a22', secret:true, note:'Это не моё, это Алина забыла. (Моё. Знаю наизусть.)'}
+    {artist:'Frank Sinatra', title:'In the Wee Small Hours', year:1955, c1:'#1b2a44', c2:'#6f8fb8', src:'assets/oleg/music/01-in-the-wee-small-hours.mp3', note:'Для бессонницы. То есть на каждую ночь.'},
+    {artist:'Ella Fitzgerald & Louis Armstrong', title:'Ella and Louis', year:1956, c1:'#e9dcc0', c2:'#a8261f', src:'assets/oleg/music/02-cheek-to-cheek.mp3', note:'Ставлю, когда в доме гости и надо, чтобы все помолчали и улыбнулись.'},
+    {artist:'Chet Baker', title:'Chet Baker Sings', year:1954, c1:'#2c2c2c', c2:'#d9b56a', src:'assets/oleg/music/03-my-funny-valentine.mp3', note:'Голос человека, который проиграл всё и всё равно улыбается. Знакомо.'},
+    {artist:'Miles Davis', title:'Kind of Blue', year:1959, c1:'#0f3b46', c2:'#e6e0cf', src:'assets/oleg/music/04-so-what.mp3', note:'Перед переговорами. Майлз учит главному: вовремя молчать.'},
+    {artist:'Dave Brubeck Quartet', title:'Time Out', year:1959, c1:'#b9461f', c2:'#f1e2b8', src:'assets/oleg/music/05-take-five.mp3', note:'Пять четвертей. Никто не понимает, как это устроено, но все кивают в такт. Как с моими делами.'},
+    {artist:'Frank Sinatra', title:'Songs for Swingin’ Lovers!', year:1956, c1:'#2f5a3a', c2:'#f3d27a', src:'assets/oleg/music/06-under-my-skin.mp3', note:'Под эту можно танцевать на кухне. Проверено. Почти.'},
+    {artist:'Billie Holiday', title:'Lady in Satin', year:1958, c1:'#5a1a3a', c2:'#e8c3c9', src:'assets/oleg/music/07-fool-to-want-you.mp3', note:'Только после второго бокала и только одну сторону.'},
+    {artist:'Кино', title:'Группа крови', year:1988, c1:'#111', c2:'#c22a22', secret:true, src:'music/06-kino-gruppa-krovi.mp3', note:'Это не моё, это Алина забыла. (Моё. Знаю наизусть.)'}
   ],
   bookH:'Записная книжка', bookSub:'Кожаная, с золотым обрезом. Половина номеров записана по-фински, чтобы никто не прочитал.',
   book:{
@@ -126,7 +128,7 @@ en:{
     ['album', 'Photo album', 'The Stachek courtyard, Alina, Daisy and the White Nights.'],
     ['dossier', 'File', 'Who he is, how he talks and what he can’t stand.']
   ],
-  nowPlaying:'Now playing', stop:'Pause', play:'Play', volume:'Volume', onDeck:'On the turntable', noSound:'sound coming soon', nothing:'Silence. Pick a sleeve.',
+  nowPlaying:'Now playing', stop:'Pause', play:'Play', volume:'Volume', onDeck:'On the turntable', noSound:'sound coming soon', nothing:'Silence. Pick a sleeve.', labelsBtn:'Labels',
   table:{h:'The card table', sub:'Green baize by the window. He plays patience here, counts chips and leaves whatever he hasn’t put away.',
     card:['O. L. BARINOV', 'managing director', 'Balt-Import Ltd', 'Sea Port · 251-30-12'], cardNote:'Business card. Open the file →',
     invite:['White Nights casino', 'welcomes 1997', '31 December · 10 pm', 'Lieutenant Schmidt Emb.'], inviteHand:'For you. O.', inviteNote:'Oleg’s starts are being written. They will appear here when the bot is released.',
@@ -137,14 +139,14 @@ en:{
   recordsH:'Records', recordsSub:'Jazz on vinyl, in alphabetical disorder. Click a sleeve to put it on.',
   play:'Put it on', playing:'Playing',
   records:[
-    {artist:'Frank Sinatra', title:'In the Wee Small Hours', year:1955, c1:'#1b2a44', c2:'#6f8fb8', note:'For insomnia. So, every night.'},
-    {artist:'Ella Fitzgerald & Louis Armstrong', title:'Ella and Louis', year:1956, c1:'#e9dcc0', c2:'#a8261f', note:'For when there are guests and everyone needs to stop talking and smile.'},
-    {artist:'Chet Baker', title:'Chet Baker Sings', year:1954, c1:'#2c2c2c', c2:'#d9b56a', note:'The voice of a man who lost everything and is still smiling. Sounds familiar.'},
-    {artist:'Miles Davis', title:'Kind of Blue', year:1959, c1:'#0f3b46', c2:'#e6e0cf', note:'Before negotiations. Miles teaches the main thing: knowing when to shut up.'},
-    {artist:'Dave Brubeck Quartet', title:'Time Out', year:1959, c1:'#b9461f', c2:'#f1e2b8', note:'Five-four time. Nobody understands how it works, but everyone nods along. Like my business.'},
-    {artist:'Frank Sinatra', title:'Songs for Swingin’ Lovers!', year:1956, c1:'#2f5a3a', c2:'#f3d27a', note:'You can dance to this one in the kitchen. Tested. Almost.'},
-    {artist:'Billie Holiday', title:'Lady in Satin', year:1958, c1:'#5a1a3a', c2:'#e8c3c9', note:'Only after the second glass, and only one side.'},
-    {artist:'Kino', title:'Gruppa Krovi', year:1988, c1:'#111', c2:'#c22a22', secret:true, note:'Not mine, Alina left it here. (Mine. I know every word.)'}
+    {artist:'Frank Sinatra', title:'In the Wee Small Hours', year:1955, c1:'#1b2a44', c2:'#6f8fb8', src:'assets/oleg/music/01-in-the-wee-small-hours.mp3', note:'For insomnia. So, every night.'},
+    {artist:'Ella Fitzgerald & Louis Armstrong', title:'Ella and Louis', year:1956, c1:'#e9dcc0', c2:'#a8261f', src:'assets/oleg/music/02-cheek-to-cheek.mp3', note:'For when there are guests and everyone needs to stop talking and smile.'},
+    {artist:'Chet Baker', title:'Chet Baker Sings', year:1954, c1:'#2c2c2c', c2:'#d9b56a', src:'assets/oleg/music/03-my-funny-valentine.mp3', note:'The voice of a man who lost everything and is still smiling. Sounds familiar.'},
+    {artist:'Miles Davis', title:'Kind of Blue', year:1959, c1:'#0f3b46', c2:'#e6e0cf', src:'assets/oleg/music/04-so-what.mp3', note:'Before negotiations. Miles teaches the main thing: knowing when to shut up.'},
+    {artist:'Dave Brubeck Quartet', title:'Time Out', year:1959, c1:'#b9461f', c2:'#f1e2b8', src:'assets/oleg/music/05-take-five.mp3', note:'Five-four time. Nobody understands how it works, but everyone nods along. Like my business.'},
+    {artist:'Frank Sinatra', title:'Songs for Swingin’ Lovers!', year:1956, c1:'#2f5a3a', c2:'#f3d27a', src:'assets/oleg/music/06-under-my-skin.mp3', note:'You can dance to this one in the kitchen. Tested. Almost.'},
+    {artist:'Billie Holiday', title:'Lady in Satin', year:1958, c1:'#5a1a3a', c2:'#e8c3c9', src:'assets/oleg/music/07-fool-to-want-you.mp3', note:'Only after the second glass, and only one side.'},
+    {artist:'Kino', title:'Gruppa Krovi', year:1988, c1:'#111', c2:'#c22a22', secret:true, src:'music/06-kino-gruppa-krovi.mp3', note:'Not mine, Alina left it here. (Mine. I know every word.)'}
   ],
   bookH:'Address book', bookSub:'Leather with gilt edges. Half the numbers are written in Finnish so nobody can read them.',
   book:{

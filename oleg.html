@@ -56,13 +56,29 @@ svg [tabindex]:focus-visible{outline:2px dashed var(--brass-hi)}
   radial-gradient(circle, var(--brass) 0 3px, transparent 4px) center/14px 14px no-repeat}
 .scene-wrap{position:relative; width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
 .scene{position:relative; width:100%; min-width:860px; aspect-ratio:16/9; margin:0 auto}
-.scene svg{position:absolute; inset:0; width:100%; height:100%; display:block}
+.scene > svg{position:absolute; inset:0; width:100%; height:100%; display:block}
 .pan-hint{display:none; text-align:center; font:16px var(--hand); color:#cdbf98; padding:8px 0 0}
-.tag{position:absolute; z-index:3; transform:translate(-50%,-50%); display:flex; align-items:center; gap:8px; padding:6px 12px 7px 9px; border:1px solid #8a6a2c; border-radius:2px; cursor:pointer;
-  background:linear-gradient(#2a1e10,#140d07); color:var(--brass-hi); font:400 clamp(13px,1.1vw,17px)/1 var(--deco); letter-spacing:.08em; white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,.55)}
-.tag::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--brass-hi); box-shadow:0 0 0 0 rgba(241,216,142,.7); animation:ping 2.2s infinite}
-.tag:hover{background:linear-gradient(#3a2a14,#1c120a)}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(241,216,142,.7)}80%,100%{box-shadow:0 0 0 12px rgba(241,216,142,0)}}
+.tag{position:absolute; z-index:3; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:7px; padding:6px 10px 6px 9px; border:1px solid rgba(201,162,76,.78); border-radius:2px; cursor:pointer;
+  background:linear-gradient(180deg, rgba(19,36,31,.94), rgba(10,18,16,.96)); color:var(--brass-hi); font:400 clamp(12px,1.02vw,15px)/1.05 var(--deco); letter-spacing:.085em; white-space:nowrap;
+  box-shadow:inset 0 0 0 2px rgba(10,18,16,.9), inset 0 0 0 2.75px rgba(241,216,142,.24), 0 6px 18px rgba(0,0,0,.6);
+  transition:opacity .25s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease, scale .12s ease}
+.tag .tg-dia{width:10px; height:10px; flex:none; color:var(--brass-hi); opacity:.92}
+.tag .tg-arr{width:8px; height:10px; flex:none; color:var(--brass); opacity:.85; transition:translate .18s ease, color .18s ease}
+.tag:hover,.tag:focus-visible,.tag.is-lit{border-color:var(--brass-hi); background:linear-gradient(180deg, rgba(28,53,45,.97), rgba(14,26,22,.98));
+  box-shadow:inset 0 0 0 2px rgba(10,18,16,.88), inset 0 0 0 2.75px rgba(241,216,142,.52), 0 8px 22px rgba(0,0,0,.68), 0 0 12px rgba(201,162,76,.22)}
+.tag:hover .tg-arr,.tag:focus-visible .tg-arr,.tag.is-lit .tg-arr{translate:2px 0; color:var(--brass-hi)}
+.tag:active{scale:.98}
+.scene.hide-tags .tag,.scene.hide-tags #callouts{opacity:0; pointer-events:none}
+.scene.has-cap .tag,.scene.has-cap #callouts{opacity:.22}
+#callouts{transition:opacity .25s ease}
+#callouts .co{opacity:.78; transition:opacity .2s ease}
+#callouts .co-line{stroke:#c9a24c; stroke-opacity:.72; transition:stroke .2s ease, stroke-opacity .2s ease}
+#callouts .co-pin{fill:#13241f; stroke:#e6c77a; transition:fill .2s ease, stroke .2s ease}
+#callouts .co.is-lit{opacity:1}
+#callouts .co.is-lit .co-line{stroke:#f6e29c; stroke-opacity:1}
+#callouts .co.is-lit .co-pin{fill:#f6e29c; stroke:#fff6da}
+.egg{transition:filter .2s ease}
+.egg.is-lit{filter:brightness(1.22) drop-shadow(0 0 8px rgba(241,216,142,.42))}
 .deckbar{position:relative; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px 22px; padding:10px max(16px, env(safe-area-inset-left)) 11px;
   background:linear-gradient(#13211e,#0a1210); border-top:1px solid #5d4a22; border-bottom:1px solid #5d4a22; box-shadow:inset 0 1px 0 rgba(241,216,142,.18), 0 10px 22px rgba(0,0,0,.45)}
 .db-btns{display:flex; gap:6px; align-items:center}
@@ -114,20 +130,33 @@ svg [tabindex]:focus-visible{outline:2px dashed var(--brass-hi)}
 .scene.off .beam,.scene.off #dust,.scene.off .glowb{opacity:0!important; animation:none}
 .scene.off .moonfloor{opacity:.16}
 .scene.off .tglow{opacity:1}
-.lightsw{position:absolute; z-index:4; right:1.6%; bottom:3%; display:flex; align-items:center; gap:9px; padding:7px 12px 7px 8px; border:1px solid #8a6a2c; border-radius:2px; cursor:pointer;
-  background:linear-gradient(#2a1e10,#140d07); color:var(--brass-hi); font:400 clamp(13px,1.1vw,16px)/1 var(--deco); letter-spacing:.08em; box-shadow:0 6px 16px rgba(0,0,0,.55)}
-.lightsw .sw{position:relative; width:16px; height:26px; border-radius:3px; background:#efe3c6; box-shadow:inset 0 0 0 2px #c9a24c}
-.lightsw .sw::after{content:""; position:absolute; left:4px; right:4px; top:4px; height:9px; border-radius:2px; background:#5a4a2a; transition:top .25s}
-.scene.off .lightsw .sw::after{top:13px}
-.lightsw:hover{background:linear-gradient(#3a2a14,#1c120a)}
+.win-refl{transition:opacity .9s ease}
+.scene.off .win-refl{opacity:0}
+.scene-hud{position:absolute; z-index:4; right:1.6%; bottom:3%; display:flex; align-items:center; gap:8px}
+.tagsw,.lightsw{height:38px; display:inline-flex; align-items:center; gap:8px; padding:0 12px 0 9px; border:1px solid rgba(201,162,76,.75); border-radius:2px; cursor:pointer;
+  background:linear-gradient(180deg, rgba(22,38,33,.94), rgba(11,18,16,.96)); color:var(--brass-hi); font:400 clamp(12px,1.02vw,15px)/1 var(--deco); letter-spacing:.08em; white-space:nowrap;
+  box-shadow:inset 0 0 0 2px rgba(10,18,16,.88), inset 0 0 0 2.5px rgba(241,216,142,.2), 0 6px 16px rgba(0,0,0,.55);
+  transition:border-color .18s ease, background .18s ease, opacity .18s ease, scale .12s ease}
+.tagsw:hover,.lightsw:hover{border-color:var(--brass-hi); background:linear-gradient(180deg, rgba(30,52,45,.97), rgba(16,26,22,.98))}
+.tagsw:active,.lightsw:active{scale:.97}
+.tagsw svg{width:15px; height:15px; flex:none; color:var(--brass-hi)}
+.tagsw[aria-pressed="false"]{color:#b8ad8d; border-color:rgba(201,162,76,.42)}
+.tagsw[aria-pressed="false"] svg{color:#9c9070}
+.lightsw .sw{position:relative; width:15px; height:22px; flex:none; border-radius:2px; background:#efe3c6; box-shadow:inset 0 0 0 2px #c9a24c}
+.lightsw .sw::after{content:""; position:absolute; left:3px; right:3px; top:3px; height:7px; border-radius:1.5px; background:#5a4a2a; transition:top .25s}
+.scene.off .lightsw .sw::after{top:12px}
 
 /* подпись к мелочи */
-.cap{position:absolute; z-index:5; width:min(270px, 40%); padding:11px 14px 12px; background:#120c08; color:var(--cream); border:1px solid #8a6a2c; font:italic 500 clamp(14px,1.25vw,17px)/1.35 var(--serif);
-  box-shadow:0 10px 26px rgba(0,0,0,.6); transform:translate(-50%, calc(-100% - 12px)) scale(.8); opacity:0; transition:.25s cubic-bezier(.3,1.4,.5,1); pointer-events:none}
-.cap::before{content:""; position:absolute; top:-1px; left:20%; right:20%; height:3px; background:linear-gradient(90deg,#8a6a2c,var(--brass-hi),#8a6a2c)}
-.cap.below{transform:translate(-50%, 12px) scale(.8)}
-.cap.show{opacity:1; transform:translate(-50%, calc(-100% - 12px))}
-.cap.below.show{transform:translate(-50%, 12px)}
+.cap{position:absolute; z-index:5; width:min(286px, calc(100% - 24px)); padding:10px 14px 12px;
+  background:linear-gradient(180deg, rgba(15,30,26,.98), rgba(9,16,14,.99)); color:var(--cream);
+  border:1px solid rgba(201,162,76,.85); border-radius:2px;
+  font:italic 500 clamp(14px,1.18vw,16.5px)/1.36 var(--serif);
+  box-shadow:inset 0 0 0 2px rgba(10,18,16,.9), inset 0 0 0 2.75px rgba(241,216,142,.26), 0 12px 28px rgba(0,0,0,.68);
+  transform:scale(.94); opacity:0; transition:opacity .2s ease-out, transform .24s cubic-bezier(.22,1,.36,1); pointer-events:none}
+.cap::before{content:""; position:absolute; top:-1px; left:18%; right:18%; height:2px; background:linear-gradient(90deg,transparent,var(--brass-hi),transparent)}
+.cap .cap-h{display:block; margin:0 0 4px; font:400 12px/1.15 var(--deco); letter-spacing:.12em; text-transform:uppercase; font-style:normal; color:var(--brass-hi)}
+.cap .cap-t{display:block}
+.cap.show{opacity:1; transform:scale(1)}
 .zina{position:absolute; z-index:6; left:50%; top:16%; transform:translate(-50%,-10px); opacity:0; max-width:min(440px, 80%); padding:10px 16px 12px; border-radius:14px; background:#f4ead2; color:#2a1e14; font:19px/1.3 var(--hand); box-shadow:0 10px 26px rgba(0,0,0,.55); transition:.5s}
 .zina small{display:block; font:11px var(--mono); letter-spacing:.08em; color:#7a6a52}
 .zina.on{opacity:1; transform:translate(-50%,0)}
@@ -365,6 +394,9 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .dgrid .pf{width:60%; margin:0 auto}
   .traits,.lh{grid-template-columns:1fr}
   .cap{width:min(260px, 70vw)}
+  .tag{padding:4px 8px 4px 7px; gap:5px; font-size:11.5px}
+  .scene-hud{gap:6px}
+  .tagsw,.lightsw{height:32px; padding:0 9px 0 7px; gap:6px; font-size:11.5px}
 }
 @media (max-width:420px){ .rooms{grid-template-columns:1fr} }
 @media (max-width:760px){
@@ -412,7 +444,12 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2228"/><stop offset=".6" stop-color="#55141a"/><stop offset="1" stop-color="#360b0f"/></linearGradient>
       <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0a10"/><stop offset=".3" stop-color="#5a1420"/><stop offset=".55" stop-color="#3a0d15"/><stop offset=".8" stop-color="#62192a"/><stop offset="1" stop-color="#2a0a10"/></linearGradient>
       <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e110a"/><stop offset="1" stop-color="#3a2214"/></linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f3f0" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#f6e6c4" stop-opacity=".09"/></linearGradient>
+      <linearGradient id="glassStreak" x1="0" y1="0" x2="1" y2=".75"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#eef5f7" stop-opacity=".085"/><stop offset=".19" stop-color="#eef5f7" stop-opacity=".02"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#e8f0f6" stop-opacity=".055"/><stop offset=".61" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="winTint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1e1b" stop-opacity=".18"/><stop offset=".55" stop-color="#09131c" stop-opacity=".08"/><stop offset="1" stop-color="#1a130b" stop-opacity=".16"/></linearGradient>
+      <radialGradient id="winWarmRefl" cx=".14" cy=".56" r=".72"><stop offset="0" stop-color="#ffd690" stop-opacity=".20"/><stop offset=".42" stop-color="#e0a85c" stop-opacity=".07"/><stop offset="1" stop-color="#ffd690" stop-opacity="0"/></radialGradient>
+      <radialGradient id="winVign" cx=".5" cy=".5" r=".72"><stop offset=".52" stop-color="#050a09" stop-opacity="0"/><stop offset="1" stop-color="#050a09" stop-opacity=".48"/></radialGradient>
+      <filter id="winGrade" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.96" intercept="0.006"/><feFuncG type="linear" slope="0.96" intercept="0.012"/><feFuncB type="linear" slope="0.96" intercept="0.010"/></feComponentTransfer><feColorMatrix type="saturate" values="0.94"/></filter>
       <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2a56b"/><stop offset=".55" stop-color="#b88a52"/><stop offset="1" stop-color="#8f6a3e"/></linearGradient>
       <linearGradient id="grade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb35a"/><stop offset=".45" stop-color="#e7a060"/><stop offset=".62" stop-color="#7f8fc0"/><stop offset="1" stop-color="#4d64a8"/></linearGradient>
       <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd690" stop-opacity=".34"/><stop offset="1" stop-color="#ffd690" stop-opacity="0"/></linearGradient>
@@ -422,7 +459,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <radialGradient id="treeGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
       <filter id="wallTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62"/></filter>
       <filter id="woodTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".002 .09" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  0 0 0 -1.4 .8"/></filter>
-      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#555"/></mask>
+      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#141414"/><path d="M826 52h70c-6 200 10 420-8 650h-62c8-230-8-450 0-650zM1524 52h76v650h-70c10-230-14-440-6-650zM930 560q0-22 22-22h396q22 0 22 22v110H930zM890 580q0-26 30-26q30 0 30 26v150h-60zM1350 580q0-26 30-26q30 0 30 26v150h-60z" fill="#fff"/></mask>
       <linearGradient id="spineSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
       <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e2c"/><stop offset="1" stop-color="#4d2e18"/></linearGradient>
       <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2e1a"/><stop offset=".5" stop-color="#3a2213"/><stop offset="1" stop-color="#24140a"/></linearGradient>
@@ -449,23 +486,33 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     <!-- окно на порт -->
     <g class="egg" data-egg="window" role="button" tabindex="0" aria-label="Окно на порт">
       <g clip-path="url(#winClip)">
-        <rect x="880" y="70" width="660" height="520" fill="url(#sky)"/>
-        <g id="stars"></g>
-        <circle cx="1440" cy="150" r="60" fill="url(#moonG)"/>
-        <circle cx="1440" cy="150" r="16" fill="#fbf5df"/>
-        <!-- дальний берег -->
-        <path d="M880 430h660v30H880z" fill="#0b0f1a"/>
-        <g id="skyline"></g>
-        <!-- краны -->
-        <g id="cranes"></g>
-        <!-- вода -->
-        <rect x="880" y="458" width="660" height="140" fill="url(#water)"/>
-        <g id="reflect" class="ripple"></g>
-        <g class="ship"><path d="M1060 470h120l-12 14h-96z" fill="#0a0d16"/><rect x="1110" y="452" width="34" height="18" fill="#0a0d16"/><g fill="#ffd27a"><circle cx="1080" cy="477" r="1.6"/><circle cx="1096" cy="477" r="1.6"/><circle cx="1112" cy="477" r="1.6"/><circle cx="1128" cy="477" r="1.6"/><circle cx="1150" cy="477" r="1.6"/></g><circle cx="1127" cy="448" r="2" fill="#ff3b30" class="crane-light"/></g>
-        <g id="ice"></g>
+        <g id="winFallback" hidden>
+          <rect x="880" y="70" width="660" height="520" fill="url(#sky)"/>
+          <g id="stars"></g>
+          <circle cx="1440" cy="150" r="60" fill="url(#moonG)"/>
+          <circle cx="1440" cy="150" r="16" fill="#fbf5df"/>
+          <!-- дальний берег -->
+          <path d="M880 430h660v30H880z" fill="#0b0f1a"/>
+          <g id="skyline"></g>
+          <!-- краны -->
+          <g id="cranes"></g>
+          <!-- вода -->
+          <rect x="880" y="458" width="660" height="140" fill="url(#water)"/>
+          <g id="reflect" class="ripple"></g>
+          <g class="ship"><path d="M1060 470h120l-12 14h-96z" fill="#0a0d16"/><rect x="1110" y="452" width="34" height="18" fill="#0a0d16"/><g fill="#ffd27a"><circle cx="1080" cy="477" r="1.6"/><circle cx="1096" cy="477" r="1.6"/><circle cx="1112" cy="477" r="1.6"/><circle cx="1128" cy="477" r="1.6"/><circle cx="1150" cy="477" r="1.6"/></g><circle cx="1127" cy="448" r="2" fill="#ff3b30" class="crane-light"/></g>
+          <g id="ice"></g>
+        </g>
+        <g id="winArt">
+          <image id="winImg" href="assets/oleg/window.webp" x="880" y="70" width="660" height="520" preserveAspectRatio="xMidYMid slice" filter="url(#winGrade)"/>
+        </g>
+        <rect x="880" y="70" width="660" height="520" fill="url(#winTint)" pointer-events="none"/>
+        <g id="snowBack" pointer-events="none"></g>
         <g id="snow" pointer-events="none"></g>
+        <rect x="880" y="70" width="660" height="520" fill="url(#winVign)" pointer-events="none"/>
+        <rect class="win-refl" x="880" y="70" width="660" height="520" fill="url(#winWarmRefl)" pointer-events="none"/>
       </g>
-      <rect x="880" y="70" width="660" height="520" fill="url(#glass)"/>
+      <rect x="880" y="70" width="660" height="520" fill="url(#glass)" pointer-events="none"/>
+      <rect x="880" y="70" width="660" height="520" fill="url(#glassStreak)" pointer-events="none"/>
       <g pointer-events="none"><rect x="880" y="200" width="220" height="390" fill="url(#frost)"/><rect x="1320" y="200" width="220" height="390" fill="url(#frost)" transform="matrix(-1 0 0 1 2860 0)"/><rect x="1100" y="200" width="220" height="390" fill="url(#frost)" opacity=".5"/><path d="M886 584q40-8 80-3t90-1t80 2t90-3t80 1t90-2t70 4v6H886z" fill="#eef4ff" opacity=".5"/></g>
       <g stroke="#0b0b0c" stroke-width="12" fill="none"><rect x="880" y="70" width="660" height="520"/><path d="M1100 70v520M1320 70v520M880 200h660"/></g>
       <g stroke="url(#brassH)" stroke-width="2" fill="none" opacity=".6"><path d="M1100 70v520M1320 70v520M880 200h660"/></g>
@@ -681,7 +728,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
         <ellipse cx="1380" cy="806" rx="16" ry="4" fill="#e9e4d6"/>
         <path d="M1370 790h20l-2 14h-16z" fill="#f4efe2"/><ellipse cx="1380" cy="790" rx="10" ry="3" fill="#3a2010"/>
         <path d="M1390 794q7 0 6 5q-1 4-7 3" stroke="#f4efe2" stroke-width="2" fill="none"/>
-        <g class="smoke" fill="none" stroke="#e9e4da" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M1378 786c-6-10 8-16 0-26s6-16 0-28"/></g>
+        <g class="smoke" pointer-events="none" fill="none" stroke="#e9e4da" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M1378 786c-6-10 8-16 0-26s6-16 0-28"/></g>
       </g>
     </g>
 
@@ -724,6 +771,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     <g id="dust" pointer-events="none"></g>
     <!-- светлые пятна и виньетка -->
     <rect width="1600" height="900" fill="url(#vign)" pointer-events="none"/>
+    <g id="callouts" pointer-events="none"></g>
     <rect width="1600" height="900" filter="url(#grain)" opacity=".45" pointer-events="none"/>
   </svg>
   <div class="zina" id="zina"><small></small><span></span></div>
@@ -800,7 +848,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261208"></script>
+<script src="oleg.data.js?v=20261225b"></script>
 <script src="oleg.games.js?v=20261208"></script>
 <script>
 (() => {
@@ -848,12 +896,36 @@ document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
     S('circle', {cx:x + jib * dir, cy:top + 2, r:2.4, fill:'#ff3b30', class:'crane-light', style:`animation-delay:-${i * .5}s`}, g);
   }); })();
 (() => { const g = $('#reflect'); seed = 2; for (let i = 0; i < 40; i++){ const x = 890 + rnd() * 640, y = 466 + rnd() * 120; S('rect', {x, y, width:6 + rnd() * 24, height:1.6, fill:rnd() > .7 ? '#ff6a5a' : '#ffd27a', opacity:(.2 + rnd() * .5).toFixed(2)}, g); } })();
-/* за окном: снег, льдины */
-(() => { const g = $('#snow'); seed = 21;
-  for (let i = 0; i < 110; i++){ const r = .7 + rnd() * 1.9, dur = (17 - r * 4 + rnd() * 4).toFixed(1);
-    S('circle', {class:'flake', cx:(880 + rnd() * 660).toFixed(1), cy:70, r:r.toFixed(2), fill:'#fff', opacity:(.45 + rnd() * .5).toFixed(2),
-      style:`animation-duration:${dur}s; animation-delay:-${(rnd() * dur).toFixed(1)}s; --dx:${(-20 + rnd() * 60).toFixed(0)}px`}, g); }
-  const ice = $('#ice'); for (let i = 0; i < 16; i++) S('ellipse', {cx:880 + rnd() * 660, cy:468 + rnd() * 118, rx:8 + rnd() * 34, ry:1.6 + rnd() * 2.4, fill:'#cfdcf0', opacity:(.14 + rnd() * .22).toFixed(2)}, ice); })();
+/* за окном: двухслойный снег, льдины и опциональный фон из oleg.data.js */
+(() => {
+  const gb = $('#snowBack'), gf = $('#snow'); seed = 21;
+  for (let i = 0; i < 55; i++){
+    const r = .5 + rnd() * .6, dur = (18 + rnd() * 8).toFixed(1);
+    S('circle', {class:'flake', cx:(880 + rnd() * 660).toFixed(1), cy:70, r:r.toFixed(2), fill:'#dce8f7', opacity:(.22 + rnd() * .23).toFixed(2),
+      style:`animation-duration:${dur}s; animation-delay:-${(rnd() * dur).toFixed(1)}s; --dx:${(-16 + rnd() * 42).toFixed(0)}px`}, gb);
+  }
+  for (let i = 0; i < 80; i++){
+    const r = .9 + rnd() * 1.2, dur = (10 + (2.1 - r) * 4 + rnd() * 2.5).toFixed(1);
+    S('circle', {class:'flake', cx:(880 + rnd() * 660).toFixed(1), cy:70, r:r.toFixed(2), fill:'#f4f8ff', opacity:(.48 + rnd() * .42).toFixed(2),
+      style:`animation-duration:${dur}s; animation-delay:-${(rnd() * dur).toFixed(1)}s; --dx:${(-26 + rnd() * 72).toFixed(0)}px`}, gf);
+  }
+  const ice = $('#ice');
+  for (let i = 0; i < 16; i++) S('ellipse', {cx:880 + rnd() * 660, cy:468 + rnd() * 118, rx:8 + rnd() * 34, ry:1.6 + rnd() * 2.4, fill:'#cfdcf0', opacity:(.14 + rnd() * .22).toFixed(2)}, ice);
+  const winSrc = new URLSearchParams(location.search).get('win') || window.OLEG.windowImg || D.windowImg || '';
+  const curWin = $('#winImg').getAttribute('href') || '';
+  if (!winSrc){
+    $('#winArt').setAttribute('hidden', '');
+    $('#winFallback').removeAttribute('hidden');
+  } else if (winSrc !== curWin){
+    const im = new Image();
+    im.onload = () => {
+      $('#winImg').setAttribute('href', winSrc);
+      $('#winArt').removeAttribute('hidden');
+      $('#winFallback').setAttribute('hidden', '');
+    };
+    im.src = winSrc;
+  }
+})();
 /* ёлка с гирляндой */
 (() => { const tiers = $('#treeTiers'), deco = $('#treeDeco'), lights = $('#treeLights'), gifts = $('#gifts'); seed = 31; const cx = 120;
   S('rect', {x:108, y:850, width:24, height:32, fill:'#4a2c18'}, tiers);
@@ -891,11 +963,18 @@ document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
     for (let i = 0; i < n; i++){ const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R, dur = (6 + rnd() * 8).toFixed(1);
       S('circle', {class:'mote', cx:(x0 + Math.cos(a) * r).toFixed(1), cy:(y0 + Math.sin(a) * r * 1.3).toFixed(1), r:(.6 + rnd() * 1.4).toFixed(2), fill:'#ffe9bf',
         style:`animation-duration:${dur}s; animation-delay:-${(rnd() * dur * 2).toFixed(1)}s; --mx:${(-26 + rnd() * 52).toFixed(0)}px; --my:${(-34 + rnd() * 40).toFixed(0)}px; --o:${(.35 + rnd() * .5).toFixed(2)}`}, g); } }); })();
-/* выключатель */
-(() => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lightsw'; b.setAttribute('aria-pressed', 'false');
-  b.innerHTML = `<span class="sw" aria-hidden="true"></span><span>${LANG === 'en' ? 'Lights' : 'Свет'}</span>`;
-  b.addEventListener('click', e => { e.stopPropagation(); const off = $('#scene').classList.toggle('off'); b.setAttribute('aria-pressed', off); });
-  $('#scene').appendChild(b); })();
+/* пульт сцены: подсказки + выключатель света */
+(() => {
+  const hud = document.createElement('div'); hud.className = 'scene-hud';
+  const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'tagsw'; tb.setAttribute('aria-pressed', 'true');
+  tb.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 8L8 2.5h5.5V8L8 13.5 2.5 8z"/><circle cx="10.6" cy="5.4" r="1" fill="currentColor" stroke="none"/></svg><span>${esc(D.labelsBtn || (LANG === 'en' ? 'Labels' : 'Подсказки'))}</span>`;
+  tb.addEventListener('click', e => { e.stopPropagation(); const hidden = $('#scene').classList.toggle('hide-tags'); tb.setAttribute('aria-pressed', String(!hidden)); });
+  const lb = document.createElement('button'); lb.type = 'button'; lb.className = 'lightsw'; lb.setAttribute('aria-pressed', 'false');
+  lb.innerHTML = `<span class="sw" aria-hidden="true"></span><span>${LANG === 'en' ? 'Lights' : 'Свет'}</span>`;
+  lb.addEventListener('click', e => { e.stopPropagation(); const off = $('#scene').classList.toggle('off'); lb.setAttribute('aria-pressed', String(off)); });
+  hud.appendChild(tb); hud.appendChild(lb);
+  $('#scene').appendChild(hud);
+})();
 /* стеллаж: корешки книг и пластинки лицом к залу; нажатая пластинка встаёт на проигрыватель */
 const SVG_ART = [
   (g, s, c) => { S('circle', {cx:s * .7, cy:s * .3, r:s * .18, fill:c}, g); S('path', {d:`M0 ${s * .62}L${s} ${s * .45}V${s}H0Z`, fill:'#000', opacity:.25}, g); },
@@ -955,19 +1034,33 @@ function sleeveArt(parent, i, x, y, s, rot){
 
 /* ---------- подписи к мелочам ---------- */
 const sceneEl = $('#scene');
-function hideCaps(){ sceneEl.querySelectorAll('.cap').forEach(c => { c.classList.remove('show'); setTimeout(() => c.remove(), 260); }); }
+function hideCaps(){
+  sceneEl.classList.remove('has-cap');
+  sceneEl.querySelectorAll('.cap').forEach(c => { c.classList.remove('show'); setTimeout(() => c.remove(), 220); });
+}
 function caption(el, text){
   hideCaps();
   const vb = sceneEl.getBoundingClientRect(), r = el.getBoundingClientRect();
-  const c = document.createElement('div'); c.className = 'cap'; c.textContent = text;
-  let x = (r.left + r.width / 2 - vb.left) / vb.width * 100; x = Math.max(16, Math.min(84, x));
-  const top = r.top - vb.top, below = top < vb.height * .3;
-  if (below) c.classList.add('below');
-  c.style.left = x + '%'; c.style.top = (below ? Math.min(r.bottom - vb.top, vb.height * .6) : top) + 'px';
-  sceneEl.appendChild(c); requestAnimationFrame(() => c.classList.add('show'));
+  const rawLabel = (el.getAttribute('aria-label') || '').split(':')[0].trim();
+  const c = document.createElement('div'); c.className = 'cap'; c.setAttribute('role', 'status');
+  c.innerHTML = (rawLabel ? `<b class="cap-h">${esc(rawLabel)}</b>` : '') + `<span class="cap-t">${esc(text)}</span>`;
+  sceneEl.appendChild(c);
+  const cw = c.offsetWidth, ch = c.offsetHeight, pad = 12, gap = 10;
+  let cx = r.left + r.width / 2 - vb.left;
+  let left = Math.max(pad, Math.min(vb.width - cw - pad, cx - cw / 2));
+  const objTop = r.top - vb.top, objBottom = r.bottom - vb.top;
+  let top = objTop - ch - gap;
+  if (top < pad) top = objBottom + gap;
+  if (top + ch > vb.height - pad) top = Math.max(pad, vb.height - ch - pad);
+  c.style.left = left.toFixed(1) + 'px';
+  c.style.top = top.toFixed(1) + 'px';
+  c.style.transformOrigin = `${Math.max(12, Math.min(cw - 12, cx - left)).toFixed(0)}px ${top < objTop ? '100%' : '0%'}`;
+  sceneEl.classList.add('has-cap');
+  requestAnimationFrame(() => c.classList.add('show'));
   clearTimeout(caption.t); caption.t = setTimeout(hideCaps, 5200);
 }
 document.addEventListener('click', e => { if (!e.target.closest('.egg')) hideCaps(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideCaps(); });
 document.querySelectorAll('#room .egg').forEach(el => {
   const fire = e => {
     e.stopPropagation();
@@ -979,11 +1072,48 @@ document.querySelectorAll('#room .egg').forEach(el => {
   el.addEventListener('click', fire);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(e); } });
 });
-// ярлыки-подсказки на главных вещах (координаты в процентах сцены 1600×900)
-[['records', 18, 9], ['book', 50.6, 81.6], ['album', 71.2, 96.4], ['dossier', 42.5, 53.4], ['igry', 38.2, 97]].concat(D.letters ? [['letters', 18.1, 80.6]] : []).forEach(([r, x, y]) => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.textContent = D.tags[r];
-  b.style.left = x + '%'; b.style.top = y + '%'; b.addEventListener('click', () => go(r === 'igry' ? 'igry/durak' : r)); sceneEl.appendChild(b);
-});
+/* таблички ар-деко с латунными выносками (координаты в % сцены 1600×900) */
+(() => {
+  const coLayer = $('#callouts');
+  const PLAQUES = [
+    {r:'records', x:18.0, y:8.6,  ax:18.0, ay:12.2, eggs:['shelf']},
+    {r:'dossier', x:42.5, y:8.6,  ax:42.5, ay:16.9, eggs:['portrait']},
+    {r:'book',    x:43.8, y:54.0, ax:49.4, ay:64.6, eggs:['phone']},
+    {r:'igry',    x:42.5, y:80.4, ax:38.8, ay:86.2, eggs:['pouf','chess','chip'], route:'igry/durak'},
+    {r:'album',   x:71.4, y:94.2, ax:71.4, ay:89.6, eggs:['album']}
+  ].concat(D.letters ? [{r:'letters', x:23.5, y:81.4, ax:18.1, ay:69.2, eggs:['drawer']}] : []);
+  const setLit = (p, on) => {
+    document.querySelector(`.tag[data-r="${p.r}"]`)?.classList.toggle('is-lit', on);
+    document.querySelector(`#callouts .co[data-r="${p.r}"]`)?.classList.toggle('is-lit', on);
+    p.eggs.forEach(k => document.querySelector(`#room .egg[data-egg="${k}"]`)?.classList.toggle('is-lit', on));
+  };
+  PLAQUES.forEach(p => {
+    const x1 = +(p.x * 16).toFixed(1), y1 = +(p.y * 9).toFixed(1);
+    const x2 = +(p.ax * 16).toFixed(1), y2 = +(p.ay * 9).toFixed(1);
+    const g = S('g', {class:'co', 'data-r':p.r}, coLayer);
+    S('line', {x1, y1, x2, y2, stroke:'#050a09', 'stroke-width':3.2, 'stroke-opacity':.65, 'stroke-linecap':'round'}, g);
+    S('line', {class:'co-line', x1, y1, x2, y2, 'stroke-width':1.25, 'stroke-linecap':'round'}, g);
+    S('polygon', {class:'co-pin', points:`${x2},${y2 - 4.2} ${x2 + 4.2},${y2} ${x2},${y2 + 4.2} ${x2 - 4.2},${y2}`, 'stroke-width':1.2}, g);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tag'; b.dataset.r = p.r;
+    b.style.left = p.x + '%'; b.style.top = p.y + '%';
+    b.innerHTML = `<svg class="tg-dia" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg><span>${esc(D.tags[p.r])}</span><svg class="tg-arr" viewBox="0 0 8 12" aria-hidden="true"><path d="M2 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    b.addEventListener('click', () => go(p.route || p.r));
+    b.addEventListener('mouseenter', () => setLit(p, true));
+    b.addEventListener('mouseleave', () => setLit(p, false));
+    b.addEventListener('focus', () => setLit(p, true));
+    b.addEventListener('blur', () => setLit(p, false));
+    sceneEl.appendChild(b);
+    p.eggs.forEach(k => {
+      const eg = document.querySelector(`#room .egg[data-egg="${k}"]`);
+      if (!eg) return;
+      eg.addEventListener('mouseenter', () => setLit(p, true));
+      eg.addEventListener('mouseleave', () => setLit(p, false));
+      eg.addEventListener('focus', () => setLit(p, true));
+      eg.addEventListener('blur', () => setLit(p, false));
+    });
+  });
+})();
 
 /* ---------- пластинки ---------- */
 $('#hRec').textContent = D.recordsH; $('#subRec').textContent = D.recordsSub;
