@@ -529,7 +529,9 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .dos-botbtn:hover{background:rgba(201,162,76,.26); border-color:var(--brass-hi); transform:translateY(-2px)}
 .dos-botbtn strong{display:flex; align-items:center; gap:6px; font:400 16px/1.1 var(--deco); letter-spacing:.05em; color:var(--brass-hi)}
 .dos-botbtn small{font:11.5px/1.25 var(--mono); color:#d8cbb0}
-.dos-botnote{margin:12px 0 0; font:italic 15.5px/1.38 var(--serif); color:#d9ceb2}
+.dos-botbtn.is-soon{border-style:dashed; border-color:rgba(241,216,142,.42); background:rgba(201,162,76,.06); opacity:.84; cursor:not-allowed}
+.dos-botbtn.is-soon:hover{background:rgba(201,162,76,.06); border-color:rgba(241,216,142,.42); transform:none}
+.dossier .dos-botnote{margin:12px 0 0; font:italic 600 16px/1.42 var(--serif); color:#e9dfc4}
 @media (max-width:720px){ .dos-botgrid{grid-template-columns:1fr} }
 .dossier h3{margin:34px 0 12px; font:400 28px/1.1 var(--deco); letter-spacing:.09em; color:#3d2608; display:flex; align-items:center; gap:12px}
 .dossier h3::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(160,120,42,.72), transparent)}
@@ -1939,7 +1941,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261226e"></script>
+<script src="oleg.data.js?v=20261226f"></script>
 <script src="oleg.games.js?v=20261226d"></script>
 <script>
 (() => {
@@ -2817,9 +2819,12 @@ if (D.tickets){
 
 /* ---------- досье ---------- */
 const DL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOCK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const botBoxHtml = D.botDownloads ? `<section class="dos-botbox" aria-label="${esc(D.botDownloads.kicker)}">
-  <div class="dos-bothead"><b>${esc(D.botDownloads.kicker)}</b><span>${esc(D.botDownloads.status)}</span></div>
-  <div class="dos-botgrid">${D.botDownloads.items.map(it => `<a class="dos-botbtn" href="${esc(it.href)}" download="${esc(it.dl)}"><strong>${DL_ICON}<span>${esc(it.label)}</span></strong><small>${esc(it.sub)}</small></a>`).join('')}</div>
+  <div class="dos-bothead"><b>${esc(D.botDownloads.kicker)}</b><span class="dos-stamp">${esc(D.botDownloads.status)}</span></div>
+  <div class="dos-botgrid">${D.botDownloads.items.map(it => (D.botDownloads.ready && it.href)
+    ? `<a class="dos-botbtn" href="${esc(it.href)}" download="${esc(it.dl || '')}"><strong>${DL_ICON}<span>${esc(it.label)}</span></strong><small>${esc(it.sub)}</small></a>`
+    : `<button type="button" class="dos-botbtn is-soon" disabled aria-disabled="true"><strong>${LOCK_ICON}<span>${esc(it.label)}</span></strong><small>${esc(it.sub)}</small></button>`).join('')}</div>
   <p class="dos-botnote">${esc(D.botDownloads.note)}</p>
 </section>` : '';
 $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</span><span>${esc(D.dossierMeta[1])}</span></div>
