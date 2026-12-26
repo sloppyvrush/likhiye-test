@@ -705,9 +705,10 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 .gala-right{padding:26px clamp(18px,3vw,34px); display:grid; align-content:start; gap:14px}
 .gala-right.fade{animation:pageIn .24s ease}
-.gala-art{position:relative; aspect-ratio:16/9; border:2px solid #8a6a2c; background:radial-gradient(ellipse at 50% 42%, #1b362e, #0a1411); overflow:hidden; box-shadow:inset 0 0 0 4px #0c1613, inset 0 0 0 5px rgba(241,216,142,.28), 0 10px 22px rgba(0,0,0,.26)}
+.gala-art{position:relative; aspect-ratio:16/9; border:2px solid #8a6a2c; background:radial-gradient(ellipse at 50% 42%, #1b362e, #0a1411); overflow:hidden; box-shadow:0 10px 22px rgba(0,0,0,.26)}
+.gala-art::after{content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 4px rgba(12,22,19,.72), inset 0 0 0 5px rgba(241,216,142,.42), inset 0 0 24px rgba(0,0,0,.22)}
 .gala-art svg,.gala-art img{width:100%; height:100%; display:block; object-fit:cover}
-.gala-art .ga-badge{position:absolute; left:12px; top:10px; padding:3px 9px; background:rgba(8,16,14,.84); border:1px solid rgba(241,216,142,.55); color:#f6e29c; font:11px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase}
+.gala-art .ga-badge{position:absolute; left:12px; top:10px; z-index:2; padding:3px 9px; background:rgba(8,16,14,.84); border:1px solid rgba(241,216,142,.55); color:#f6e29c; font:11px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; box-shadow:0 4px 12px rgba(0,0,0,.45)}
 .gala-meta{display:flex; flex-wrap:wrap; gap:6px 14px; font:12px/1.3 var(--mono); letter-spacing:.05em; color:#6d542c; text-transform:uppercase}
 .gala-right h3{margin:0; font:400 clamp(26px,3.2vw,36px)/1.08 var(--deco); letter-spacing:.05em; color:#3d2608}
 .gala-teaser{margin:0; font:600 19px/1.5 var(--serif); color:#1a130b}
@@ -1554,7 +1555,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261226c"></script>
+<script src="oleg.data.js?v=20261226d"></script>
 <script src="oleg.games.js?v=20261226a"></script>
 <script>
 (() => {
@@ -2537,11 +2538,16 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
     }
     ticketEl.innerHTML = `<div><small>${esc(UI.ticketKicker)}${esc(p.act)}</small><b>${esc(p.title)}</b><span>${esc(p.when)} · ${esc(p.where)} · ${esc(UI.ticketPlace)}</span></div><span class="gt-stamp">★ ${esc(UI.pickedBtn)}</span>`;
   }
+  function artHtml(s){
+    const badge = `<span class="ga-badge">${LANG === 'en' ? 'ACT' : 'АКТ'} ${esc(s.act)} · ${esc(s.group)}</span>`;
+    if (s.img) return `<img src="${esc(s.img)}" alt="${esc(s.title)}" decoding="async">${badge}`;
+    return vigSvg(s);
+  }
   function renderDetail(){
     const s = ST.find(x => x.id === selId) || ST[0];
     const isPicked = pickedId === s.id;
     detailEl.classList.remove('fade'); void detailEl.offsetWidth; detailEl.classList.add('fade');
-    detailEl.innerHTML = `<div class="gala-art" id="galaArtBox">${vigSvg(s)}</div>
+    detailEl.innerHTML = `<div class="gala-art" id="galaArtBox">${artHtml(s)}</div>
       <div class="gala-meta"><span>${esc(s.when)}</span><span>◆</span><span>${esc(s.where)}</span></div>
       <h3>${esc(s.title)}</h3>
       <p class="gala-teaser">${esc(s.teaser)}</p>
@@ -2555,10 +2561,12 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
         <button type="button" class="gala-btn" data-read="${s.id}">${esc(UI.readBtn)}</button>
         <button type="button" class="gala-btn alt${isPicked ? ' picked' : ''}" data-pick="${s.id}">${esc(isPicked ? UI.pickedBtn : UI.pickBtn)}</button>
       </div>`;
-    if (s.img){
-      const im = new Image();
-      im.onload = () => { const box = $('#galaArtBox'); if (box && selId === s.id){ box.innerHTML = `<img src="${esc(s.img)}" alt="${esc(s.title)}"><span class="ga-badge">${LANG === 'en' ? 'ACT' : 'АКТ'} ${esc(s.act)} · ${esc(s.group)}</span>`; } };
-      im.src = s.img;
+    const artImg = $('#galaArtBox img');
+    if (artImg){
+      artImg.addEventListener('error', () => {
+        const box = $('#galaArtBox');
+        if (box && selId === s.id) box.innerHTML = vigSvg(s);
+      }, {once: true});
     }
   }
   function formatLibretto(txt){
@@ -2624,7 +2632,12 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openBook(); } });
   $('#gcOpenBtn').addEventListener('click', e => { e.stopPropagation(); openBook(); });
   foldBtn.addEventListener('click', () => { book.classList.contains('is-open') ? foldBook() : openBook(); });
+  let startsPreloaded = false;
   window.olegEnterStarts = () => {
+    if (!startsPreloaded){
+      startsPreloaded = true;
+      ST.forEach(x => { if (x.img){ const i = new Image(); i.src = x.img; } });
+    }
     clearTimeout(openTimer);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches){ openBook(); return; }
     foldBook();
