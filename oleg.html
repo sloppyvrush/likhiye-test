@@ -24,12 +24,12 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scrollbar-width:none; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility}
+html{max-width:100%; overflow-x:clip; -webkit-text-size-adjust:100%; text-size-adjust:100%; scrollbar-width:none; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility}
 html::-webkit-scrollbar, body::-webkit-scrollbar{width:0; height:0; display:none}
 ::-webkit-scrollbar{width:8px; height:8px}
 ::-webkit-scrollbar-track{background:#08110f}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#efd58b,#b58d3d 52%,#745318); border:1.5px solid #08110f; border-radius:5px}
-body{margin:0; min-height:100svh; background:var(--bg); color:var(--cream); font:600 19.5px/1.54 var(--serif); font-synthesis-weight:none; overflow-x:hidden}
+body{margin:0; max-width:100%; min-height:100svh; background:var(--bg); color:var(--cream); font:600 19.5px/1.54 var(--serif); font-synthesis-weight:none; overflow-x:clip}
 h1,h2,h3,h4,.bar nav a,.back,.suit-btn,.gala-btn,.gala-fbtn,.gala-fold-btn,.dos-cta,.dos-dl,.nc-btn,.tag,.tagsw,.achsw,.bq-head,.gc-top,.gc-main,.gc-open{-webkit-text-stroke:.22px currentColor}
 img{display:block; max-width:100%}
 a{color:inherit}
@@ -62,6 +62,7 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .deco-rule{display:block; width:min(360px,70%); height:14px; margin:12px auto 0; background:
   linear-gradient(var(--brass),var(--brass)) center/100% 1px no-repeat,
   radial-gradient(circle, var(--brass) 0 3px, transparent 4px) center/14px 14px no-repeat}
+.scene-stage{position:relative; width:100%}
 .scene-wrap{position:relative; width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; -webkit-overflow-scrolling:touch}
 .scene{position:relative; width:100%; min-width:860px; aspect-ratio:16/9; margin:0 auto; overflow:hidden}
 .scene > svg{position:absolute; inset:0; width:100%; height:100%; display:block}
@@ -130,7 +131,8 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 @keyframes fall{from{transform:translate(0,-40px)}to{transform:translate(var(--dx,20px),560px)}}
 .mote{animation:mote ease-in-out infinite alternate}
 @keyframes mote{0%{transform:translate(0,0); opacity:0}30%{opacity:var(--o,.7)}100%{transform:translate(var(--mx),var(--my)); opacity:0}}
-.tl{animation:tw 2.6s ease-in-out infinite alternate}
+.tl{animation:none}
+#treeLights .tl{animation:tw 2.6s ease-in-out infinite alternate}
 @keyframes tw{0%{opacity:.25}60%{opacity:1}100%{opacity:.5}}
 #dark{opacity:0; transition:opacity .7s ease}
 .beam,#dustFloor,#dustGreen,#dustSconce,.glowb,.moonfloor,.win-refl{transition:opacity .7s ease}
@@ -149,15 +151,20 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .scene.off .win-refl{opacity:0}
 .scene.off .night-fx{opacity:.9}
 .scene.off .tglow{opacity:.34}
-.scene.no-floor .beam-floor,.scene.no-floor #dustFloor,.scene.no-floor .glow-floor{opacity:0!important}
+.scene.no-floor .beam-floor,.scene.no-floor #dustFloor,.scene.no-floor .glow-floor,.scene.no-floor .scr-floor{opacity:0!important}
 .scene.no-floor .shade-floor{filter:brightness(.52)}
-.scene.no-green .beam-green,.scene.no-green #dustGreen,.scene.no-green .glow-green{opacity:0!important}
+.scene.no-green .beam-green,.scene.no-green #dustGreen,.scene.no-green .glow-green,.scene.no-green .scr-green{opacity:0!important}
 .scene.no-green .shade-green{filter:brightness(.5)}
-.scene.no-sconce .beam-sconce,.scene.no-sconce #dustSconce,.scene.no-sconce .glow-sconce{opacity:0!important}
-.scene.tree-off .tl,.scene.tree-off .tglow,.scene.tree-off .star-halo{opacity:0!important; animation:none!important}
+.scene.no-sconce .beam-sconce,.scene.no-sconce #dustSconce,.scene.no-sconce .glow-sconce,.scene.no-sconce .scr-sconce{opacity:0!important}
+.scene.tree-off #treeLights .tl,.scene.tree-off .tglow,.scene.tree-off .star-halo{opacity:0!important; animation:none!important}
 .scene.tree-off .star-core{fill:#5a2420; stroke:#7a6842}
 .shade-floor,.shade-green,.star-core{transition:filter .5s ease, fill .5s ease}
-.tl,.star-halo{transition:opacity .65s ease}
+#treeLights .tl,.star-halo{transition:opacity .65s ease}
+.scr-floor,.scr-green,.scr-sconce{transition:opacity .7s ease}
+#wallPlaylist{cursor:pointer; transition:filter .2s ease}
+#wallPlaylist:hover,#wallPlaylist:focus-visible{filter:brightness(1.16) drop-shadow(0 0 10px rgba(241,216,142,.48))}
+#wallPlaylist .wp-glint{opacity:.18; transition:opacity .25s ease}
+#wallPlaylist:hover .wp-glint{opacity:.42}
 #wallSwitch{cursor:pointer}
 #wallSwitch .sw-toggle{transition:transform .2s cubic-bezier(.22,1,.36,1); transform-box:fill-box; transform-origin:center}
 .scene.off #wallSwitch .sw-toggle{transform:translateY(8px)}
@@ -174,15 +181,19 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .med-drawer.open .med-items{opacity:1; transform:translateY(0)}
 .med-drawer.open .med-peek{opacity:0}
 
-/* спрятанная новогодняя Sloppy физически ЗА правой шторой (внутри SVG) */
-#rightCurtain,#mkRightCurtain{transition:transform .52s cubic-bezier(.22,1,.36,1); transform-origin:1600px 52px; cursor:pointer}
-.scene.sloppy-open #rightCurtain,.scene.sloppy-open #mkRightCurtain{transform:translateX(54px)}
-#sloppySvg .sloppy-actor{transform:translate(106px, 4px) rotate(2deg); transform-origin:1500px 520px; transition:transform .54s cubic-bezier(.22,1.14,.36,1), filter .35s ease; cursor:pointer}
-.scene.sloppy-open #sloppySvg .sloppy-actor{transform:translate(-52px, -4px) rotate(-2deg); filter:drop-shadow(-8px 6px 14px rgba(0,0,0,.55))}
-#sloppySvg .sp-tinsel-svg{opacity:.72; transition:opacity .28s ease}
+/* спрятанная новогодняя Sloppy физически ЗА правой шторой (внутри SVG) + мягкое колыхание штор */
+@keyframes curtainSwayL{from{transform:skewX(.25deg)}to{transform:skewX(-.38deg)}}
+@keyframes curtainSwayR{from{transform:skewX(-.25deg)}to{transform:skewX(.38deg)}}
+#leftCurtainG{transform-origin:860px 54px; animation:curtainSwayL 9.5s ease-in-out infinite alternate}
+#rightCurtainG,#mkRightCurtain{transition:transform .52s cubic-bezier(.22,1,.36,1); transform-origin:1564px 54px; cursor:pointer}
+.scene:not(.sloppy-open) #rightCurtainG{animation:curtainSwayR 10.5s ease-in-out infinite alternate}
+.scene.sloppy-open #rightCurtainG,.scene.sloppy-open #mkRightCurtain{animation:none; transform:translateX(20px) skewX(-1.4deg)}
+#sloppySvg .sloppy-actor{opacity:0; pointer-events:none; transform:translate(136px, 4px) rotate(2deg); transform-origin:1500px 520px; transition:transform .54s cubic-bezier(.22,1.14,.36,1), opacity .28s ease, filter .35s ease; cursor:pointer}
+.scene.sloppy-open #sloppySvg .sloppy-actor{opacity:1; pointer-events:auto; transform:translate(-26px, -2px) rotate(-2deg); filter:drop-shadow(-8px 6px 14px rgba(0,0,0,.55))}
+#sloppySvg .sp-tinsel-svg{opacity:0; transition:opacity .28s ease}
 .scene.sloppy-open #sloppySvg .sp-tinsel-svg{opacity:0}
 #sloppyPeek{cursor:pointer}
-.sloppy-pop{position:absolute; z-index:7; right:14.2%; top:31%; width:min(278px, 64vw); display:grid; gap:8px; justify-items:end; opacity:0; transform:translateX(10px) scale(.96); pointer-events:none; transition:opacity .28s ease, transform .32s cubic-bezier(.22,1,.36,1)}
+.sloppy-pop{position:absolute; z-index:7; right:12.6%; top:31%; width:min(278px, 64vw); display:grid; gap:8px; justify-items:end; opacity:0; transform:translateX(10px) scale(.96); pointer-events:none; transition:opacity .28s ease, transform .32s cubic-bezier(.22,1,.36,1)}
 .scene.sloppy-open .sloppy-pop{opacity:1; transform:none; pointer-events:auto}
 .sloppy-say{margin:0; padding:11px 14px 12px; background:#f5ecd4; color:#231a12; border:1px solid #c9a24c; border-radius:12px 12px 2px 12px; font:600 18px/1.22 var(--hand); box-shadow:0 12px 26px rgba(0,0,0,.62)}
 .sloppy-tag{display:inline-flex; align-items:center; gap:8px; padding:7px 12px; background:linear-gradient(180deg,#182f28,#0d1a16); border:1px solid var(--brass-hi); border-radius:2px; text-decoration:none; color:var(--brass-hi); font:400 15px/1 var(--deco); letter-spacing:.07em; box-shadow:0 8px 18px rgba(0,0,0,.58)}
@@ -190,7 +201,7 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .sloppy-tag span{font:12px/1 var(--mono); color:#d8c9a0}
 .sloppy-tag:hover{background:#214036}
 
-.scene-hud{position:absolute; z-index:4; right:1.6%; bottom:3%; display:flex; align-items:center; gap:8px}
+.scene-hud{position:absolute; z-index:8; right:14px; bottom:14px; display:flex; align-items:center; gap:8px}
 .tagsw,.achsw{height:38px; display:inline-flex; align-items:center; gap:8px; padding:0 12px 0 9px; border:1px solid rgba(201,162,76,.75); border-radius:2px; cursor:pointer;
   background:linear-gradient(180deg, rgba(22,38,33,.94), rgba(11,18,16,.96)); color:var(--brass-hi); font:400 clamp(12px,1.02vw,15px)/1 var(--deco); letter-spacing:.08em; white-space:nowrap;
   box-shadow:inset 0 0 0 2px rgba(10,18,16,.88), inset 0 0 0 2.5px rgba(241,216,142,.2), 0 6px 16px rgba(0,0,0,.55);
@@ -226,15 +237,18 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 @media (max-width:760px){ .ach-list{grid-template-columns:1fr} .sloppy-pop{top:23%; right:4.5%; width:min(248px, 64vw)} .sloppy-say{font-size:16px} }
 
 /* подпись к мелочи */
-.cap{position:absolute; z-index:5; width:min(286px, calc(100% - 24px)); padding:10px 14px 12px;
+.cap{position:absolute; z-index:5; width:min(300px, calc(100% - 24px)); padding:11px 14px 12px;
   background:linear-gradient(180deg, rgba(15,30,26,.98), rgba(9,16,14,.99)); color:var(--cream);
   border:1px solid rgba(201,162,76,.85); border-radius:2px;
   font:italic 500 clamp(14px,1.18vw,16.5px)/1.36 var(--serif);
   box-shadow:inset 0 0 0 2px rgba(10,18,16,.9), inset 0 0 0 2.75px rgba(241,216,142,.26), 0 12px 28px rgba(0,0,0,.68);
   transform:scale(.94); opacity:0; transition:opacity .2s ease-out, transform .24s cubic-bezier(.22,1,.36,1); pointer-events:none}
+.cap.has-cta{pointer-events:auto}
 .cap::before{content:""; position:absolute; top:-1px; left:18%; right:18%; height:2px; background:linear-gradient(90deg,transparent,var(--brass-hi),transparent)}
 .cap .cap-h{display:block; margin:0 0 4px; font:400 12px/1.15 var(--deco); letter-spacing:.12em; text-transform:uppercase; font-style:normal; color:var(--brass-hi)}
 .cap .cap-t{display:block}
+.cap .cap-go{margin-top:9px; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--brass-hi); border-radius:2px; background:rgba(201,162,76,.16); color:var(--brass-hi); font:400 14px/1 var(--deco); letter-spacing:.06em; font-style:normal; cursor:pointer; transition:background .16s ease, color .16s ease}
+.cap .cap-go:hover{background:rgba(201,162,76,.32); color:#fff6dc}
 .cap.show{opacity:1; transform:scale(1)}
 .zina{position:absolute; z-index:6; left:50%; top:16%; transform:translate(-50%,-10px); opacity:0; max-width:min(440px, 80%); padding:10px 16px 12px; border-radius:14px; background:#f4ead2; color:#2a1e14; font:19px/1.3 var(--hand); box-shadow:0 10px 26px rgba(0,0,0,.55); transition:.5s}
 .zina small{display:block; font:11px var(--mono); letter-spacing:.08em; color:#7a6a52}
@@ -270,6 +284,9 @@ footer a{color:#cdbf98}
 .nowline button:hover{background:#21160b}
 .nowline button[hidden]{display:none}
 .nowbox{display:grid; gap:8px; justify-items:end}
+.shelf-ctl{display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap}
+.shelf-sp{display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border:1px solid rgba(201,162,76,.72); border-radius:2px; background:linear-gradient(180deg,#1a332b,#0e1b17); color:var(--brass-hi); font:400 15px/1 var(--deco); letter-spacing:.06em; text-decoration:none; white-space:nowrap; transition:border-color .16s, background .16s}
+.shelf-sp:hover{border-color:var(--brass-hi); background:linear-gradient(180deg,#25483d,#142822); color:#fff4d0}
 .vol{display:flex; align-items:center; gap:10px; font:13px var(--mono); color:#9c9070}
 .vol input{width:160px; accent-color:var(--brass)}
 @media (max-width:760px){ .nowbox{justify-items:start} }
@@ -381,26 +398,101 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .entry .t.x{text-decoration:line-through; text-decoration-color:#a8261f; text-decoration-thickness:2px}
 .entry .p{font:24px/1.15 var(--hand); color:#2a2a3a; margin-top:4px; max-width:46ch}
 
-/* фотоальбом */
-.album{max-width:1040px; margin:0 auto; padding:clamp(12px,2vw,22px); background:#3a1220; border-radius:6px; box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 0 0 3px #5a2232}
-.spread{display:grid; grid-template-columns:1fr 1fr; gap:6px}
-.apage{position:relative; min-height:440px; padding:28px 24px 34px; background:#2f2f2d; background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size:4px 4px; display:flex; flex-direction:column; gap:26px; align-items:center; justify-content:center}
-.apage .pn{position:absolute; bottom:10px; font:12px var(--mono); color:#8a8a84}
-.ph{position:relative; width:min(78%, 300px); text-align:center}
-.ph .fr{position:relative; aspect-ratio:4/3; background:#e9e4d6; padding:7px; box-shadow:0 4px 8px rgba(0,0,0,.5); transform:rotate(var(--r,0deg))}
-.ph .fr.tall{aspect-ratio:3/4; width:70%; margin:0 auto}
-.ph .fr img{width:100%; height:100%; object-fit:cover; filter:sepia(.35) contrast(1.05)}
-.ph .none{width:100%; height:100%; display:grid; place-items:center; align-content:center; gap:8px; background:linear-gradient(135deg,#8a7a5c,#5d523e); color:#f1e6c9}
-.ph .none svg{width:30%; fill:rgba(0,0,0,.25)}
-.ph .none b{font:11px var(--mono); letter-spacing:.12em; text-transform:uppercase; background:rgba(168,38,31,.85); padding:3px 6px; transform:rotate(-5deg)}
-.ph .fr::before,.ph .fr::after{content:""; position:absolute; width:22px; height:22px; background:linear-gradient(135deg,#1b1b1a 50%, transparent 50%)}
-.ph .fr::before{left:-4px; top:-4px}
-.ph .fr::after{right:-4px; bottom:-4px; transform:rotate(180deg)}
-.ph .c{margin-top:10px; font:22px/1.1 var(--hand); color:#ecebe4}
-.apager{display:flex; justify-content:space-between; align-items:center; margin-top:14px}
+/* фотоальбом: 3D-перелистывание страниц как у Вити (форматы 4:3 и 3:4) */
+.oalb-wrap{position:relative; max-width:1040px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; overflow-x:clip}
+.oalb-book{--pw:min(44vw, 460px); position:relative; padding:clamp(10px,1.5vw,18px); border-radius:8px;
+  background:radial-gradient(ellipse at 25% 15%, rgba(201,162,76,.12), transparent 60%), linear-gradient(155deg,#5a1626,#340b15 62%,#22060d);
+  border:1.5px solid #8a6430; box-shadow:inset 0 0 0 4px #2b0911, inset 0 0 0 5px rgba(241,216,142,.38), 0 26px 54px rgba(0,0,0,.68)}
+.oalb-book::before,.oalb-book::after{content:""; position:absolute; top:14px; bottom:14px; width:8px; pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(232,220,196,.24) 0 1px, rgba(0,0,0,.35) 1px 2px)}
+.oalb-book::before{left:6px}
+.oalb-book::after{right:6px}
+.oalb-sp{position:relative; display:flex; perspective:2600px; touch-action:pan-y}
+.oalb-pg{position:relative; width:var(--pw); aspect-ratio:3/4; overflow:hidden; container-type:size;
+  background:radial-gradient(ellipse at 40% 30%, #343330, #1f1f1d 78%); color:#ece8dc;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden}
+.oalb-pg::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.45;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px); background-size:4px 4px}
+.oalb-pg.l{box-shadow:inset -18px 0 24px -14px rgba(0,0,0,.65)}
+.oalb-pg.r{box-shadow:inset 18px 0 24px -14px rgba(0,0,0,.65)}
+.oalb-leaf{position:absolute; top:0; height:100%; width:50%; transform-style:preserve-3d; z-index:6; transition:transform .72s cubic-bezier(.45,.05,.3,1)}
+.oalb-leaf .oalb-pg{position:absolute; inset:0; width:100%; height:100%}
+.oalb-leaf .back{transform:rotateY(180deg)}
+.oalb-leaf::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,.34), transparent 58%); opacity:0; transition:opacity .72s; z-index:4}
+.oalb-leaf.go::after{opacity:1}
+.oalb-first{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12cqw; text-align:center; gap:5cqw}
+.oalb-first .of-k{font:700 max(10px, 2.7cqw)/1.2 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:#d8c186}
+.oalb-first .of-rule{width:46%; height:1px; background:linear-gradient(90deg, transparent, #c9a24c, transparent)}
+.oalb-first p{margin:0; font:600 clamp(20px, 6.2cqw, 34px)/1.2 var(--hand); color:#f1e8d2; transform:rotate(-2deg); max-width:16ch}
+.oalb-first small{font:italic 600 max(12px, 3.2cqw)/1.3 var(--serif); color:#b7b1a1}
+.oalb-body{position:absolute; inset:4.2cqw 5cqw 9cqw; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:2cqw}
+.oalb-body.k-pp{flex-direction:row; align-items:center; justify-content:space-between; gap:3cqw}
+.oalb-body.k-pp .oalb-it:first-child{align-self:flex-start; margin-top:4cqw}
+.oalb-body.k-pp .oalb-it:last-child{align-self:flex-end; margin-bottom:4cqw}
+.oalb-body.k-ll{justify-content:space-evenly}
+.oalb-body.k-pl{justify-content:space-between; padding:1cqw 0}
+.oalb-it{position:relative; display:flex; flex-direction:column; align-items:center; width:var(--iw, 72cqw); margin:0; padding:0; border:0; background:none; color:inherit;
+  transform:translateX(var(--ox, 0)) rotate(var(--rr, 0deg)); transition:transform .22s ease}
+.oalb-it.is-zoom{cursor:pointer}
+.oalb-it.is-zoom:hover{transform:translateX(var(--ox, 0)) rotate(0deg) scale(1.03)}
+.oalb-fr{position:relative; width:100%; aspect-ratio:var(--ar, 4/3); background:#eee7d6; padding:2.4%; box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.oalb-fr img{width:100%; height:100%; object-fit:cover; object-position:50% 22%; filter:sepia(.2) contrast(1.04); display:block}
+.oalb-fr .none{width:100%; height:100%; display:grid; place-items:center; align-content:center; gap:6px; background:linear-gradient(135deg,#7e7056,#4f4534); color:#f1e6c9}
+.oalb-fr .none svg{width:24%; fill:rgba(0,0,0,.28)}
+.oalb-fr .none b{font:700 max(8.5px, 2.2cqw)/1.1 var(--mono); letter-spacing:.1em; text-transform:uppercase; background:rgba(154,34,28,.88); padding:3px 6px; transform:rotate(-4deg)}
+.oalb-cn{position:absolute; inset:-1.6%; pointer-events:none; z-index:2;
+  background:linear-gradient(135deg,#131210 0 8.5%,transparent 8.8%), linear-gradient(225deg,#131210 0 8.5%,transparent 8.8%), linear-gradient(45deg,#131210 0 8.5%,transparent 8.8%), linear-gradient(315deg,#131210 0 8.5%,transparent 8.8%);
+  filter:drop-shadow(0 0 1px rgba(241,216,142,.22))}
+.oalb-cap{margin-top:1.5cqw; max-width:98%; font:600 clamp(11.5px, 3.35cqw, 17px)/1.06 var(--hand); color:#f0ece2; text-align:center}
+.oalb-pn{position:absolute; left:0; right:0; bottom:2.4cqw; text-align:center; font:max(10px, 2.6cqw)/1 var(--mono); color:#9c998e; letter-spacing:.08em}
+.oalb-nav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1.5px solid #c9a24c; background:rgba(14,24,20,.92); color:var(--brass-hi); font:700 28px/1 var(--serif); display:grid; place-items:center; cursor:pointer; z-index:8; box-shadow:0 8px 18px rgba(0,0,0,.55)}
+.oalb-nav:hover:not(:disabled){background:#213a31}
+.oalb-nav:disabled{opacity:.25; cursor:default}
+.oalb-nav.p{left:-56px}
+.oalb-nav.n{right:-56px}
+.oalb-tip{margin:0; font:italic 15.5px/1.3 var(--serif); color:#cfc3a0; text-align:center}
+.apager{width:100%; max-width:calc(var(--pw, 460px) * 2 + 36px); display:flex; justify-content:space-between; align-items:center; margin-top:4px}
 .apager button{padding:8px 14px; background:#120c08; border:1px solid #8a6a2c; color:var(--brass-hi); font:400 17px var(--deco); cursor:pointer}
 .apager button:disabled{opacity:.35; cursor:default}
 .apager span{font:13px var(--mono); color:#c9bfa5}
+@media (max-width:1180px){ .oalb-nav{display:none} }
+@media (max-width:760px){
+  .oalb-book{--pw:min(calc(100vw - 56px), 420px)}
+  .oalb-leaf{width:100%}
+  .oalb-pg.l,.oalb-pg.r{box-shadow:inset 12px 0 18px -12px rgba(0,0,0,.5)}
+}
+.alb-zoom{position:relative; max-width:min(760px, 94vw); background:#f4ecda; padding:14px 14px 18px; border-radius:4px; box-shadow:0 28px 70px rgba(0,0,0,.85); color:#1e1710; text-align:center}
+.alb-zoom img{position:relative; z-index:1; max-height:74svh; max-width:100%; width:auto; margin:0 auto; display:block; filter:sepia(.12) contrast(1.03)}
+.alb-zoom p{margin:10px 0 0; font:600 22px/1.15 var(--hand); color:#1f2f6b}
+.alb-zoom .nc-x{position:absolute; right:-14px; top:-14px; z-index:5; width:36px; height:36px; border-radius:50%; border:1.5px solid #c9a24c; background:#0d1714; color:var(--brass-hi); font:22px/1 var(--serif); cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.5)}
+
+/* личный архив: секретер из красного дерева + общая полоса навигации подразделов */
+.arch-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:0 0 20px}
+.arch-bar .back{margin:0}
+.arch-pills{display:flex; flex-wrap:wrap; gap:6px; margin-left:auto}
+.arch-pills a{padding:7px 12px; border:1px solid rgba(201,162,76,.42); background:#0f1c18; color:#d7c8a0; font:400 15px/1 var(--deco); letter-spacing:.05em; text-decoration:none}
+.arch-pills a:hover{border-color:var(--brass-hi); color:var(--cream)}
+.arch-pills a[aria-current="page"]{background:#213a31; border-color:var(--brass-hi); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
+@media (max-width:760px){ .arch-pills{margin-left:0} }
+
+.sec-desk{position:relative; max-width:1060px; margin:18px auto 0; padding:clamp(22px,3.6vw,44px); border-radius:12px; border:14px solid #2b160a;
+  background:radial-gradient(ellipse at 50% 18%, rgba(255,214,132,.14), transparent 58%), radial-gradient(ellipse at 50% 50%, #1d5738 0%, #133c26 68%, #0c2618 100%);
+  box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 0 8px rgba(8,24,15,.5), inset 0 0 80px rgba(0,0,0,.62), 0 0 0 2px #100804, 0 28px 56px rgba(0,0,0,.68)}
+.sec-desk::before{content:""; position:absolute; inset:14px; border:1px solid rgba(241,216,142,.28); border-radius:6px; pointer-events:none}
+.sec-grid{position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:24px 28px}
+.sec-item{position:relative; display:grid; grid-template-columns:126px minmax(0,1fr); gap:18px; align-items:center; text-align:left; padding:18px 20px; border-radius:6px; text-decoration:none;
+  background:linear-gradient(160deg, rgba(16,28,23,.88), rgba(8,16,13,.94)); border:1.5px solid rgba(201,162,76,.48);
+  box-shadow:0 12px 26px rgba(0,0,0,.46); transition:transform .22s cubic-bezier(.22,1.1,.36,1), border-color .2s, box-shadow .22s}
+.sec-item:hover,.sec-item:focus-visible{transform:translateY(-4px); border-color:var(--brass-hi); box-shadow:0 18px 34px rgba(0,0,0,.6), 0 0 18px rgba(241,216,142,.2)}
+.sec-art{width:126px; height:106px; display:grid; place-items:center}
+.sec-art svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.sec-meta small{display:block; font:10.5px/1.2 var(--mono); letter-spacing:.11em; color:#cdb474; text-transform:uppercase}
+.sec-meta h3{margin:4px 0 6px; font:400 clamp(22px,2.4vw,28px)/1.08 var(--deco); color:var(--brass-hi)}
+.sec-meta p{margin:0 0 10px; font:600 16.5px/1.38 var(--serif); color:#e9dfc4}
+.sec-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font:11.5px/1.2 var(--mono); color:#b8a576}
+.sec-foot b{color:var(--brass-hi); font-family:var(--deco); font-size:15px; font-weight:400; letter-spacing:.05em}
+@media (max-width:860px){ .sec-grid{grid-template-columns:1fr} }
+@media (max-width:520px){ .sec-item{grid-template-columns:1fr; justify-items:center; text-align:center} .sec-foot{justify-content:center} }
 
 /* досье: частное портфолио ар-деко 1996 */
 .dossier{max-width:1040px; margin:0 auto; padding:clamp(22px,4.2vw,52px); background:radial-gradient(ellipse at 18% 8%, rgba(255,252,244,.8), transparent 55%), #f2e9d3; color:var(--ink); position:relative; box-shadow:0 24px 52px rgba(0,0,0,.62); overflow:hidden}
@@ -427,6 +519,18 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .fields dt,.fields dd{padding:8px 0; border-bottom:1px solid rgba(184,143,58,.24)}
 .fields dt{padding-right:16px; font:700 12.5px/1.55 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:#4e3b1c}
 .fields dd{margin:0; font:700 18.5px/1.38 var(--serif); color:#18120b}
+.dos-main{display:grid; gap:20px; align-content:start}
+.dos-botbox{padding:18px 20px; background:linear-gradient(160deg,#152a24,#0c1814); color:var(--cream); border:1.5px solid #b88f3a; box-shadow:inset 0 0 0 4px #0c1814, inset 0 0 0 5px rgba(241,216,142,.28), 0 12px 26px rgba(0,0,0,.22)}
+.dos-bothead{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.dos-bothead b{font:700 11.5px/1.2 var(--mono); letter-spacing:.12em; color:#e6c97a; text-transform:uppercase}
+.dos-bothead .dos-stamp{padding:3px 9px; border:1px solid #f1d88e; color:#f6e29c; font:700 10.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; background:rgba(201,162,76,.14)}
+.dos-botgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.dos-botbtn{display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:11px 12px; border:1px solid rgba(241,216,142,.62); background:rgba(201,162,76,.12); color:#fff2cf; text-decoration:none; transition:background .16s, border-color .16s, transform .14s}
+.dos-botbtn:hover{background:rgba(201,162,76,.26); border-color:var(--brass-hi); transform:translateY(-2px)}
+.dos-botbtn strong{display:flex; align-items:center; gap:6px; font:400 16px/1.1 var(--deco); letter-spacing:.05em; color:var(--brass-hi)}
+.dos-botbtn small{font:11.5px/1.25 var(--mono); color:#d8cbb0}
+.dos-botnote{margin:12px 0 0; font:italic 15.5px/1.38 var(--serif); color:#d9ceb2}
+@media (max-width:720px){ .dos-botgrid{grid-template-columns:1fr} }
 .dossier h3{margin:34px 0 12px; font:400 28px/1.1 var(--deco); letter-spacing:.09em; color:#3d2608; display:flex; align-items:center; gap:12px}
 .dossier h3::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(160,120,42,.72), transparent)}
 .dossier p{margin:0 0 10px; font-size:19.5px; font-weight:600; line-height:1.54; color:#19130c}
@@ -465,11 +569,6 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .pcard-table::after{content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(45deg, rgba(0,0,0,.045) 0 2px, transparent 2px 4px); pointer-events:none; z-index:0}
 .baize-watermark{position:absolute; left:50%; top:50%; width:min(520px, 76%); aspect-ratio:2.1; transform:translate(-50%,-50%); border:1.5px solid rgba(241,216,142,.12); border-radius:50%; display:grid; place-items:center; pointer-events:none; z-index:0}
 .baize-watermark span{font:400 clamp(18px,3.2vw,34px)/1 var(--deco); letter-spacing:.26em; color:rgba(241,216,142,.11); text-transform:uppercase; white-space:nowrap}
-.baize-chip{position:absolute; width:36px; height:36px; border-radius:50%; pointer-events:none; z-index:1; box-shadow:0 5px 10px rgba(0,0,0,.55), inset 0 0 0 4px rgba(241,226,184,.88), inset 0 0 0 7px rgba(0,0,0,.3); opacity:.85}
-.baize-chip.c1{left:18px; top:18px; background:#8e1f24}
-.baize-chip.c2{left:36px; top:28px; width:30px; height:30px; background:#1c1b1a}
-.baize-chip.c3{right:18px; bottom:18px; background:#1c1b1a}
-.baize-chip.c4{right:40px; bottom:24px; width:30px; height:30px; background:#a67e2b}
 .baize-links{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible}
 .baize-links .bl-path{fill:none; stroke-linecap:round; opacity:.08; transition:opacity .2s ease, stroke-width .2s ease}
 .baize-links.is-focus .bl-path{opacity:.025}
@@ -601,7 +700,8 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .zb-plate blockquote{margin:0; font:italic 600 16px/1.36 var(--serif); color:#362216}
 .zb-plate .zb-hint{display:block; margin-top:12px; padding-top:8px; border-top:1px solid rgba(143,24,32,.25); font:700 11px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#5a3b14}
 
-.zcard-cap{margin:10px 0 0; text-align:center; font:11.5px/1.3 var(--mono); letter-spacing:.06em; color:#cdbf98}
+.zcard-cap{display:block; width:100%; margin:10px auto 0; padding:6px 10px; border:0; background:none; text-align:center; font:600 12px/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:#e2d0a2; cursor:pointer; transition:color .16s ease}
+.zcard-cap:hover{color:var(--brass-hi)}
 .nc-veil{padding:16px 18px; margin:12px 0; border:1px dashed rgba(201,162,76,.62); background:rgba(82,16,26,.28); color:#f3e6ca; font:600 17.5px/1.45 var(--serif)}
 
 .npc-card .nc-suit{font:700 12.5px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--sc, var(--brass-hi)); margin:0 36px 6px 0}
@@ -649,35 +749,30 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .srail:hover .srail-tip,.srail.is-drag .srail-tip{opacity:1; transform:none}
 @media (max-width:760px){ .block{width:min(1120px, calc(100vw - 42px))} .srail{right:2px; width:14px} .srail-knob{width:16px; height:16px; margin-left:-8px} .srail-knob svg{width:12px; height:12px} .srail-tip{display:none} }
 
-/* брошюра стартов: 3D-раскрывающаяся программа «Белые ночи» 1997 */
+/* брошюра стартов: спокойная обложка-приглашение, раскрывается по клику без исчезающих блоков */
 .gala-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
 .gala-fold-btn{height:38px; padding:0 14px; border:1px solid rgba(201,162,76,.62); background:#0f1c18; color:var(--brass-hi); font:400 16px/1 var(--deco); letter-spacing:.06em; cursor:pointer; transition:border-color .16s, background .16s}
 .gala-fold-btn:hover{border-color:var(--brass-hi); background:#1b322b}
-.gala-stage{position:relative; perspective:2400px; overflow:visible}
-.gala-book{position:relative; width:100%; transform-style:preserve-3d; transform:translateX(0); transition:transform 1.05s cubic-bezier(.24,.88,.26,1)}
-.gala-book.is-closed{transform:translateX(-25%)}
-.gala-book .gala-spread{position:relative; opacity:1; transition:opacity .4s ease .08s; pointer-events:auto}
-.gala-book.is-closed .gala-spread{opacity:0; pointer-events:none; transition:opacity .26s ease}
-.gala-cover-door{position:absolute; top:0; bottom:0; left:50%; width:50%; transform-origin:left center; transform-style:preserve-3d; transform:rotateY(0deg); visibility:visible; z-index:10; cursor:pointer;
-  transition:transform .96s cubic-bezier(.24,.88,.26,1), visibility 0s linear 0s}
-.gala-book.is-open .gala-cover-door{transform:rotateY(-180deg); visibility:hidden; pointer-events:none;
-  transition:transform .96s cubic-bezier(.24,.88,.26,1), visibility 0s linear .96s}
-.gala-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:34px 28px}
-.gala-front{background:#0b0c0d radial-gradient(circle at 50% 24%, rgba(201,162,76,.16), transparent 58%); background-image:radial-gradient(circle at 50% 24%, rgba(201,162,76,.16), transparent 58%), linear-gradient(155deg,#18191b 0%,#090a0b 65%,#13110d 100%); color:var(--brass-hi); justify-content:flex-start; padding-top:clamp(54px, 9vh, 104px);
-  box-shadow:inset 0 0 0 6px #090a0b, inset 0 0 0 8px #c9a24c, inset 0 0 0 14px #090a0b, inset 0 0 0 15.5px rgba(241,216,142,.55), 0 28px 60px rgba(0,0,0,.78)}
-.gala-front .gc-sun{width:130px; height:64px; margin-bottom:14px; background:repeating-conic-gradient(from -90deg at 50% 100%, #e6c66f 0 4deg, transparent 4deg 11deg); -webkit-mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%); mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%)}
-.gala-front .gc-top{font:400 18px/1.2 var(--deco); letter-spacing:.18em; color:#f2e5c2}
-.gala-front .gc-main{margin:10px 0 6px; font:400 clamp(32px,5vw,44px)/1.05 var(--deco); letter-spacing:.09em; color:#f6df98; text-shadow:0 0 22px rgba(201,162,76,.3)}
-.gala-front .gc-rule{width:56%; height:1px; background:linear-gradient(90deg,transparent,#c9a24c,transparent); margin:12px 0}
-.gala-front .gc-sub{font:italic 17px/1.35 var(--serif); color:#e2d3b0; max-width:28ch}
-.gala-front .gc-where{margin-top:12px; font:11.5px/1.35 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#b6a273}
-.gala-front .gc-hand{margin-top:20px; font:700 30px/1 var(--hand); color:#9fb6ff; transform:rotate(-7deg)}
-.gala-front .gc-open{margin-top:22px; padding:10px 18px; border:1px solid #f1d88e; background:rgba(201,162,76,.14); color:#f6e29c; font:400 17px/1 var(--deco); letter-spacing:.08em; cursor:pointer; transition:background .2s}
-.gala-front .gc-open:hover{background:rgba(201,162,76,.3)}
-.gala-back{transform:rotateY(180deg); background:linear-gradient(160deg,#162620,#0b1512); color:#f1e3c2; border:1.5px solid #c9a24c; box-shadow:inset 0 0 0 8px #0c1714, inset 0 0 0 9px rgba(201,162,76,.35)}
-.gala-back h4{margin:0 0 12px; font:400 24px/1 var(--deco); letter-spacing:.14em; color:#f6df98}
-.gala-back p{margin:0; font:italic 18px/1.5 var(--serif); color:#e6d9b8; max-width:26ch}
-.gala-back small{margin-top:18px; font:11.5px var(--mono); color:#b9a473; letter-spacing:.08em}
+.gala-fold-btn[hidden]{display:none}
+.gala-stage{position:relative; perspective:2200px}
+.gala-book.is-closed .gala-spread{display:none}
+.gala-book.is-open .gala-cover-card{display:none}
+.gala-book.is-open .gala-spread{display:block; animation:galaUnfold .46s cubic-bezier(.22,1,.36,1); transform-origin:top center}
+@keyframes galaUnfold{from{opacity:0; transform:rotateX(-8deg) translateY(12px) scale(.985)}to{opacity:1; transform:none}}
+.gala-cover-card{max-width:520px; min-height:480px; margin:0 auto; border-radius:6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 34px;
+  background:#0b0c0d radial-gradient(circle at 50% 24%, rgba(201,162,76,.18), transparent 60%), linear-gradient(155deg,#18191b 0%,#090a0b 65%,#13110d 100%); color:var(--brass-hi);
+  box-shadow:inset 0 0 0 6px #090a0b, inset 0 0 0 8px #c9a24c, inset 0 0 0 14px #090a0b, inset 0 0 0 15.5px rgba(241,216,142,.55), 0 28px 60px rgba(0,0,0,.78);
+  transition:transform .24s ease, box-shadow .24s ease}
+.gala-cover-card:hover{transform:translateY(-3px); box-shadow:inset 0 0 0 6px #090a0b, inset 0 0 0 8px #f1d88e, inset 0 0 0 14px #090a0b, inset 0 0 0 15.5px rgba(241,216,142,.72), 0 32px 66px rgba(0,0,0,.84)}
+.gala-cover-card .gc-sun{width:136px; height:68px; margin-bottom:16px; background:repeating-conic-gradient(from -90deg at 50% 100%, #e6c66f 0 4deg, transparent 4deg 11deg); -webkit-mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%); mask:radial-gradient(circle at 50% 100%, transparent 0 30%, #000 31%)}
+.gala-cover-card .gc-top{font:400 18px/1.2 var(--deco); letter-spacing:.18em; color:#f2e5c2}
+.gala-cover-card .gc-main{margin:12px 0 8px; font:400 clamp(32px,5vw,46px)/1.05 var(--deco); letter-spacing:.09em; color:#f6df98; text-shadow:0 0 22px rgba(201,162,76,.3)}
+.gala-cover-card .gc-rule{width:56%; height:1px; background:linear-gradient(90deg,transparent,#c9a24c,transparent); margin:12px 0}
+.gala-cover-card .gc-sub{font:italic 18px/1.38 var(--serif); color:#e2d3b0; max-width:30ch}
+.gala-cover-card .gc-where{margin-top:12px; font:11.5px/1.35 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#b6a273}
+.gala-cover-card .gc-hand{margin-top:20px; font:700 30px/1 var(--hand); color:#9fb6ff; transform:rotate(-6deg)}
+.gala-cover-card .gc-open{margin-top:22px; padding:11px 22px; border:1.5px solid #f1d88e; background:rgba(201,162,76,.16); color:#f6e29c; font:400 17px/1 var(--deco); letter-spacing:.08em; cursor:pointer; transition:background .2s}
+.gala-cover-card .gc-open:hover{background:rgba(201,162,76,.32)}
 
 .gala-spread{background:radial-gradient(ellipse at 50% 0%, rgba(255,251,238,.96), #eee2c7 72%); color:#18120b; border:2px solid #8a6a2c; border-radius:4px;
   box-shadow:inset 0 0 0 6px #0d1613, inset 0 0 0 7.5px #c9a24c, 0 28px 60px rgba(0,0,0,.72); overflow:hidden}
@@ -748,14 +843,16 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .st-btn{padding:8px 14px; border:1px solid rgba(201,162,76,.62); background:#0f1d18; color:#f6e29c; font:400 15px/1 var(--deco); letter-spacing:.06em; cursor:pointer}
 .st-btn:hover{background:#213b31; border-color:var(--brass-hi)}
 .st-btn:disabled{opacity:.35; cursor:default}
-@media (max-width:900px){ .gala-stage{overflow:hidden} .gala-book.is-closed{transform:none} .gala-cover-door{left:0; width:100%; height:min(560px, 80svh); bottom:auto} .gala-book.is-open .gala-cover-door{transform:rotateY(-112deg)} .gala-pages{grid-template-columns:1fr} .gala-left{border-right:0; border-bottom:1px solid rgba(138,106,44,.42); max-height:290px; overflow-y:auto} .gala-prog{grid-template-columns:1fr} }
+@media (max-width:900px){ .gala-cover-card{min-height:420px; padding:34px 22px} .gala-pages{grid-template-columns:1fr} .gala-left{border-right:0; border-bottom:1px solid rgba(138,106,44,.42); max-height:290px; overflow-y:auto} .gala-prog{grid-template-columns:1fr} }
 
 
 /* левый ящик комода: коробка с театральными билетами */
 #room .ticket-drawer .tkt-front{transition:transform .38s cubic-bezier(.22,1,.36,1)}
 #room .ticket-drawer .tkt-items{opacity:.28; transform:translateY(6px); transition:opacity .32s ease, transform .38s cubic-bezier(.22,1,.36,1); pointer-events:none}
-#room .ticket-drawer:hover .tkt-front,#room .ticket-drawer:focus-visible .tkt-front{transform:translateY(13px)}
+#room .ticket-drawer:hover .tkt-front,#room .ticket-drawer:focus-visible .tkt-front{transform:translateY(12px)}
 #room .ticket-drawer:hover .tkt-items,#room .ticket-drawer:focus-visible .tkt-items{opacity:1; transform:translateY(0)}
+#room .ticket-drawer.open .tkt-front{transform:translateY(26px)}
+#room .ticket-drawer.open .tkt-items{opacity:1; transform:translateY(0)}
 
 .cigar-box{max-width:1080px; margin:0 auto; padding:clamp(18px,3.2vw,34px); border-radius:8px;
   background:radial-gradient(ellipse at 20% 10%, rgba(188,128,72,.2), transparent 55%), linear-gradient(155deg,#4e2c16 0%,#351c0d 55%,#241207 100%);
@@ -809,6 +906,8 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 #room .drawer .peek{opacity:0; transition:opacity .35s ease}
 #room .drawer:hover .front, #room .drawer:focus-visible .front{transform:translateY(10px)}
 #room .drawer:hover .peek, #room .drawer:focus-visible .peek{opacity:1}
+#room .drawer.open .front{transform:translateY(26px)}
+#room .drawer.open .peek{opacity:1}
 .bundle{display:grid; grid-template-columns:270px minmax(0,1fr); gap:22px; align-items:start; max-width:1040px; margin:0 auto}
 .lstack{list-style:none; margin:0; padding:14px; display:grid; gap:8px; background:#1a120c; border-radius:6px; box-shadow:inset 0 0 0 2px #3a2614, 0 20px 40px rgba(0,0,0,.5); position:sticky; top:84px; max-height:calc(100vh - 110px); overflow:auto}
 .lstack .twine{font:13px var(--mono); color:#b9a37a; text-align:center; padding:2px 0 6px}
@@ -880,6 +979,129 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .tnote{position:fixed; bottom:calc(14px + env(safe-area-inset-bottom)); width:calc(100% - 28px)}
   .srow{gap:20px; padding-right:40px}
 }
+/* полная адаптация под телефоны (iPhone и Android) */
+@media (hover:none){
+  .sec-item:hover,.dos-botbtn:hover,.pcard:hover,.suit-btn:hover,.ti:hover{transform:none}
+  .pcard:hover{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
+}
+@media (max-width:760px){
+  .bar{gap:6px; padding:0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left))}
+  .nav-tg{padding:6px 9px; font-size:15.5px; gap:7px}
+  .bar .sw{padding:3px 7px; font-size:12px}
+  .bar.open nav{max-height:calc(100svh - 58px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+  .srail{display:none}
+  .block{width:calc(100% - 24px); padding-inline:0}
+  .scene-wrap{overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pan-y}
+  .scene-wrap::-webkit-scrollbar{display:none}
+  .scene{--sceneH:clamp(476px, calc(100svh - 132px), 660px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); max-height:none; aspect-ratio:auto}
+  .scene-hud{top:10px; right:10px; bottom:auto; flex-direction:row; align-items:center; gap:6px; z-index:8}
+  .tagsw,.achsw{height:32px; padding:0 9px 0 7px; gap:5px; font-size:11px; letter-spacing:.05em}
+  .sloppy-pop{top:18%; right:6.8%; width:min(238px, 68vw)}
+  .sloppy-say{font-size:16px; line-height:1.22}
+  .deckbar{padding:8px max(12px, env(safe-area-inset-right)) 9px max(12px, env(safe-area-inset-left)); gap:6px 10px}
+  .db-btns button{width:38px; height:38px}
+  .db-btns .db-pp{width:44px; height:44px}
+  .db-txt b{font-size:17px}
+  .db-txt i{font-size:14.5px}
+  .db-vol{gap:8px; font-size:11px}
+  .pan-hint{padding:5px 0 0; font-size:15px}
+  .shelf{padding:18px 14px}
+  .shelf-ctl{width:100%; justify-content:space-between; gap:10px}
+  .vol{flex:1; min-width:140px}
+  .vol input{width:100%; min-width:90px}
+  .baize{padding:18px 12px 22px; gap:18px 12px; border-width:8px}
+  .vcard{width:92%}
+  .vcard b{font-size:clamp(13px, 9cqw, 24px)}
+  .vcard i{font-size:clamp(10.5px, 6.4cqw, 17px)}
+  .vcard em{font-size:clamp(11px, 7cqw, 18px)}
+  .vcard small{font-size:clamp(9px, 4.6cqw, 13px)}
+  .invite i{font-size:clamp(10.5px, 8cqw, 16px)}
+  .invite b{font-size:clamp(13px, 11cqw, 22px)}
+  .sec-desk{border-width:8px; padding:16px 12px}
+  .sec-grid{gap:14px}
+  .sec-item{padding:14px}
+  .arch-bar{gap:8px; margin-bottom:14px}
+  .arch-pills{width:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:6px; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .arch-pills::-webkit-scrollbar{display:none}
+  .arch-pills a{flex:none; min-height:36px; display:inline-flex; align-items:center}
+  .oalb-book{--pw:min(calc(100vw - 48px), 400px); padding:10px}
+  .apager button{min-height:42px; padding:8px 14px}
+  .alb-zoom{max-width:calc(100vw - 20px); padding:12px 12px 16px}
+  .alb-zoom .nc-x{right:6px; top:6px}
+  .lstack{scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; gap:8px}
+  .lstack li{scroll-snap-align:start}
+  .lsheet{padding:18px 14px 22px; font-size:21px}
+  .lsheet .stamp{max-width:155px; font-size:10.5px}
+  .lpager button{min-height:42px}
+  .cigar-box{padding:14px 10px 18px}
+  .cb-crest{padding:8px 12px}
+  .cb-crest b{font-size:16px}
+  .tkt-grid{grid-template-columns:1fr; gap:14px}
+  .tstub-inner{min-height:208px}
+  .gala-cover-card{min-height:370px; padding:26px 16px}
+  .gala-cover-card .gc-main{font-size:clamp(26px, 7.4vw, 36px)}
+  .gala-cover-card .gc-open{width:100%; min-height:44px; display:inline-flex; align-items:center; justify-content:center}
+  .gala-banner{padding:14px 12px 12px}
+  .gala-filters{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .gala-filters::-webkit-scrollbar{display:none}
+  .gala-fbtn{flex:none; min-height:36px}
+  .gala-left{padding:12px; max-height:230px}
+  .gala-right{padding:14px 12px 18px}
+  .gala-actions{flex-direction:column}
+  .gala-actions .gala-btn{width:100%; min-height:44px; text-align:center; justify-content:center}
+  .gala-ticket{padding:12px; flex-direction:column; align-items:flex-start; gap:8px}
+  .npc-ov{padding:10px}
+  .st-modal{max-height:calc(100svh - 20px)}
+  .st-head{padding:14px 46px 10px 14px}
+  .st-body{padding:14px; font-size:17.5px; line-height:1.56}
+  .st-foot{padding:10px 12px; gap:8px}
+  .st-foot-nav{width:100%; display:flex; gap:6px}
+  .st-foot-nav .st-btn{flex:1; justify-content:center; min-height:40px}
+  #stCopyBtn{width:100%; justify-content:center; min-height:40px}
+  .dossier{padding:20px 14px 24px}
+  .dossier::before{inset:6px}
+  .dossier::after{inset:12px}
+  .dgrid{gap:20px}
+  .dgrid .pf{width:min(220px, 74%)}
+  .dos-botbox{padding:14px 12px}
+  .dos-botbtn{min-height:46px}
+  .dos-foot a.dos-cta{flex:1 1 auto; text-align:center; justify-content:center; min-height:42px}
+  .felt-suits{width:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .felt-suits::-webkit-scrollbar{display:none}
+  .suit-btn{flex:none; height:36px; padding:0 11px; font-size:15px}
+  .pcard-table{border-width:7px; padding:12px 6px 18px}
+  .baize-links:not(.is-focus){opacity:0}
+  .pcard{width:calc(50% - 5px); max-width:166px}
+  .pc-idx{width:18px}
+  .pc-art{left:19px; right:19px; top:8px; bottom:56px}
+  .pc-rib{left:14px; right:14px; bottom:6px; min-height:44px; padding:3px 3px}
+  .pc-rib strong{font-size:12px; line-height:1.08}
+  .pc-rib span{font-size:10.5px; line-height:1.08}
+  .npc-card.npc-zoom{padding:16px 14px 18px; gap:14px}
+  .zcard-wrap{max-width:210px; margin:0 auto}
+  .zcard-cap{min-height:40px}
+  .nc-btns{display:grid; grid-template-columns:1fr; gap:8px}
+  .nc-btns .nc-btn{width:100%; justify-content:center; min-height:44px}
+  .ach{left:12px; right:12px; width:auto; bottom:max(12px, env(safe-area-inset-bottom)); padding:10px 12px}
+}
+@media (max-width:600px){
+  .book{grid-template-columns:1fr; padding:10px}
+  .book .tabs{flex-direction:row; flex-wrap:wrap; gap:4px; padding:0 0 8px}
+  .book .tabs button{width:auto; min-width:34px; min-height:36px; flex:1 0 32px; padding:6px 4px; border-radius:4px 4px 0 0; font-size:16px}
+  .book .tabs button[aria-selected="true"]{transform:translateY(2px)}
+  .book .bpage{border-radius:4px; padding:18px 14px 22px 22px; min-height:320px}
+  .entry .n{font-size:25px}
+  .entry .p{font-size:20px}
+  .entry .t{word-break:break-word}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:1fr}
+  .fields dt{padding:8px 0 2px; border-bottom:0}
+  .fields dd{padding:0 0 8px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .scene{--sceneH:clamp(290px, calc(100svh - 58px), 430px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); aspect-ratio:auto}
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
 </style>
 </head>
@@ -894,6 +1116,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 </header>
 
 <main class="page" data-route="room">
+<div class="scene-stage" id="sceneStage">
 <div class="scene-wrap" id="sceneWrap">
  <div class="scene hide-tags" id="scene">
   <svg viewBox="0 0 1600 900" id="room" role="img" aria-label="Гостиная Олега Баринова">
@@ -910,6 +1133,13 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <linearGradient id="sofaApron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#471015"/><stop offset=".65" stop-color="#2c090c"/><stop offset="1" stop-color="#190406"/></linearGradient>
       <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0a10"/><stop offset=".3" stop-color="#5a1420"/><stop offset=".55" stop-color="#3a0d15"/><stop offset=".8" stop-color="#62192a"/><stop offset="1" stop-color="#2a0a10"/></linearGradient>
       <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e110a"/><stop offset="1" stop-color="#3a2214"/></linearGradient>
+      <linearGradient id="velvetFold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e060b"/><stop offset=".16" stop-color="#601824"/><stop offset=".32" stop-color="#2a080f"/><stop offset=".5" stop-color="#6e1e2c"/><stop offset=".68" stop-color="#2c0910"/><stop offset=".85" stop-color="#5d1623"/><stop offset="1" stop-color="#1c050a"/></linearGradient>
+      <linearGradient id="velvetRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c3846" stop-opacity=".28"/><stop offset="1" stop-color="#9c3846" stop-opacity="0"/></linearGradient>
+      <radialGradient id="chiaroMul" cx=".46" cy=".42" r=".72"><stop offset="0" stop-color="#fff8ee"/><stop offset=".58" stop-color="#e4d6c0"/><stop offset=".84" stop-color="#a5937e"/><stop offset="1" stop-color="#6d5d4e"/></radialGradient>
+      <radialGradient id="bloomFloor" cx="566" cy="310" r="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdfa0" stop-opacity=".24"/><stop offset=".45" stop-color="#ffc36d" stop-opacity=".08"/><stop offset="1" stop-color="#ffc36d" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bloomGreen" cx="842" cy="560" r="180" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d4ffbe" stop-opacity=".20"/><stop offset=".5" stop-color="#76c48a" stop-opacity=".07"/><stop offset="1" stop-color="#76c48a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bloomSconce" cx="680" cy="180" r="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe1a4" stop-opacity=".26"/><stop offset=".5" stop-color="#ffbe68" stop-opacity=".08"/><stop offset="1" stop-color="#ffbe68" stop-opacity="0"/></radialGradient>
+      <linearGradient id="winRimSofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".26"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient>
       <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f3f0" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#f6e6c4" stop-opacity=".09"/></linearGradient>
       <linearGradient id="glassStreak" x1="0" y1="0" x2="1" y2=".75"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#eef5f7" stop-opacity=".085"/><stop offset=".19" stop-color="#eef5f7" stop-opacity=".02"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#e8f0f6" stop-opacity=".055"/><stop offset=".61" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <linearGradient id="winTint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d19" stop-opacity=".30"/><stop offset=".55" stop-color="#091518" stop-opacity=".22"/><stop offset="1" stop-color="#17130c" stop-opacity=".28"/></linearGradient>
@@ -936,7 +1166,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <radialGradient id="treeGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
       <filter id="wallTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62"/></filter>
       <filter id="woodTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".002 .09" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  0 0 0 -1.4 .8"/></filter>
-      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#000"/><g stroke="#fff" stroke-width="14" fill="none"><rect x="880" y="70" width="660" height="520"/><path d="M1100 70v520M1320 70v520M880 200h660"/></g><rect x="866" y="586" width="688" height="18" fill="#fff"/><path d="M826 52h70c-6 200 10 420-8 650h-62c8-230-8-450 0-650z" fill="#fff"/><path id="mkRightCurtain" d="M1524 52h76v650h-70c10-230-14-440-6-650z" fill="#fff"/><rect x="812" y="54" width="800" height="8" rx="4" fill="#fff"/><path d="M916 562 C920 540 946 539 1155 539 C1364 539 1390 540 1394 562 L1394 744 L916 744 Z" fill="#fff"/><path d="M946 554 C942 538 864 540 864 586 C864 615 890 627 900 628 L900 744 L948 744 Z" fill="#fff"/><circle cx="898" cy="586" r="33" fill="#fff"/><path d="M1364 554 C1368 538 1446 540 1446 586 C1446 615 1420 627 1410 628 L1410 744 L1362 744 Z" fill="#fff"/><circle cx="1412" cy="586" r="33" fill="#fff"/><rect x="1430" y="616" width="150" height="150" fill="#fff"/><path d="M1440 616v-34q0-10 8-14v-10h8v10q8 4 8 14v34zM1449 550h6v8h-6z" fill="#fff"/><path d="M1478 616v-34q0-10 8-14v-10h8v10q8 4 8 14v34zM1487 550h6v8h-6z" fill="#fff"/><path d="M1518 616v-34q0-10 8-14v-10h8v10q8 4 8 14v34zM1527 550h6v8h-6z" fill="#fff"/><ellipse id="mkFloor" cx="566" cy="450" rx="450" ry="420" fill="url(#mkCutFloor)"/><ellipse id="mkGreen" cx="842" cy="585" rx="290" ry="250" fill="url(#mkCutGreen)"/><ellipse id="mkSconce" cx="680" cy="255" rx="275" ry="265" fill="url(#mkCutSconce)"/><ellipse id="mkTree" cx="124" cy="715" rx="165" ry="195" fill="url(#mkCutTree)" opacity=".42"/></mask>
+      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#000"/><g stroke="#fff" stroke-width="14" fill="none"><rect x="880" y="70" width="660" height="520"/><path d="M1100 70v520M1320 70v520M880 200h660"/></g><rect x="866" y="586" width="688" height="18" fill="#fff"/><path d="M824 52h74c-6 200 10 420-8 650h-64c8-230-8-450-2-650z" fill="#fff"/><path id="mkRightCurtain" d="M1522 52h82v650h-74c10-230-14-440-8-650z" fill="#fff"/><rect x="812" y="54" width="800" height="8" rx="4" fill="#fff"/><path d="M916 562 C920 540 946 539 1155 539 C1364 539 1390 540 1394 562 L1394 744 L916 744 Z" fill="#fff"/><path d="M946 554 C942 538 864 540 864 586 C864 615 890 627 900 628 L900 744 L948 744 Z" fill="#fff"/><circle cx="898" cy="586" r="33" fill="#fff"/><path d="M1364 554 C1368 538 1446 540 1446 586 C1446 615 1420 627 1410 628 L1410 744 L1362 744 Z" fill="#fff"/><circle cx="1412" cy="586" r="33" fill="#fff"/><rect x="1426" y="614" width="158" height="154" fill="#fff"/><path d="M1440 614v-36q0-10 9-14v-10h8v10q9 4 9 14v36zM1449 548h8v8h-8z" fill="#fff"/><path d="M1478 614v-32q0-8 8-12v-10h10v10q8 4 8 12v32zM1487 552h8v8h-8z" fill="#fff"/><path d="M1518 614v-38q0-8 8-12v-10h8v10q8 4 8 12v38zM1527 546h8v8h-8z" fill="#fff"/><ellipse id="mkFloor" cx="566" cy="450" rx="450" ry="420" fill="url(#mkCutFloor)"/><ellipse id="mkGreen" cx="842" cy="585" rx="290" ry="250" fill="url(#mkCutGreen)"/><ellipse id="mkSconce" cx="680" cy="255" rx="275" ry="265" fill="url(#mkCutSconce)"/><ellipse id="mkTree" cx="124" cy="715" rx="165" ry="195" fill="url(#mkCutTree)" opacity=".42"/><circle cx="698" cy="512" r="46" fill="#000" opacity=".24"/></mask>
       <linearGradient id="spineSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
       <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e2c"/><stop offset="1" stop-color="#4d2e18"/></linearGradient>
       <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2e1a"/><stop offset=".5" stop-color="#3a2213"/><stop offset="1" stop-color="#24140a"/></linearGradient>
@@ -950,6 +1180,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <clipPath id="winClip"><rect x="880" y="70" width="660" height="520"/></clipPath>
       <clipPath id="floorClip"><rect y="690" width="1600" height="210"/></clipPath>
       <clipPath id="portraitClip"><rect x="612" y="168" width="136" height="180"/></clipPath>
+      <clipPath id="sloppyClip"><rect x="1310" y="52" width="290" height="650"/></clipPath>
     </defs>
 
     <!-- стены: изумрудный лак, латунные полосы, фриз -->
@@ -996,9 +1227,15 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <g stroke="url(#brassH)" stroke-width="2" fill="none" opacity=".6"><path d="M1100 70v520M1320 70v520M880 200h660"/></g>
       <rect x="866" y="586" width="688" height="16" fill="#151515"/>
     </g>
-    <!-- шторы + спрятанная Sloppy физически ЗА правой шторой -->
-    <path d="M826 52h70c-6 200 10 420-8 650h-62c8-230-8-450 0-650z" fill="url(#velvet)"/>
-    <g id="sloppySvg" class="sloppy-svg">
+    <!-- многоскладчатые бархатные шторы с кольцами + спрятанная Sloppy физически ЗА правой шторой -->
+    <g id="leftCurtainG">
+      <path d="M824 52h74c-6 200 10 420-8 650h-64c8-230-8-450-2-650z" fill="url(#velvetFold)"/>
+      <path d="M844 58c-2 210 6 420-2 642M868 58c-3 210 5 420-4 642M888 58c-2 200 6 410-2 642" stroke="#160307" stroke-opacity=".55" stroke-width="3" fill="none"/>
+      <path d="M852 60c-1 200 5 420-2 638" stroke="url(#velvetRim)" stroke-width="6" fill="none"/>
+      <path d="M888 58c-4 190 4 410-2 640" stroke="#c9a24c" stroke-opacity=".24" stroke-width="1.4" fill="none"/>
+      <g fill="none" stroke="url(#brassH)" stroke-width="2.4"><circle cx="834" cy="58" r="5"/><circle cx="854" cy="58" r="5"/><circle cx="874" cy="58" r="5"/><circle cx="892" cy="58" r="5"/></g>
+    </g>
+    <g id="sloppySvg" class="sloppy-svg" clip-path="url(#sloppyClip)">
       <g class="sloppy-actor" id="sloppyActor">
         <image id="sloppyImg" href="assets/oleg/hide-sloppy.webp" x="1406" y="352" width="170" height="260" preserveAspectRatio="xMidYMax meet"/>
         <g class="sp-tinsel-svg" pointer-events="none">
@@ -1008,9 +1245,15 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
         </g>
       </g>
     </g>
-    <path id="rightCurtain" d="M1524 52h76v650h-70c10-230-14-440-6-650z" fill="url(#velvet)"/>
+    <g id="rightCurtainG">
+      <path id="rightCurtain" d="M1522 52h82v650h-74c10-230-14-440-8-650z" fill="url(#velvetFold)"/>
+      <path d="M1540 58c-2 210 10 420 2 642M1562 58c-3 210 8 420 1 642M1584 58c-2 210 6 420 2 642" stroke="#160307" stroke-opacity=".55" stroke-width="3" fill="none"/>
+      <path d="M1524 56c-5 210 16 420 8 644" stroke="#c9a24c" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+      <g fill="none" stroke="url(#brassH)" stroke-width="2.4"><circle cx="1528" cy="58" r="5"/><circle cx="1548" cy="58" r="5"/><circle cx="1568" cy="58" r="5"/><circle cx="1590" cy="58" r="5"/></g>
+    </g>
     <rect id="sloppyPeek" x="1502" y="52" width="98" height="650" fill="transparent" role="button" tabindex="0" aria-expanded="false"/>
-    <rect x="812" y="54" width="800" height="8" rx="4" fill="url(#brassH)"/>
+    <rect x="810" y="53" width="802" height="8" rx="4" fill="url(#brassH)"/>
+    <circle cx="810" cy="57" r="6" fill="url(#brass)"/><circle cx="1600" cy="57" r="6" fill="url(#brass)"/>
 
     <!-- портрет: досье -->
     <g class="egg" data-egg="portrait" data-open="dossier" role="button" tabindex="0" aria-label="Портрет: досье">
@@ -1028,28 +1271,66 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <rect x="640" y="126" width="80" height="8" rx="3" fill="url(#brassH)"/>
     </g>
 
-    <!-- полочка под портретом: часы, одеколон, еловая ветка -->
+    <!-- полочка под портретом: каминные часы с цифрами, Chanel Égoïste, фарфоровая ваза с хвоей -->
     <g>
-      <ellipse cx="680" cy="442" rx="100" ry="8" fill="#000" opacity=".45" filter="url(#soft3)"/>
-      <path d="M606 433h16l-16 28z M754 433h-16l16 28z" fill="#a98238"/>
-      <rect x="586" y="424" width="188" height="10" fill="#151516"/>
-      <rect x="586" y="424" width="188" height="2.5" fill="#e0bf6a"/>
+      <ellipse cx="680" cy="442" rx="102" ry="8" fill="#000" opacity=".5" filter="url(#soft3)"/>
+      <path d="M604 433h18l-18 30z M756 433h-18l18 30z" fill="url(#brass)" stroke="#5c4214" stroke-width=".6"/>
+      <rect x="582" y="424" width="196" height="11" rx="1" fill="#181718"/>
+      <rect x="582" y="424" width="196" height="2.6" fill="#e6c77a"/>
+      <rect x="582" y="432.5" width="196" height="1.5" fill="#7a5a22"/>
+      <!-- каминные часы в латунной рамке с читаемым циферблатом -->
       <g>
-        <path d="M600 424v-26q0-8 18-8t18 8v26z" fill="#1b1b1c" stroke="#c9a24c" stroke-width="1.6"/>
-        <circle cx="618" cy="404" r="9.5" fill="#efe3c6" stroke="#c9a24c" stroke-width="1"/>
-        <path d="M618 404v-6.5M618 404l4.5 3" stroke="#1d1712" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M594 424v-24c0-14 10-22 25-22s25 8 25 22v24z" fill="#1a1715" stroke="#c9a24c" stroke-width="1.6"/>
+        <path d="M591 424h56v-3.5h-56z" fill="url(#brassH)"/>
+        <circle cx="619" cy="401" r="14.5" fill="#f7efdc" stroke="#c9a24c" stroke-width="1.6"/>
+        <circle cx="619" cy="401" r="12.6" fill="none" stroke="#8a6c34" stroke-width=".45"/>
+        <g stroke="#2a1f12" stroke-width=".75" stroke-linecap="round">
+          <line x1="625.5" y1="389.7" x2="624.5" y2="391.4"/>
+          <line x1="630.3" y1="394.5" x2="628.6" y2="395.5"/>
+          <line x1="630.3" y1="407.5" x2="628.6" y2="406.5"/>
+          <line x1="625.5" y1="412.3" x2="624.5" y2="410.6"/>
+          <line x1="612.5" y1="412.3" x2="613.5" y2="410.6"/>
+          <line x1="607.7" y1="407.5" x2="609.4" y2="406.5"/>
+          <line x1="607.7" y1="394.5" x2="609.4" y2="395.5"/>
+          <line x1="612.5" y1="389.7" x2="613.5" y2="391.4"/>
+        </g>
+        <g font-family="PT Mono, monospace" font-size="4.9" font-weight="700" fill="#18120c" text-anchor="middle">
+          <text x="619" y="392.4">12</text>
+          <text x="629.1" y="402.7">3</text>
+          <text x="619" y="413.1">6</text>
+          <text x="608.9" y="402.7">9</text>
+        </g>
+        <path d="M619 401v-7.5M619 401l5.2 3.2" stroke="#18120c" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M619 401l-6.8-2.6" stroke="#9e1f24" stroke-width=".6" stroke-linecap="round"/>
+        <circle cx="619" cy="401" r="1.2" fill="#c9a24c"/>
+        <ellipse cx="614" cy="395" rx="5.5" ry="2.2" fill="#fff" opacity=".28" transform="rotate(-32 614 395)"/>
       </g>
+      <!-- флакон Chanel Égoïste: ступенчатые грани, янтарная жидкость, этикетка -->
       <g>
-        <rect x="664" y="397" width="24" height="27" rx="2" fill="#cfe3e6" opacity=".35" stroke="#e9f4f6" stroke-width="1"/>
-        <rect x="667" y="408" width="18" height="15" fill="#b8732a" opacity=".6"/>
-        <rect x="670" y="387" width="12" height="10" fill="#1b1b1c" stroke="#c9a24c" stroke-width=".8"/>
+        <rect x="662" y="394" width="28" height="30" rx="2" fill="#e6f0f2" fill-opacity=".3" stroke="#f0f7f8" stroke-opacity=".7" stroke-width=".9"/>
+        <rect x="665" y="403" width="22" height="19" rx="1" fill="#c47a28" fill-opacity=".86"/>
+        <path d="M665 403h22" stroke="#ffe0a6" stroke-opacity=".65" stroke-width="1"/>
+        <path d="M664 396h3v26h-3z" fill="#fff" opacity=".22"/>
+        <rect x="667" y="407" width="18" height="10" fill="#f7f2e8" stroke="#1b1815" stroke-width=".65"/>
+        <line x1="670" y1="410.5" x2="682" y2="410.5" stroke="#181512" stroke-width="1.1"/>
+        <line x1="672" y1="413.8" x2="680" y2="413.8" stroke="#6a5e50" stroke-width=".7"/>
+        <rect x="671" y="389.5" width="10" height="4.5" fill="#d9be78" stroke="#5a4218" stroke-width=".5"/>
+        <rect x="668" y="381" width="16" height="9" rx="1" fill="#171618" stroke="#c9a24c" stroke-width=".7"/>
+        <line x1="672" y1="382" x2="672" y2="389" stroke="#3a383c" stroke-width=".8"/>
+        <line x1="680" y1="382" x2="680" y2="389" stroke="#3a383c" stroke-width=".8"/>
       </g>
+      <!-- фарфоровая ваза с еловыми ветками, шишкой и шариками -->
       <g>
-        <path d="M752 392q-10-12-24-18M752 392q8-14 22-20M752 392q0-18 1-32M752 394q-16-2-26 6" stroke="#2c6444" stroke-width="7" stroke-dasharray="1.4 2.2" fill="none"/>
-        <path d="M752 392q-10-12-24-18M752 392q8-14 22-20M752 392q0-18 1-32" stroke="#3b2414" stroke-width="1.2" fill="none"/>
-        <circle cx="733" cy="382" r="4.2" fill="#a8261f"/><circle cx="732" cy="381" r="1.2" fill="#fff" opacity=".6"/>
-        <path d="M741 424h22l-4-32h-14z" fill="#ece6d8"/>
-        <path d="M744 398h16" stroke="#c9a24c" stroke-width="1.2"/>
+        <path d="M747 394c-10-12-22-18-30-22M747 394c-4-16-6-28-4-38M747 394c8-15 18-24 28-28M747 396c-14-4-26-2-32 4M747 396c14-4 22 0 26 8" stroke="#1e5435" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+        <path d="M747 394c-10-12-22-18-30-22M747 394c-4-16-6-28-4-38M747 394c8-15 18-24 28-28M747 396c-14-4-26-2-32 4M747 396c14-4 22 0 26 8" stroke="#3f8556" stroke-width="2.2" stroke-dasharray="1.5 2.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="752" cy="381" rx="4.5" ry="6" fill="#5e3a1f" stroke="#382010" stroke-width=".7" transform="rotate(24 752 381)"/>
+        <path d="M749 378l5 3M749 382l5 3" stroke="#8a5a34" stroke-width=".7"/>
+        <circle cx="728" cy="381" r="4.6" fill="#b42520" stroke="#f1d88e" stroke-width=".6"/><circle cx="726.6" cy="379.5" r="1.4" fill="#fff" opacity=".68"/>
+        <circle cx="764" cy="375" r="3.8" fill="#d9b24c" stroke="#6d4c16" stroke-width=".5"/><circle cx="762.8" cy="373.8" r="1.1" fill="#fff" opacity=".72"/>
+        <path d="M735 424h24l-3-20q0-8-4-10h-10q-4 2-4 10z" fill="#f2ead6" stroke="#b89852" stroke-width=".9"/>
+        <path d="M740 398h14M741 420h12" stroke="#c9a24c" stroke-width="1.2"/>
+        <path d="M742 396v26M747 395v27M752 396v26" stroke="#d4c6a8" stroke-width=".9"/>
+        <path d="M737 424h20" stroke="#8a6828" stroke-width="1.6"/>
       </g>
     </g>
 
@@ -1067,6 +1348,28 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       </g>
       <circle class="sw-dot" cx="622" cy="521.5" r="1.2"/>
     </g>
+
+    <!-- настенная золотая пластинка-плейлист в рамке (Spotify Олега) -->
+    <a id="wallPlaylist" href="https://open.spotify.com/playlist/6YxVmORXyJOfx9ayMQZCQI?si=646155b185d94f86" target="_blank" rel="noopener" aria-label="Золотая пластинка на стене: плейлист Олега Баринова в Spotify">
+      <circle cx="698" cy="454" r="2.2" fill="#f1d88e"/>
+      <path d="M698 455l-24 14M698 455l24 14" stroke="#c9a24c" stroke-width="1.1" opacity=".85"/>
+      <rect x="662" y="468" width="72" height="90" rx="2" fill="#000" opacity=".48" filter="url(#soft3)" transform="translate(3 4)"/>
+      <rect x="662" y="468" width="72" height="90" rx="2" fill="url(#brass)" stroke="#5c4214" stroke-width="1.1"/>
+      <rect x="667" y="473" width="62" height="80" fill="#180d10" stroke="#e6c77a" stroke-width=".7"/>
+      <circle cx="698" cy="507" r="24" fill="url(#brass)" stroke="#5e4312" stroke-width=".9"/>
+      <g fill="none" stroke="#6d4c16" stroke-width=".55" opacity=".62">
+        <circle cx="698" cy="507" r="21"/><circle cx="698" cy="507" r="18"/><circle cx="698" cy="507" r="15"/><circle cx="698" cy="507" r="12"/>
+      </g>
+      <path class="wp-glint" d="M679 496l19 11-12 20zM717 518l-19-11 12-20z" fill="#fff6d4"/>
+      <circle cx="698" cy="507" r="8.2" fill="#123026" stroke="#f1d88e" stroke-width=".8"/>
+      <g fill="none" stroke="#f1d88e" stroke-width="1.2" stroke-linecap="round">
+        <path d="M693.6 504.8c2.9-1.1 6-.9 8.8.4"/>
+        <path d="M694.4 507.6c2.3-.9 4.8-.7 7.1.3"/>
+        <path d="M695.4 510.2c1.7-.6 3.5-.5 5.1.3"/>
+      </g>
+      <rect x="675" y="538" width="46" height="10" rx="1" fill="url(#brassH)" stroke="#4c3510" stroke-width=".6"/>
+      <text id="wpTxt" x="698" y="545.2" text-anchor="middle" font-family="PT Mono, monospace" font-size="6.1" font-weight="700" fill="#1a1208" letter-spacing=".45">ПЛЕЙЛИСТ</text>
+    </a>
 
     <!-- стеллаж с пластинками -->
     <g class="egg" data-egg="shelf" data-open="records" role="button" tabindex="0" aria-label="Стеллаж с пластинками">
@@ -1090,9 +1393,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
           <rect x="56" y="558" width="138" height="12" fill="#5e361b" stroke="#c9a24c" stroke-width=".7"/>
         </g>
         <g class="tkt-front">
-          <rect x="50" y="556" width="150" height="124" fill="url(#lacq)" stroke="#3a3a3c" stroke-width="2"/>
-          <path d="M110 618h30" stroke="url(#brassH)" stroke-width="4" stroke-linecap="round"/>
-          <rect x="117" y="590" width="16" height="10" rx="1" fill="none" stroke="#c9a24c" stroke-width="1" opacity=".52"/>
+          <rect x="50" y="556" width="150" height="124" rx="2" fill="url(#lacq)" stroke="#3e3932" stroke-width="2"/>
+          <rect x="60" y="566" width="130" height="104" fill="none" stroke="#c9a24c" stroke-width="1.1" stroke-opacity=".46"/>
+          <rect x="64" y="570" width="122" height="96" fill="none" stroke="#f1d88e" stroke-width=".6" stroke-opacity=".22"/>
+          <rect x="115" y="582" width="20" height="12" rx="1.5" fill="#0d0c0b" stroke="#c9a24c" stroke-width="1"/>
+          <circle cx="125" cy="588" r="2.2" fill="#c9a24c"/>
+          <rect x="102" y="615" width="46" height="10" rx="2" fill="#000" opacity=".45" transform="translate(0 3)"/>
+          <rect x="102" y="614" width="46" height="9" rx="2" fill="url(#brassH)" stroke="#4d3712" stroke-width=".8"/>
+          <rect x="109" y="616.5" width="32" height="4" rx="1" fill="#f7e8b2" opacity=".6"/>
         </g>
       </g>
       <!-- правый ящик: переполненная домашняя аптечка Олега -->
@@ -1127,9 +1435,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
           <rect x="502" y="569" width="6" height="5" rx="1" fill="#b82c24" transform="rotate(-16 505 571)"/>
         </g>
         <g class="med-front">
-          <rect x="380" y="556" width="150" height="124" fill="url(#lacq)" stroke="#3a3a3c" stroke-width="2"/>
-          <path d="M440 618h30" stroke="url(#brassH)" stroke-width="4" stroke-linecap="round"/>
-          <rect x="447" y="590" width="16" height="10" rx="1" fill="none" stroke="#c9a24c" stroke-width="1" opacity=".48"/>
+          <rect x="380" y="556" width="150" height="124" rx="2" fill="url(#lacq)" stroke="#3e3932" stroke-width="2"/>
+          <rect x="390" y="566" width="130" height="104" fill="none" stroke="#c9a24c" stroke-width="1.1" stroke-opacity=".46"/>
+          <rect x="394" y="570" width="122" height="96" fill="none" stroke="#f1d88e" stroke-width=".6" stroke-opacity=".22"/>
+          <rect x="445" y="582" width="20" height="12" rx="1.5" fill="#0d0c0b" stroke="#c9a24c" stroke-width="1"/>
+          <circle cx="455" cy="588" r="2.2" fill="#c9a24c"/>
+          <rect x="432" y="615" width="46" height="10" rx="2" fill="#000" opacity=".45" transform="translate(0 3)"/>
+          <rect x="432" y="614" width="46" height="9" rx="2" fill="url(#brassH)" stroke="#4d3712" stroke-width=".8"/>
+          <rect x="439" y="616.5" width="32" height="4" rx="1" fill="#f7e8b2" opacity=".6"/>
         </g>
       </g>
       <!-- средний ящик: письма -->
@@ -1141,9 +1454,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
           <path d="M226 566h126" stroke="#8a6a3c" stroke-width="2"/>
         </g>
         <g class="front">
-          <rect x="215" y="556" width="150" height="124" fill="url(#lacq)" stroke="#3a3a3c" stroke-width="2"/>
-          <path d="M275 618h30" stroke="url(#brassH)" stroke-width="4" stroke-linecap="round"/>
-          <rect x="282" y="590" width="16" height="10" rx="1" fill="none" stroke="#c9a24c" stroke-width="1" opacity=".55"/>
+          <rect x="215" y="556" width="150" height="124" rx="2" fill="url(#lacq)" stroke="#3e3932" stroke-width="2"/>
+          <rect x="225" y="566" width="130" height="104" fill="none" stroke="#c9a24c" stroke-width="1.1" stroke-opacity=".46"/>
+          <rect x="229" y="570" width="122" height="96" fill="none" stroke="#f1d88e" stroke-width=".6" stroke-opacity=".22"/>
+          <rect x="280" y="582" width="20" height="12" rx="1.5" fill="#0d0c0b" stroke="#c9a24c" stroke-width="1"/>
+          <circle cx="290" cy="588" r="2.2" fill="#c9a24c"/>
+          <rect x="267" y="615" width="46" height="10" rx="2" fill="#000" opacity=".45" transform="translate(0 3)"/>
+          <rect x="267" y="614" width="46" height="9" rx="2" fill="url(#brassH)" stroke="#4d3712" stroke-width=".8"/>
+          <rect x="274" y="616.5" width="32" height="4" rx="1" fill="#f7e8b2" opacity=".6"/>
         </g>
       </g>
       <rect x="30" y="696" width="520" height="8" fill="#000" opacity=".5"/>
@@ -1292,33 +1610,68 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <path d="M900 780h500l30 36H870z" fill="none" stroke="#c9a24c" stroke-width="2"/>
       <path d="M870 816h560" stroke="#e0bf6a" stroke-width="3"/>
       <g class="egg" data-egg="brochure" data-open="starts" role="button" tabindex="0" aria-label="Программа «Белые ночи»: старты">
-        <path d="M884 807l12-23h34l-10 23z" fill="#121214" stroke="#c9a24c" stroke-width="1.2"/>
-        <path d="M895 796h20" stroke="#f1d88e" stroke-width="1.2"/>
-        <circle cx="909" cy="790" r="2.2" fill="#c9a24c"/>
+        <path d="M883 809l12-26h38l-10 26z" fill="#000" opacity=".38" transform="translate(2 3)"/>
+        <path d="M883 808l12-26h38l-10 26z" fill="#101113" stroke="#c9a24c" stroke-width="1.3"/>
+        <path d="M888 805l10-20h29l-8 20z" fill="none" stroke="#f1d88e" stroke-opacity=".45" stroke-width=".75"/>
+        <path d="M895 801l11-11 4 11M906 790l11 2M906 790l-2 11" stroke="#c9a24c" stroke-opacity=".55" stroke-width=".8"/>
+        <circle cx="906" cy="791" r="2.3" fill="#f1d88e"/>
+        <path d="M893 800h21" stroke="#f6e29c" stroke-width="1.2"/>
+        <path d="M923 782h3l-10 26h-3z" fill="#9e1f24" opacity=".82"/>
       </g>
       <g class="egg" data-egg="chess" data-open="igry/shahmaty" role="button" tabindex="0" aria-label="Шахматы">
-        <path d="M930 806l18-26h96l14 26z" fill="#d9cfb8"/>
+        <path d="M929 809l18-27h99l15 27z" fill="#000" opacity=".4" transform="translate(2 3)"/>
+        <path d="M929 808l18-27h99l15 27z" fill="#3a2212" stroke="#c9a24c" stroke-width="1.4"/>
+        <path d="M936 805l15-22h90l12 22z" fill="#e6d6b4"/>
         <g id="chessSq"></g>
-        <g fill="#111"><path d="M968 790v-10h4v10z"/><circle cx="970" cy="778" r="3.5"/><path d="M1012 796v-12h5v12z"/><circle cx="1014.5" cy="782" r="4"/></g>
-        <g fill="#f4efe2"><path d="M990 800v-12h5v12z"/><circle cx="992.5" cy="786" r="4"/><path d="M1030 792v-9h4v9z"/></g>
+        <!-- резные силуэты Стаунтона на доске -->
+        <g fill="#191614" stroke="#dfc792" stroke-width=".6">
+          <path d="M962 790v-12h4v12z"/><circle cx="964" cy="776.5" r="2.6"/><rect x="960" y="789" width="8" height="2" rx=".7"/>
+          <path d="M1006 795v-16h5v16z"/><path d="M1008.5 774v5M1006.5 776.2h4"/><rect x="1004" y="794" width="9" height="2.4" rx=".8"/>
+          <path d="M1022 789l1-9 5 2-2 7z"/><rect x="1020.5" y="788" width="7" height="2" rx=".7"/>
+        </g>
+        <g fill="#faf2df" stroke="#2a1a0e" stroke-width=".7">
+          <path d="M982 801v-15h5v15z"/><circle cx="984.5" cy="784.5" r="3"/><rect x="980" y="800" width="9" height="2.5" rx=".8"/>
+          <path d="M1026 801v-12h4v12z"/><circle cx="1028" cy="787.5" r="2.4"/><rect x="1024.5" y="800" width="7" height="2" rx=".7"/>
+          <path d="M950 801v-10h4v10z"/><rect x="949" y="790" width="6" height="2"/>
+        </g>
+        <g transform="translate(1062 802) rotate(68)"><rect x="0" y="0" width="8" height="4" rx="1" fill="#1b1817" stroke="#dfc792" stroke-width=".5"/><circle cx="9" cy="2" r="2" fill="#1b1817" stroke="#dfc792" stroke-width=".5"/></g>
       </g>
       <g class="egg" data-egg="album" data-open="album" role="button" tabindex="0" aria-label="Фотоальбом">
-        <path d="M1080 806l10-26h110l6 26z" fill="#4a1622"/>
-        <path d="M1080 806l10-26h110l6 26z" fill="none" stroke="#c9a24c" stroke-width="1.5"/>
-        <path d="M1086 806h120v5h-120z" fill="#e9e4d6"/>
-        <path d="M1118 794h52" stroke="#c9a24c" stroke-width="2"/>
+        <path d="M1080 809l11-27h112l7 27z" fill="#000" opacity=".42" transform="translate(2 3)"/>
+        <path d="M1083 807h125v6h-125z" fill="#dfd5bd" stroke="#6a5432" stroke-width=".7"/>
+        <path d="M1080 806l11-27h112l7 27z" fill="#521625" stroke="#c9a24c" stroke-width="1.5"/>
+        <path d="M1090 803l9-21h96l5 21z" fill="none" stroke="#f1d88e" stroke-opacity=".42" stroke-width=".8"/>
+        <path d="M1080 806l9-4-2 4zM1210 806l-9-4 2 4zM1091 779l8 4 1-4zM1203 779l-8 4-1-4z" fill="url(#brass)"/>
+        <rect x="1123" y="787" width="46" height="11" rx="1" fill="#2a0a12" stroke="#f1d88e" stroke-width=".9"/>
+        <line x1="1130" y1="792.5" x2="1162" y2="792.5" stroke="#f1d88e" stroke-width="1.2"/>
       </g>
       <g class="egg" data-egg="glasses" role="button" tabindex="0" aria-label="Книга и очки">
-        <path d="M1236 806l8-22h70l6 22z" fill="#2b3e5c"/>
-        <path d="M1240 806h80v4h-80z" fill="#efe6d4"/>
-        <g fill="none" stroke="#d9b45a" stroke-width="1.6"><ellipse cx="1262" cy="788" rx="9" ry="5"/><ellipse cx="1286" cy="788" rx="9" ry="5"/><path d="M1271 788h6M1253 787l-12-4M1295 787l12-4"/></g>
+        <path d="M1236 808l9-23h73l7 23z" fill="#000" opacity=".38" transform="translate(2 3)"/>
+        <path d="M1239 806h84v5h-84z" fill="#efe6d4" stroke="#8a7454" stroke-width=".6"/>
+        <path d="M1236 805l9-23h73l7 23z" fill="#213554" stroke="#b59448" stroke-width="1.1"/>
+        <path d="M1244 802l7-17h61l5 17z" fill="none" stroke="#e6c77a" stroke-opacity=".38" stroke-width=".7"/>
+        <path d="M1292 806v14l-4-2.5-4 2.5v-14z" fill="#9e1f24"/>
+        <g fill="none" stroke="#efd484" stroke-width="1.5">
+          <ellipse cx="1264" cy="790" rx="10" ry="5.2" fill="#e6f2ff" fill-opacity=".16"/>
+          <ellipse cx="1289" cy="790" rx="10" ry="5.2" fill="#e6f2ff" fill-opacity=".16"/>
+          <path d="M1274 790h5M1254 789l-14-4M1299 789l13-4"/>
+        </g>
+        <path d="M1259 788l5-2M1284 788l5-2" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
       </g>
-      <g class="egg" data-egg="chip" data-open="igry/ruletka" role="button" tabindex="0" aria-label="Фишка казино"><ellipse cx="1342" cy="802" rx="11" ry="4" fill="#a8261f"/><ellipse cx="1342" cy="800" rx="11" ry="4" fill="#c4332a" stroke="#f1e2b8" stroke-dasharray="3 3"/></g>
+      <g class="egg" data-egg="chip" data-open="igry/ruletka" role="button" tabindex="0" aria-label="Фишка казино">
+        <ellipse cx="1342" cy="806" rx="12" ry="4.4" fill="#17151a" stroke="#f1d88e" stroke-width=".7"/>
+        <ellipse cx="1342" cy="803" rx="12" ry="4.4" fill="#a8261f" stroke="#f5e7c6" stroke-dasharray="3 2.5"/>
+        <ellipse cx="1344" cy="799.5" rx="11.5" ry="4.2" fill="#c8352a" stroke="#f6e29c" stroke-dasharray="3 2.5"/>
+      </g>
       <g class="egg" data-egg="cup" role="button" tabindex="0" aria-label="Чашка кофе">
-        <ellipse cx="1380" cy="806" rx="16" ry="4" fill="#e9e4d6"/>
-        <path d="M1370 790h20l-2 14h-16z" fill="#f4efe2"/><ellipse cx="1380" cy="790" rx="10" ry="3" fill="#3a2010"/>
-        <path d="M1390 794q7 0 6 5q-1 4-7 3" stroke="#f4efe2" stroke-width="2" fill="none"/>
-        <g class="smoke" pointer-events="none" fill="none" stroke="#e9e4da" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M1378 786c-6-10 8-16 0-26s6-16 0-28"/></g>
+        <ellipse cx="1382" cy="807" rx="18" ry="4.8" fill="#000" opacity=".32" transform="translate(0 2)"/>
+        <ellipse cx="1382" cy="806" rx="18" ry="4.5" fill="#f3ede0" stroke="#c9a24c" stroke-width=".8"/>
+        <path d="M1371 790h22l-2.5 14h-17z" fill="#f9f5eb" stroke="#d5c8ad" stroke-width=".6"/>
+        <path d="M1372 791h20" stroke="#c9a24c" stroke-width=".8"/>
+        <ellipse cx="1382" cy="790" rx="11" ry="3.2" fill="#3a1e0e"/>
+        <path d="M1393 794q7 0 6 5.2q-1 4.2-7.5 3" stroke="#f9f5eb" stroke-width="2" fill="none"/>
+        <path d="M1366 806l-9 2" stroke="#d9b45a" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="smoke" pointer-events="none" fill="none" stroke="#efe9dc" stroke-width="1.5" stroke-linecap="round" opacity=".58"><path d="M1379 786c-6-10 8-16 0-26s6-16 0-28"/><path d="M1385 785c4-8-5-14 2-23"/></g>
       </g>
     </g>
 
@@ -1331,15 +1684,32 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <g id="decanters"></g>
     </g>
 
-    <!-- пуф с колодой карт -->
+    <!-- пуф с колодой карт (каретная стяжка, гвоздики, ножки и веер карт) -->
     <g class="egg" data-egg="pouf" data-open="igry/durak" role="button" tabindex="0" aria-label="Пуф">
-      <ellipse cx="610" cy="850" rx="120" ry="16" fill="#000" opacity=".5" filter="url(#soft)"/>
-      <path d="M510 790v48q100 26 200 0v-48z" fill="url(#leather)"/>
-      <ellipse cx="610" cy="790" rx="100" ry="22" fill="#7a2228"/>
-      <g fill="#2a080b"><circle cx="570" cy="786" r="2.4"/><circle cx="610" cy="780" r="2.4"/><circle cx="650" cy="786" r="2.4"/><circle cx="590" cy="796" r="2.4"/><circle cx="630" cy="796" r="2.4"/></g>
-      <path d="M512 812q98 22 196 0" stroke="#3a0b0f" stroke-width="2" fill="none"/>
-      <g transform="rotate(-8 600 784)"><rect x="586" y="774" width="30" height="20" rx="2" fill="#f4efe2"/><rect x="589" y="777" width="24" height="14" rx="1" fill="none" stroke="#a8261f" stroke-width="1.2"/></g>
-      <g transform="rotate(14 630 788)"><rect x="616" y="778" width="30" height="20" rx="2" fill="#f4efe2"/><text x="631" y="792" text-anchor="middle" font-family="PT Serif" font-size="10" fill="#a8261f">♥</text></g>
+      <ellipse cx="610" cy="856" rx="124" ry="16" fill="#000" opacity=".56" filter="url(#soft)"/>
+      <path d="M532 842h12l-2 14h-8zM676 842h12l-2 14h-8z" fill="#2d170c"/>
+      <rect x="534" y="851" width="8" height="5" rx="1" fill="url(#brass)"/>
+      <rect x="678" y="851" width="8" height="5" rx="1" fill="url(#brass)"/>
+      <path d="M510 790v48q100 28 200 0v-48z" fill="url(#leather)"/>
+      <path d="M510 790v48q100 28 200 0v-48z" fill="none" stroke="#28060a" stroke-width="1.4"/>
+      <ellipse cx="610" cy="790" rx="100" ry="23" fill="url(#leatherArm)" stroke="#2e080c" stroke-width="1.3"/>
+      <path d="M512 800q98 22 196 0M512 836q98 24 196 0" stroke="#c9a24c" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="1 7" fill="none"/>
+      <path d="M570 786l40-6 40 6-20 10-40 0z" stroke="#32070b" stroke-width="1.1" fill="none" opacity=".68"/>
+      <g fill="#260508"><circle cx="570" cy="786" r="2.6"/><circle cx="610" cy="780" r="2.6"/><circle cx="650" cy="786" r="2.6"/><circle cx="590" cy="796" r="2.6"/><circle cx="630" cy="796" r="2.6"/></g>
+      <path d="M512 813q98 22 196 0" stroke="#3a0b0f" stroke-width="2" fill="none"/>
+      <!-- коробка и веер игральных карт -->
+      <g transform="rotate(-14 576 783)">
+        <rect x="556" y="772" width="32" height="21" rx="2" fill="#4f121b" stroke="#c9a24c" stroke-width="1.1"/>
+        <rect x="560" y="775" width="24" height="15" rx="1" fill="none" stroke="#f1d88e" stroke-dasharray="2.5 2"/>
+      </g>
+      <g transform="rotate(-5 612 781)">
+        <rect x="598" y="770" width="29" height="20" rx="2" fill="#f9f4e7" stroke="#b89f72" stroke-width=".8"/>
+        <text x="612.5" y="784.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" font-weight="700" fill="#18120c">A♠</text>
+      </g>
+      <g transform="rotate(14 638 784)">
+        <rect x="624" y="773" width="29" height="20" rx="2" fill="#f9f4e7" stroke="#b89f72" stroke-width=".8"/>
+        <text x="638.5" y="787.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="12" font-weight="700" fill="#9e1f24">K♥</text>
+      </g>
     </g>
 
     <!-- ёлка: тело (гаснет вместе со светом) -->
@@ -1355,7 +1725,15 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <path class="beam beam-green" d="M812 548H872L900 600H786Z" fill="url(#beamG)" opacity=".76"/>
       <path class="beam beam-sconce" d="M640 134H720L790 360H570Z" fill="url(#beamG)" opacity=".42"/>
     </g>
-    <rect width="1600" height="900" fill="url(#grade)" opacity=".30" style="mix-blend-mode:soft-light" pointer-events="none"/>
+    <!-- светотень, глубина и отблески ламп / холодный блик от окна -->
+    <g id="roomChiaroscuro" pointer-events="none">
+      <rect width="1600" height="900" fill="url(#chiaroMul)" opacity=".46" style="mix-blend-mode:multiply"/>
+      <circle class="scr-floor" cx="566" cy="310" r="320" fill="url(#bloomFloor)" style="mix-blend-mode:screen"/>
+      <circle class="scr-green" cx="842" cy="560" r="180" fill="url(#bloomGreen)" style="mix-blend-mode:screen"/>
+      <circle class="scr-sconce" cx="680" cy="180" r="190" fill="url(#bloomSconce)" style="mix-blend-mode:screen"/>
+      <path d="M916 539h478v18H916z" fill="url(#winRimSofa)" style="mix-blend-mode:screen"/>
+    </g>
+    <rect width="1600" height="900" fill="url(#grade)" opacity=".28" style="mix-blend-mode:soft-light" pointer-events="none"/>
     <rect id="dark" width="1600" height="900" fill="#03060f" mask="url(#darkMask)" pointer-events="none"/>
     <g class="night-fx" pointer-events="none">
       <ellipse cx="1190" cy="360" rx="760" ry="520" fill="url(#nightWinWash)" filter="url(#blur28)"/>
@@ -1399,6 +1777,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   <div class="zina" id="zina"><small></small><span></span></div>
  </div>
 </div>
+</div>
 <div class="deckbar" id="deckbar">
   <div class="db-btns"><button type="button" id="prevBtn" aria-label="‹">‹</button><button type="button" class="db-pp" id="ppBtn">▶︎</button><button type="button" id="nextBtn" aria-label="›">›</button></div>
   <div class="db-txt" aria-live="polite"><small id="dbLbl"></small><b id="dbWho"></b><i id="dbWhat"></i></div>
@@ -1415,7 +1794,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   </section>
   <section class="block" id="records" aria-labelledby="hRec">
     <div class="shelf">
-      <div class="shelf-head"><div><h2 id="hRec"></h2><p class="sub" id="subRec"></p></div><label class="vol"><span id="volLblShelf"></span><input type="range" class="vol-in" id="volInShelf" min="0" max="1" step="0.01" value="0.5"></label></div>
+      <div class="shelf-head"><div><h2 id="hRec"></h2><p class="sub" id="subRec"></p></div><div class="shelf-ctl"><a class="shelf-sp" id="shelfSpotify" href="https://open.spotify.com/playlist/6YxVmORXyJOfx9ayMQZCQI?si=646155b185d94f86" target="_blank" rel="noopener">♫ <span id="shelfSpLbl"></span></a><label class="vol"><span id="volLblShelf"></span><input type="range" class="vol-in" id="volInShelf" min="0" max="1" step="0.01" value="0.5"></label></div></div>
       <div class="srow" id="recs"></div>
     </div>
   </section>
@@ -1426,9 +1805,17 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 </div>
 </main>
 
+<main class="page" data-route="archive"><div class="blocks">
+  <section class="block" id="archiveSec" aria-labelledby="hArch">
+    <a class="back" href="#/"></a>
+    <h2 id="hArch"></h2><p class="sub" id="subArch"></p>
+    <div class="sec-desk"><div class="sec-grid" id="secGrid"></div></div>
+  </section>
+</div></main>
+
 <main class="page" data-route="book"><div class="blocks">
   <section class="block" id="book" aria-labelledby="hBook">
-    <a class="back" href="#/"></a>
+    <div class="arch-bar" data-arch="book"></div>
     <h2 id="hBook"></h2><p class="sub" id="subBook"></p>
     <div class="book"><div class="tabs" role="tablist" id="bookTabs"></div><div class="bpage" id="bookPage" role="tabpanel"></div></div>
   </section>
@@ -1436,16 +1823,23 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <main class="page" data-route="album"><div class="blocks">
   <section class="block" id="album" aria-labelledby="hAlbum">
-    <a class="back" href="#/"></a>
+    <div class="arch-bar" data-arch="album"></div>
     <h2 id="hAlbum"></h2><p class="sub" id="subAlbum"></p>
-    <div class="album"><div class="spread" id="spread"></div></div>
-    <div class="apager"><button type="button" id="aPrev"></button><span id="aNum"></span><button type="button" id="aNext"></button></div>
+    <div class="oalb-wrap">
+      <div class="oalb-book" id="oalbBook">
+        <button class="oalb-nav p" type="button" id="aSidePrev" aria-label="‹">‹</button>
+        <div class="oalb-sp" id="oalbSp"></div>
+        <button class="oalb-nav n" type="button" id="aSideNext" aria-label="›">›</button>
+      </div>
+      <div class="apager"><button type="button" id="aPrev"></button><span id="aNum"></span><button type="button" id="aNext"></button></div>
+      <p class="oalb-tip" id="aTip"></p>
+    </div>
   </section>
 </div></main>
 
 <main class="page" data-route="letters"><div class="blocks">
   <section class="block" id="letters" aria-labelledby="hLet">
-    <a class="back" href="#/"></a>
+    <div class="arch-bar" data-arch="letters"></div>
     <h2 id="hLet"></h2><p class="sub" id="subLet"></p>
     <div class="bundle"><ol class="lstack" id="lstack"></ol><article class="lsheet" id="lsheet" aria-live="polite"></article></div>
     <div class="apager lpager"><button type="button" id="lPrev"></button><span id="lNum"></span><button type="button" id="lNext"></button></div>
@@ -1454,7 +1848,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <main class="page" data-route="tickets"><div class="blocks">
   <section class="block" id="ticketsSec" aria-labelledby="hTkt">
-    <a class="back" href="#/"></a>
+    <div class="arch-bar" data-arch="tickets"></div>
     <h2 id="hTkt"></h2><p class="sub" id="subTkt"></p>
     <div class="cigar-box">
       <div class="cb-crest"><b>HAVANA · CUBA · CEDAR</b><small id="cbHint"></small></div>
@@ -1488,22 +1882,15 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     </div>
     <div class="gala-stage">
       <div class="gala-book is-closed" id="galaBook">
-        <div class="gala-cover-door" id="galaCover" role="button" tabindex="0">
-          <div class="gala-face gala-front">
-            <div class="gc-sun" aria-hidden="true"></div>
-            <div class="gc-top" id="gcTop"></div>
-            <div class="gc-main" id="gcMain"></div>
-            <div class="gc-rule" aria-hidden="true"></div>
-            <div class="gc-sub" id="gcSub"></div>
-            <div class="gc-where" id="gcWhere"></div>
-            <div class="gc-hand" id="gcHand"></div>
-            <button type="button" class="gc-open" id="gcOpenBtn"></button>
-          </div>
-          <div class="gala-face gala-back" aria-hidden="true">
-            <h4 id="gbRuleH"></h4>
-            <p id="gbRuleP"></p>
-            <small id="gbRuleSign"></small>
-          </div>
+        <div class="gala-cover-card" id="galaCover" role="button" tabindex="0">
+          <div class="gc-sun" aria-hidden="true"></div>
+          <div class="gc-top" id="gcTop"></div>
+          <div class="gc-main" id="gcMain"></div>
+          <div class="gc-rule" aria-hidden="true"></div>
+          <div class="gc-sub" id="gcSub"></div>
+          <div class="gc-where" id="gcWhere"></div>
+          <div class="gc-hand" id="gcHand"></div>
+          <button type="button" class="gc-open" id="gcOpenBtn"></button>
         </div>
         <div class="gala-spread" id="galaSpread">
           <div class="gala-banner">
@@ -1535,10 +1922,6 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     </div>
     <div class="pcard-table" id="pcardTable">
       <div class="baize-watermark" aria-hidden="true"><span>БЕЛЫЕ НОЧИ</span></div>
-      <span class="baize-chip c1" aria-hidden="true"></span>
-      <span class="baize-chip c2" aria-hidden="true"></span>
-      <span class="baize-chip c3" aria-hidden="true"></span>
-      <span class="baize-chip c4" aria-hidden="true"></span>
       <svg class="baize-links" id="baizeLinks" aria-hidden="true"></svg>
       <div class="baize-surface" id="baizeSurface"></div>
     </div>
@@ -1547,6 +1930,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 <div class="npc-ov" id="olegNpcModal" hidden></div>
 <div class="npc-ov" id="achModal" hidden></div>
 <div class="npc-ov" id="startReaderModal" hidden></div>
+<div class="npc-ov" id="albumZoomModal" hidden></div>
 <aside class="srail is-idle" id="scrollRail" aria-hidden="true">
   <div class="srail-track"><div class="srail-fill"></div><span class="srail-fin top"></span><span class="srail-fin bot"></span></div>
   <div class="srail-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#c9a24c" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#c9a24c"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M19.1 4.9l-3.5 3.5M8.4 15.6l-3.5 3.5" stroke="#f6e29c" stroke-width="1.1"/></svg></div>
@@ -1555,8 +1939,8 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261226d"></script>
-<script src="oleg.games.js?v=20261226a"></script>
+<script src="oleg.data.js?v=20261226e"></script>
+<script src="oleg.games.js?v=20261226d"></script>
 <script>
 (() => {
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
@@ -1576,11 +1960,19 @@ $('#backSw .long').textContent = D.nav.back; $('#backSw .short').textContent = D
 $('#langSw').textContent = D.nav.lang; $('#langSw').href = D.nav.langHref;
 $('#panHint').textContent = LANG === 'en' ? '← swipe the room sideways →' : '← комнату можно листать вбок →';
 $('#foot').innerHTML = (LANG === 'en' ? 'Likhiye · Oleg Barinov · the bot is in the works' : 'Лихие · Олег Баринов · бот в работе') + ` · <a href="${HALL}">${D.nav.back}</a>`;
-const PAGES = ['room', 'starts', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
-const routes = ['room', 'starts', 'records', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
-const SHORT = LANG === 'en' ? {room:'Room', starts:'Starts', records:'Records', book:'Book', album:'Album', letters:'Letters', tickets:'Tickets', dossier:'File', lyudi:'Circle', igry:'Games'} : {room:'Комната', starts:'Старты', records:'Пластинки', book:'Книжка', album:'Альбом', letters:'Письма', tickets:'Билеты', dossier:'Досье', lyudi:'Окружение', igry:'Игры'};
+const PAGES = ['room', 'starts', 'archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
+const ARCH_ROUTES = ['archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets']);
+const routes = ['room', 'starts', 'records', 'archive', 'dossier', 'lyudi', 'igry'];
+const SHORT = LANG === 'en' ? {room:'Room', starts:'Starts', records:'Records', archive:'Archive', book:'Book', album:'Album', letters:'Letters', tickets:'Tickets', dossier:'File', lyudi:'Circle', igry:'Games'} : {room:'Комната', starts:'Старты', records:'Пластинки', archive:'Архив', book:'Книжка', album:'Альбом', letters:'Письма', tickets:'Билеты', dossier:'Досье', lyudi:'Окружение', igry:'Игры'};
 $('#nav').innerHTML = routes.map(r => `<a href="#/${r === 'room' ? '' : r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
 document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
+if (D.playlist){
+  const wp = $('#wallPlaylist'), spLink = $('#shelfSpotify');
+  if (wp){ wp.setAttribute('href', D.playlist.url); wp.setAttribute('aria-label', D.playlist.wallLbl); }
+  const wt = $('#wpTxt'); if (wt) wt.textContent = D.playlist.plaque;
+  if (spLink){ spLink.setAttribute('href', D.playlist.url); }
+  const sl = $('#shelfSpLbl'); if (sl) sl.textContent = D.playlist.btn;
+}
 
 /* ---------- сцена: генерируемые детали ---------- */
 (() => { const g = $('#stripes'); for (let x = 60; x < 1600; x += 120){ S('rect', {x, y:52, width:2, height:640, fill:'#c9a24c', opacity:.22}, g); S('rect', {x:x + 8, y:52, width:1, height:640, fill:'#c9a24c', opacity:.12}, g); } })();
@@ -1689,7 +2081,7 @@ const achBtn = (() => {
   const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'achsw'; ab.setAttribute('aria-haspopup', 'dialog');
   ab.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.6-3.2 3.1.8 4.4L8 11.4 4.1 13.6l.8-4.4L1.7 6.1l4.4-.6z"/></svg><span>${esc(D.achBtn)}</span><span class="ach-n" id="achCount">0/10</span>`;
   hud.appendChild(tb); hud.appendChild(ab);
-  $('#scene').appendChild(hud);
+  ($('#sceneStage') || $('#scene')).appendChild(hud);
   return ab;
 })();
 
@@ -1836,12 +2228,16 @@ drawAch();
     if (open){
       say.textContent = D.sloppy.lines[sn++ % D.sloppy.lines.length];
       window.olegOnce('sloppy');
+      const w = $('#sceneWrap');
+      if (w && w.scrollWidth > w.clientWidth + 8){
+        w.scrollTo({left: w.scrollWidth - w.clientWidth, behavior: reduce() ? 'auto' : 'smooth'});
+      }
     }
   };
   peek.addEventListener('click', toggleSloppy);
   peek.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleSloppy(e); } });
   actor?.addEventListener('click', toggleSloppy);
-  $('#rightCurtain')?.addEventListener('click', toggleSloppy);
+  $('#rightCurtainG')?.addEventListener('click', toggleSloppy);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && scene.classList.contains('sloppy-open')){ scene.classList.remove('sloppy-open'); peek.setAttribute('aria-expanded', 'false'); } });
 })();
 /* стеллаж: корешки книг и пластинки лицом к залу; нажатая пластинка встаёт на проигрыватель */
@@ -1910,30 +2306,76 @@ function sleeveArt(parent, i, x, y, s){
 })();
 (() => { const g = $('#chessSq'); for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++){ if ((r + c) % 2) continue; const y = 782 + r * 6, x0 = 948 - r * 4.5 + c * (96 + r * 3.5) / 8; S('rect', {x:x0, y, width:(96 + r * 3.5) / 8, height:6, fill:'#5a3a22', opacity:.8}, g); } })();
 (() => { const g = $('#decanters');
-  [[1452, 616, '#b8732a'], [1490, 616, '#d9a24a'], [1530, 616, '#8a3a1a']].forEach(([x, y, c]) => {
-    S('path', {d:`M${x - 12} ${y}v-34q0-10 8-14v-10h8v10q8 4 8 14v34z`, fill:'#cfe3e6', opacity:.35, stroke:'#e9f4f6', 'stroke-width':1}, g);
-    S('rect', {x:x - 11, y:y - 24, width:22, height:23, fill:c, opacity:.8}, g);
-    S('rect', {x:x - 3, y:y - 66, width:6, height:8, fill:'#cfe3e6', opacity:.6}, g);
+  // 1) Коньячный округлый графин-декантер (янтарь)
+  S('path', {d:'M1440 616q-4-8-2-22q2-12 10-16v-8h8v8q8 4 10 16q2 14-2 22z', fill:'#d9ecef', 'fill-opacity':.28, stroke:'#e8f4f6', 'stroke-width':1.1}, g);
+  S('path', {d:'M1441 614q-2.5-6-1-17q1-4 2-5h20q1 1 2 5q1.5 11-1 17z', fill:'#a85418', opacity:.88}, g);
+  S('rect', {x:1441, y:592, width:22, height:3, rx:1, fill:'#e49b4a', opacity:.7}, g);
+  S('path', {d:'M1444 580q-1 10 0 28', stroke:'#fff', 'stroke-opacity':.5, 'stroke-width':1.4, fill:'none', 'stroke-linecap':'round'}, g);
+  S('rect', {x:1447, y:568, width:10, height:3, rx:1, fill:'#c9a24c'}, g);
+  S('circle', {cx:1452, cy:562, r:4.8, fill:'#e7f4f6', 'fill-opacity':.65, stroke:'#fff', 'stroke-width':.9}, g);
+  // 2) Гранёный квадратный штоф для виски с алмазной пробкой
+  S('rect', {x:1476, y:578, width:28, height:38, rx:2.5, fill:'#d9ecef', 'fill-opacity':.26, stroke:'#eef6f8', 'stroke-width':1.1}, g);
+  S('rect', {x:1478, y:592, width:24, height:22, rx:1, fill:'#c98628', opacity:.88}, g);
+  S('path', {d:'M1478 592h24', stroke:'#f7d478', 'stroke-width':1.1, opacity:.85}, g);
+  S('path', {d:'M1478 584l12 24M1490 584l-12 24M1490 584l12 24M1502 584l-12 24', stroke:'#fff', 'stroke-opacity':.22, 'stroke-width':.8, fill:'none'}, g);
+  S('rect', {x:1477, y:612, width:26, height:3, fill:'#eef6f8', opacity:.45}, g);
+  S('rect', {x:1485, y:570, width:10, height:8, fill:'#d9ecef', 'fill-opacity':.35, stroke:'#eef6f8', 'stroke-width':.9}, g);
+  S('polygon', {points:'1490,554 1497,561 1490,570 1483,561', fill:'#eef6f8', 'fill-opacity':.65, stroke:'#fff', 'stroke-width':.9}, g);
+  S('line', {x1:1480, y1:581, x2:1480, y2:610, stroke:'#fff', 'stroke-opacity':.55, 'stroke-width':1.3}, g);
+  // 3) Рубиновый карафин для портвейна с латунным кольцом
+  S('path', {d:'M1518 616l-2-26q0-10 9-14v-12h8v12q9 4 9 14l-2 26z', fill:'#d9ecef', 'fill-opacity':.28, stroke:'#e8f4f6', 'stroke-width':1.1}, g);
+  S('path', {d:'M1519 614l-1.5-20h23l-1.5 20z', fill:'#6e1620', opacity:.92}, g);
+  S('rect', {x:1524, y:572, width:10, height:2.8, fill:'#c9a24c'}, g);
+  S('path', {d:'M1520 594h18', stroke:'#c24956', 'stroke-width':1.1, opacity:.65}, g);
+  S('ellipse', {cx:1529, cy:559, rx:4.4, ry:5.2, fill:'#d9ecef', 'fill-opacity':.58, stroke:'#fff', 'stroke-width':.8}, g);
+  S('path', {d:'M1520 584v26', stroke:'#fff', 'stroke-opacity':.45, 'stroke-width':1.2}, g);
+  // Нижняя полка: 3 тяжёлых хрустальных бокала «рокс» со льдом
+  [1446, 1474, 1502].forEach((x, idx) => {
+    S('path', {d:`M${x} 696l-1.5-21h21l-1.5 21z`, fill:'#dcecf0', 'fill-opacity':.24, stroke:'#eef6f8', 'stroke-width':1}, g);
+    if (idx < 2) S('path', {d:`M${x + 1} 692l-.5-8h17l-.5 8z`, fill:idx === 0 ? '#c98228' : '#b8621c', opacity:.75}, g);
+    S('rect', {x:x + 1, y:692, width:16, height:3.6, fill:'#eef6f8', opacity:.48}, g);
+    S('rect', {x:x + 4, y:683, width:5, height:5, rx:.8, fill:'#e9f6ff', opacity:.45, transform:`rotate(${idx * 12 - 8} ${x + 6.5} 685.5)`}, g);
+    S('line', {x1:x + 2, y1:677, x2:x + 2.5, y2:691, stroke:'#fff', 'stroke-opacity':.5, 'stroke-width':1}, g);
   });
-  [[1456, 696], [1484, 696], [1512, 696]].forEach(([x, y]) => { S('path', {d:`M${x} ${y}v-18h18v18z`, fill:'#cfe3e6', opacity:.35, stroke:'#e9f4f6'}, g); });
-  S('path', {d:'M1540 696v-26h26v26z', fill:'url(#brass)'}, g); })();
+  // Латунное ведёрко для льда с ручками-кольцами, льдом и щипцами
+  S('path', {d:'M1539 696l-2-28h28l-2 28z', fill:'url(#brass)', stroke:'#5e4312', 'stroke-width':.9}, g);
+  S('ellipse', {cx:1551, cy:668, rx:14, ry:3.4, fill:'#d8e8f2', stroke:'#c9a24c', 'stroke-width':1}, g);
+  S('path', {d:'M1541 667l4-4 5 2 4-3 5 5z', fill:'#f0f8ff', opacity:.82}, g);
+  S('path', {d:'M1556 667l6-12 2.5 1-5 11', stroke:'#f1d88e', 'stroke-width':1.5, fill:'none', 'stroke-linecap':'round'}, g);
+  S('circle', {cx:1537, cy:678, r:3, fill:'none', stroke:'#f1d88e', 'stroke-width':1.2}, g);
+  S('circle', {cx:1565, cy:678, r:3, fill:'none', stroke:'#f1d88e', 'stroke-width':1.2}, g);
+  S('line', {x1:1543, y1:672, x2:1544, y2:693, stroke:'#fff', 'stroke-opacity':.38, 'stroke-width':1.8}, g);
+})();
 
 /* ---------- подписи к мелочам ---------- */
 const sceneEl = $('#scene');
+function closeDrawers(exceptEl){
+  sceneEl.querySelectorAll('.ticket-drawer, .drawer, .med-drawer').forEach(d => {
+    if (d !== exceptEl){ d.classList.remove('open'); d.setAttribute('aria-expanded', 'false'); }
+  });
+}
 function hideCaps(){
   sceneEl.classList.remove('has-cap');
   sceneEl.querySelectorAll('.cap').forEach(c => { c.classList.remove('show'); setTimeout(() => c.remove(), 220); });
 }
-function caption(el, text){
+function caption(el, text, openRoute){
   hideCaps();
   const vb = sceneEl.getBoundingClientRect(), r = el.getBoundingClientRect();
   const rawLabel = (el.getAttribute('aria-label') || '').split(':')[0].trim();
-  const c = document.createElement('div'); c.className = 'cap'; c.setAttribute('role', 'status');
-  c.innerHTML = (rawLabel ? `<b class="cap-h">${esc(rawLabel)}</b>` : '') + `<span class="cap-t">${esc(text)}</span>`;
+  const c = document.createElement('div'); c.className = 'cap' + (openRoute ? ' has-cta' : ''); c.setAttribute('role', 'status');
+  const ctaLbl = openRoute ? ((D.roomMore && (D.roomMore[openRoute] || D.roomMore.default)) || (LANG === 'en' ? 'View details →' : 'Посмотреть подробнее →')) : '';
+  c.innerHTML = (rawLabel ? `<b class="cap-h">${esc(rawLabel)}</b>` : '')
+    + `<span class="cap-t">${esc(text)}</span>`
+    + (openRoute ? `<button type="button" class="cap-go" data-go="${esc(openRoute)}">${esc(ctaLbl)}</button>` : '');
+  const goBtn = c.querySelector('.cap-go');
+  goBtn?.addEventListener('click', e => { e.stopPropagation(); hideCaps(); closeDrawers(); go(openRoute); });
   sceneEl.appendChild(c);
   const cw = c.offsetWidth, ch = c.offsetHeight, pad = 12, gap = 10;
   let cx = r.left + r.width / 2 - vb.left;
-  let left = Math.max(pad, Math.min(vb.width - cw - pad, cx - cw / 2));
+  const wb = ($('#sceneWrap') || sceneEl).getBoundingClientRect();
+  const minL = Math.max(pad, wb.left - vb.left + pad);
+  const maxL = Math.max(minL, Math.min(vb.width - cw - pad, wb.right - vb.left - cw - pad));
+  let left = Math.max(minL, Math.min(maxL, cx - cw / 2));
   const objTop = r.top - vb.top, objBottom = r.bottom - vb.top;
   let top = objTop - ch - gap;
   if (top < pad) top = objBottom + gap;
@@ -1943,10 +2385,10 @@ function caption(el, text){
   c.style.transformOrigin = `${Math.max(12, Math.min(cw - 12, cx - left)).toFixed(0)}px ${top < objTop ? '100%' : '0%'}`;
   sceneEl.classList.add('has-cap');
   requestAnimationFrame(() => c.classList.add('show'));
-  clearTimeout(caption.t); caption.t = setTimeout(hideCaps, 5200);
+  clearTimeout(caption.t); caption.t = setTimeout(hideCaps, openRoute ? 9500 : 5200);
 }
-document.addEventListener('click', e => { if (!e.target.closest('.egg') && !e.target.closest('#sloppySvg') && !e.target.closest('#sloppyPeek') && !e.target.closest('.sloppy-pop')) hideCaps(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideCaps(); });
+document.addEventListener('click', e => { if (!e.target.closest('.egg') && !e.target.closest('.cap') && !e.target.closest('#sloppySvg') && !e.target.closest('#sloppyPeek') && !e.target.closest('.sloppy-pop')){ hideCaps(); closeDrawers(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ hideCaps(); closeDrawers(); } });
 document.querySelectorAll('#room .egg').forEach(el => {
   if (el.dataset.lamp || el.dataset.switch) return;
   const fire = e => {
@@ -1954,11 +2396,22 @@ document.querySelectorAll('#room .egg').forEach(el => {
     const k = el.dataset.egg;
     if (k === 'turntable'){ toggle(); return; }
     if (k === 'medkit'){
+      closeDrawers(el);
       const open = el.classList.toggle('open');
       el.setAttribute('aria-expanded', String(open));
       if (open){ caption(el, D.eggs.medkit); window.olegOnce('medkit'); } else hideCaps();
       return;
     }
+    if (k === 'tickets' || k === 'drawer'){
+      const wasOpen = el.classList.contains('open');
+      if (wasOpen && el.dataset.open){ hideCaps(); closeDrawers(); go(el.dataset.open); return; }
+      closeDrawers(el);
+      el.classList.add('open');
+      el.setAttribute('aria-expanded', 'true');
+      caption(el, D.eggs[k] || '', el.dataset.open || '');
+      return;
+    }
+    closeDrawers();
     if (k === 'glasses') window.olegOnce('glasses');
     if (el.dataset.open){ hideCaps(); go(el.dataset.open); return; }
     if (D.eggs[k]) caption(el, D.eggs[k]);
@@ -1972,7 +2425,7 @@ document.querySelectorAll('#room .egg').forEach(el => {
   const PLAQUES = [
     {r:'records', x:18.0, y:8.6,  ax:18.0, ay:12.2, eggs:['shelf']},
     {r:'dossier', x:42.5, y:8.6,  ax:42.5, ay:16.9, eggs:['portrait']},
-    {r:'book',    x:47.5, y:53.0, ax:49.4, ay:64.6, eggs:['phone']},
+    {r:'book',    x:53.6, y:52.8, ax:49.4, ay:64.6, eggs:['phone']},
     {r:'lyudi',   x:30.6, y:81.4, ax:30.6, ay:55.5, path:'M490 715 H546 V500 H492', eggs:['familyFrame']},
     {r:'igry',    x:43.8, y:80.4, ax:39.2, ay:86.2, eggs:['pouf','chess','chip'], route:'igry/durak'},
     {r:'starts',  x:56.8, y:94.2, ax:56.6, ay:88.4, eggs:['brochure']},
@@ -2139,6 +2592,32 @@ ui();
   }));
 })();
 
+/* ---------- личный архив: секретер из красного дерева + общая полоса навигации ---------- */
+(() => {
+  const A = D.archiveUi; if (!A) return;
+  $('#hArch').textContent = A.h; $('#subArch').textContent = A.sub;
+  const SEC_SVG = {
+    book: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="20" y="14" width="84" height="78" rx="4" fill="#3a1910" stroke="#c9a24c" stroke-width="1.5"/><rect x="26" y="19" width="72" height="68" fill="#5b2817"/><rect x="92" y="22" width="12" height="14" rx="1" fill="#c9a24c"/><rect x="92" y="39" width="12" height="14" rx="1" fill="#a8261f"/><rect x="92" y="56" width="12" height="14" rx="1" fill="#2b4a8b"/><rect x="92" y="73" width="12" height="11" rx="1" fill="#e5d9bd"/><rect x="34" y="28" width="48" height="2" fill="#f1d88e" opacity=".6"/><rect x="34" y="38" width="38" height="1.5" fill="#f1d88e" opacity=".4"/><text x="98" y="32" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#1b1008">А</text><text x="98" y="49" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#fff">В</text><text x="98" y="66" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#fff">Г</text><path d="M26 14v78" stroke="#240f08" stroke-width="4"/></svg>',
+    album: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="16" y="16" width="94" height="74" rx="3" fill="#4f1422" stroke="#c9a24c" stroke-width="1.6"/><rect x="24" y="23" width="78" height="60" fill="none" stroke="#f1d88e" stroke-opacity=".48"/><path d="M16 16h12L16 28zM110 16H98l12 12zM16 90h12L16 78zM110 90H98l12-12z" fill="#c9a24c"/><rect x="42" y="39" width="42" height="28" rx="1.5" fill="#2a0a12" stroke="#f1d88e" stroke-width="1"/><line x1="48" y1="49" x2="78" y2="49" stroke="#f1d88e" stroke-width="1.2"/><line x1="53" y1="57" x2="73" y2="57" stroke="#c9a24c" stroke-width="1"/></svg>',
+    letters: '<svg viewBox="0 0 126 106" aria-hidden="true"><g transform="rotate(-7 63 53)"><rect x="16" y="26" width="90" height="58" rx="2" fill="#e6d9bd" stroke="#7d6844" stroke-width="1.2"/><path d="M16 26l45 30 45-30" fill="none" stroke="#8a7450" stroke-width="1.2"/></g><g transform="rotate(6 66 56)"><polygon points="24,22 104,22 64,84" fill="#f3ebd8" stroke="#7b6540" stroke-width="1.2"/><path d="M24 22l40 28 40-28" fill="none" stroke="#98825a" stroke-width="1"/></g><path d="M16 52h94M63 18v70" stroke="#9b7844" stroke-width="2.4"/><circle cx="63" cy="52" r="9" fill="#8f1e24" stroke="#f1d88e" stroke-width="1"/></svg>',
+    tickets: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="14" y="38" width="98" height="54" rx="3" fill="#462614" stroke="#c9a24c" stroke-width="1.5"/><rect x="20" y="44" width="86" height="42" fill="#2a1509"/><g transform="rotate(-12 44 44)"><rect x="24" y="22" width="46" height="28" rx="1.5" fill="#faf0d8" stroke="#b99344"/></g><g transform="rotate(5 68 42)"><rect x="46" y="18" width="46" height="28" rx="1.5" fill="#f5e1dc" stroke="#8a1820"/></g><g transform="rotate(-4 86 48)"><rect x="64" y="26" width="44" height="26" rx="1.5" fill="#e5edf7" stroke="#1e4b7a"/></g><rect x="14" y="54" width="98" height="38" rx="2" fill="#542f18" stroke="#c9a24c" stroke-width="1.4"/><rect x="34" y="64" width="58" height="16" rx="1" fill="#7a1b1f" stroke="#f1d88e" stroke-width=".9"/><text x="63" y="75" text-anchor="middle" font-family="PT Mono,monospace" font-size="7.2" fill="#f6e29c" letter-spacing=".8">HAVANA</text></svg>'
+  };
+  const items = A.items.filter(it => it.route !== 'letters' || D.letters);
+  $('#secGrid').innerHTML = items.map(it => `<a class="sec-item" href="#/${esc(it.route)}">
+    <div class="sec-art">${SEC_SVG[it.id] || ''}</div>
+    <div class="sec-meta">
+      <small>${esc(it.kicker)}</small>
+      <h3>${esc(it.title)}</h3>
+      <p>${esc(it.desc)}</p>
+      <div class="sec-foot"><span>${esc(it.count)}</span><b>${esc(it.cta)}</b></div>
+    </div>
+  </a>`).join('');
+  document.querySelectorAll('.arch-bar[data-arch]').forEach(barEl => {
+    const active = barEl.dataset.arch;
+    barEl.innerHTML = `<a class="back" href="#/archive">${esc(A.backToArchive)}</a><nav class="arch-pills" aria-label="${esc(A.h)}">${items.map(it => `<a href="#/${esc(it.route)}"${it.route === active ? ' aria-current="page"' : ''}>${esc(it.title)}</a>`).join('')}</nav>`;
+  });
+})();
+
 /* ---------- записная книжка ---------- */
 $('#hBook').textContent = D.bookH; $('#subBook').textContent = D.bookSub;
 const letters = Object.keys(D.book);
@@ -2150,23 +2629,128 @@ function showLetter(l){
 document.querySelectorAll('#bookTabs button').forEach(b => b.addEventListener('click', () => showLetter(b.dataset.l)));
 showLetter(LANG === 'en' ? 'V' : 'В');
 
-/* ---------- фотоальбом ---------- */
+/* ---------- фотоальбом: 3D-перелистывание страниц и смешанные рамки 4:3 / 3:4 ---------- */
 $('#hAlbum').textContent = D.albumH; $('#subAlbum').textContent = D.albumSub;
 $('#aPrev').textContent = D.prev; $('#aNext').textContent = D.next;
-const pages = D.album; let sp = 0; const perSpread = () => matchMedia('(max-width:760px)').matches ? 1 : 2;
+$('#aTip').textContent = LANG === 'en' ? 'Click edges, use ← → keys or swipe the pages. Click a real photo to zoom.' : 'Листайте стрелками, клавишами ← → или свайпом. На готовый снимок можно нажать, чтобы приблизить.';
+const albPages = D.album || [];
+const albTotalLeaves = 1 + albPages.length;
+const albSp = $('#oalbSp'), albZoom = $('#albumZoomModal');
+let aIdx = 0, albTurning = false;
+const isAlbSingle = () => matchMedia('(max-width:760px)').matches;
 const noPh = `<span class="none"><svg viewBox="0 0 60 70"><circle cx="30" cy="24" r="13"/><path d="M6 70c2-18 12-26 24-26s22 8 24 26z"/></svg><b>${D.photoSoon}</b></span>`;
-function renderAlbum(){
-  const n = perSpread(), start = sp * n;
-  const slice = pages.slice(start, start + n);
-  const padEnd = (n === 2 && slice.length === 1) ? `<div class="apage apage-end"><span class="c" style="font:20px/1.2 var(--hand); color:#a8a59b; opacity:.6">${LANG === 'en' ? 'Vasilievsky Island · December 1996' : 'Васильевский остров · декабрь 1996'}</span><span class="pn">${D.page} ${start + 2}</span></div>` : '';
-  $('#spread').innerHTML = slice.map((pg, k) => `<div class="apage">${pg.map((p, j) => `<figure class="ph" style="margin:0"><div class="fr${p.img ? ' tall' : ''}" style="--r:${((start + k + j) % 2 ? 1.5 : -1.2)}deg">${p.img ? `<img src="${esc(p.img)}" alt="">` : noPh}</div><figcaption class="c">${esc(p.cap)}</figcaption></figure>`).join('')}<span class="pn">${D.page} ${start + k + 1}</span></div>`).join('') + padEnd;
-  const total = Math.ceil(pages.length / n);
-  $('#aPrev').disabled = sp === 0; $('#aNext').disabled = sp >= total - 1; $('#aNum').textContent = `${sp + 1} / ${total}`;
-  if (sp >= total - 1 && total > 1 && cur === 'album') window.olegOnce('album');
+const ALB_TILTS = [-2.2, 1.8, -1.5, 2.1, -1.8, 1.4];
+function albPageInner(pi){
+  if (pi === 0){
+    return `<div class="oalb-first"><span class="of-k">${LANG === 'en' ? 'FAMILY ALBUM' : 'СЕМЕЙНЫЙ АЛЬБОМ'}</span><span class="of-rule"></span><p>${LANG === 'en' ? 'Stachek Avenue, Leningrad & Vasilievsky Island' : 'Проспект Стачек и Васильевский остров'}</p><small>1972 — 1996</small></div><span class="oalb-pn">${D.page} 1</span>`;
+  }
+  const pg = albPages[pi - 1];
+  if (!pg){
+    return `<div class="oalb-first"><span class="of-rule"></span><p>${LANG === 'en' ? 'Vasilievsky Island · December 1996' : 'Васильевский остров · декабрь 1996'}</p><small>${LANG === 'en' ? 'To be continued' : 'Продолжение следует'}</small></div><span class="oalb-pn">${D.page} ${pi + 1}</span>`;
+  }
+  const o0 = (pg[0] && pg[0].orient) || 'h';
+  const o1 = (pg[1] && pg[1].orient) || 'h';
+  const kind = (o0 === 'v' && o1 === 'v') ? 'k-pp' : (o0 === 'h' && o1 === 'h') ? 'k-ll' : 'k-pl';
+  const items = pg.map((p, j) => {
+    const isV = (p.orient || 'h') === 'v';
+    const ar = isV ? '3/4' : '4/3';
+    const iw = kind === 'k-pp' ? '44cqw' : (kind === 'k-ll' ? '56cqw' : (isV ? '37cqw' : '54cqw'));
+    const ox = kind === 'k-pp' ? '0' : ((pi + j) % 2 ? '3.5cqw' : '-3.5cqw');
+    const rr = ALB_TILTS[(pi * 2 + j) % ALB_TILTS.length];
+    const hasImg = !!p.img;
+    return `<button type="button" class="oalb-it${hasImg ? ' is-zoom' : ''}" data-zoom-src="${hasImg ? esc(p.img) : ''}" data-zoom-cap="${esc(p.cap)}" style="--ar:${ar}; --iw:${iw}; --ox:${ox}; --rr:${rr}deg" ${hasImg ? '' : 'tabindex="-1"'}>
+      <span class="oalb-fr">${hasImg ? `<img src="${esc(p.img)}" alt="${esc(p.cap)}" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){var p=this.closest('.oalb-it');if(p)p.style.setProperty('--ar',this.naturalHeight>this.naturalWidth?'3/4':'4/3');}">` : noPh}<span class="oalb-cn" aria-hidden="true"></span></span>
+      <span class="oalb-cap">${esc(p.cap)}</span>
+    </button>`;
+  }).join('');
+  return `<div class="oalb-body ${kind}">${items}</div><span class="oalb-pn">${D.page} ${pi + 1}</span>`;
 }
-$('#aPrev').addEventListener('click', () => { sp = Math.max(0, sp - 1); renderAlbum(); });
-$('#aNext').addEventListener('click', () => { sp++; renderAlbum(); });
-addEventListener('resize', () => { sp = 0; renderAlbum(); });
+function albPagerState(){
+  const single = isAlbSingle();
+  const maxIdx = single ? Math.max(0, albTotalLeaves - 1) : Math.max(0, Math.ceil(albTotalLeaves / 2) - 1);
+  if (aIdx > maxIdx) aIdx = maxIdx;
+  if (aIdx < 0) aIdx = 0;
+  const disP = aIdx === 0, disN = aIdx >= maxIdx;
+  $('#aPrev').disabled = disP; $('#aSidePrev').disabled = disP;
+  $('#aNext').disabled = disN; $('#aSideNext').disabled = disN;
+  $('#aNum').textContent = `${aIdx + 1} / ${maxIdx + 1}`;
+  if (aIdx >= maxIdx && maxIdx > 0 && cur === 'album') window.olegOnce('album');
+  return {single, maxIdx};
+}
+function renderAlbum(){
+  const {single} = albPagerState();
+  if (single){
+    albSp.innerHTML = `<div class="oalb-pg r">${albPageInner(aIdx)}</div>`;
+  } else {
+    const l = aIdx * 2, r = l + 1;
+    albSp.innerHTML = `<div class="oalb-pg l">${albPageInner(l)}</div><div class="oalb-pg r">${albPageInner(r)}</div>`;
+  }
+}
+function turnAlbum(dir){
+  if (albTurning) return;
+  const single = isAlbSingle();
+  const maxIdx = single ? Math.max(0, albTotalLeaves - 1) : Math.max(0, Math.ceil(albTotalLeaves / 2) - 1);
+  const next = aIdx + dir;
+  if (next < 0 || next > maxIdx) return;
+  if (single || reduce()){
+    aIdx = next; renderAlbum(); return;
+  }
+  albTurning = true;
+  const oldL = aIdx * 2, oldR = oldL + 1;
+  const newL = next * 2, newR = newL + 1;
+  const leaf = document.createElement('div');
+  leaf.className = 'oalb-leaf';
+  if (dir === 1){
+    albSp.innerHTML = `<div class="oalb-pg l">${albPageInner(oldL)}</div><div class="oalb-pg r">${albPageInner(newR)}</div>`;
+    leaf.style.right = '0'; leaf.style.transformOrigin = 'left center';
+    leaf.innerHTML = `<div class="oalb-pg r">${albPageInner(oldR)}</div><div class="oalb-pg l back">${albPageInner(newL)}</div>`;
+    albSp.appendChild(leaf);
+    requestAnimationFrame(() => requestAnimationFrame(() => { leaf.classList.add('go'); leaf.style.transform = 'rotateY(-180deg)'; }));
+  } else {
+    albSp.innerHTML = `<div class="oalb-pg l">${albPageInner(newL)}</div><div class="oalb-pg r">${albPageInner(oldR)}</div>`;
+    leaf.style.left = '0'; leaf.style.transformOrigin = 'right center';
+    leaf.innerHTML = `<div class="oalb-pg l">${albPageInner(oldL)}</div><div class="oalb-pg r back">${albPageInner(newR)}</div>`;
+    albSp.appendChild(leaf);
+    requestAnimationFrame(() => requestAnimationFrame(() => { leaf.classList.add('go'); leaf.style.transform = 'rotateY(180deg)'; }));
+  }
+  aIdx = next;
+  albPagerState();
+  setTimeout(() => { albTurning = false; renderAlbum(); }, 750);
+}
+$('#aPrev').addEventListener('click', () => turnAlbum(-1));
+$('#aSidePrev').addEventListener('click', () => turnAlbum(-1));
+$('#aNext').addEventListener('click', () => turnAlbum(1));
+$('#aSideNext').addEventListener('click', () => turnAlbum(1));
+albSp.addEventListener('click', e => {
+  const it = e.target.closest('.oalb-it.is-zoom'); if (!it) return;
+  const src = it.dataset.zoomSrc, cap = it.dataset.zoomCap || '';
+  if (!src) return;
+  albZoom.innerHTML = `<div class="alb-zoom" role="dialog" aria-modal="true" aria-label="${esc(cap)}"><button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">×</button><img src="${esc(src)}" alt="${esc(cap)}"><p>${esc(cap)}</p></div>`;
+  albZoom.hidden = false; document.body.style.overflow = 'hidden';
+  albZoom.querySelector('.nc-x')?.focus();
+});
+const closeAlbZoom = () => { if (albZoom.hidden) return; albZoom.hidden = true; albZoom.innerHTML = ''; document.body.style.overflow = ''; };
+albZoom.addEventListener('click', e => { if (e.target === albZoom || e.target.closest('.nc-x')) closeAlbZoom(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAlbZoom();
+  if (cur === 'album' && albZoom.hidden){
+    if (e.key === 'ArrowRight') turnAlbum(1);
+    else if (e.key === 'ArrowLeft') turnAlbum(-1);
+  }
+});
+let albSwX = null;
+albSp.addEventListener('pointerdown', e => { albSwX = e.clientX; });
+albSp.addEventListener('pointerup', e => {
+  if (albSwX === null) return;
+  const dx = e.clientX - albSwX; albSwX = null;
+  if (Math.abs(dx) > 48) turnAlbum(dx < 0 ? 1 : -1);
+});
+let lastAlbSingle = isAlbSingle();
+addEventListener('resize', () => {
+  const nowS = isAlbSingle();
+  if (nowS !== lastAlbSingle){ aIdx = nowS ? aIdx * 2 : Math.floor(aIdx / 2); lastAlbSingle = nowS; }
+  renderAlbum();
+});
 renderAlbum();
 
 /* ---------- письма из армии ---------- */
@@ -2232,6 +2816,12 @@ if (D.tickets){
 }
 
 /* ---------- досье ---------- */
+const DL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const botBoxHtml = D.botDownloads ? `<section class="dos-botbox" aria-label="${esc(D.botDownloads.kicker)}">
+  <div class="dos-bothead"><b>${esc(D.botDownloads.kicker)}</b><span>${esc(D.botDownloads.status)}</span></div>
+  <div class="dos-botgrid">${D.botDownloads.items.map(it => `<a class="dos-botbtn" href="${esc(it.href)}" download="${esc(it.dl)}"><strong>${DL_ICON}<span>${esc(it.label)}</span></strong><small>${esc(it.sub)}</small></a>`).join('')}</div>
+  <p class="dos-botnote">${esc(D.botDownloads.note)}</p>
+</section>` : '';
 $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</span><span>${esc(D.dossierMeta[1])}</span></div>
   <span class="dos-seal" aria-hidden="true">${esc(D.dossierSeal)}</span>
   <h2 id="hDos">${esc(D.dossierH)}</h2><p class="sub">${esc(D.dossierSub)}</p>
@@ -2241,7 +2831,10 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
       <a class="dos-dl" href="assets/oleg/ref/barin.png" download="${esc((D.barinCard?.dlName || (LANG === 'en' ? 'Oleg Barinov' : 'Олег Баринов')) + '.png')}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(D.circleRefBtn)}</span></a>
       <aside class="dos-aside"><h4>${esc(D.dossierAside.h)}</h4><dl>${D.dossierAside.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></aside>
     </div>
-    <dl class="fields">${D.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="dos-main">
+      <dl class="fields">${D.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${botBoxHtml}
+    </div>
   </div>
   <h3>${esc(D.storyH)}</h3><div class="dos-story">${D.story.map(([t, p]) => `<article class="dos-ch"><h4>${esc(t)}</h4><p>${esc(p)}</p></article>`).join('')}</div>
   <h3>${esc(D.looksH)}</h3><p>${esc(D.looks)}</p>
@@ -2406,12 +2999,11 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
                 <div class="zb-sym">${esc(p.rank)} ${s.sym}</div>
                 <strong>${esc(p.name)}</strong>
                 <blockquote>${p.spoiler ? esc(D.circleSpoilerModal) : (LANG === 'en' ? `“${esc(p.line)}”` : `«${esc(p.line)}»`)}</blockquote>
-                <span class="zb-hint">↻ ${esc(flipped ? D.circleFlipBackBtn : D.circleFlipBtn)}</span>
               </div>
             </div>
           </div>
         </div>
-        <p class="zcard-cap">↻ ${esc(flipLabel)}</p>
+        <button type="button" class="zcard-cap" data-flip-card="1">↻ ${esc(flipLabel)}</button>
       </div>
       <div>
         <p class="nc-suit">${s.sym} ${esc(id === 'barin' ? (LANG === 'en' ? 'Dealer’s Card' : 'Карта хозяина') : s.name)} · ${esc(p.rank)}</p>
@@ -2421,7 +3013,6 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
           ? `<div class="nc-veil">${esc(D.circleSpoilerModal)}</div>`
           : `${(p.about || []).map(t => `<p>${esc(t)}</p>`).join('')}${p.note ? `<p class="nc-note">${esc(p.note)}</p>` : ''}${ties.length ? `<div class="nc-ties"><span>${esc(D.circleLinksH)}:</span>${ties.map(t => `<button type="button" data-open-id="${t.id}">${esc(t.name)}</button>`).join('')}</div>` : ''}`}
         <div class="nc-btns">
-          <button type="button" class="nc-btn nc-flip-btn" data-flip-card="1">↻ ${esc(flipLabel)}</button>
           ${!isSpoilerVeiled && p.ref ? `<a class="nc-btn nc-dl" href="${esc(p.ref)}" download="${esc(dlName)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(D.circleRefBtn)}</span></a>` : ''}
           ${!isSpoilerVeiled && p.gromov ? `<a class="nc-btn" href="${esc(p.gromov)}">${esc(D.circleGromovBtn)}</a>` : ''}
           ${p.dossier ? `<a class="nc-btn" href="${esc(p.dossier)}">${esc(D.circleDossierBtn)}</a>` : ''}
@@ -2456,7 +3047,6 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
       zc.setAttribute('aria-pressed', String(curFlipped));
     }
     const lbl = curFlipped ? D.circleFlipBackBtn : D.circleFlipBtn;
-    const fb = modal.querySelector('.nc-flip-btn'); if (fb) fb.textContent = `↻ ${lbl}`;
     const cap = modal.querySelector('.zcard-cap'); if (cap) cap.textContent = `↻ ${lbl}`;
   }
   const closeNpc = () => { if (modal.hidden) return; modal.hidden = true; modal.innerHTML = ''; curModalId = null; document.body.style.overflow = ''; lastFocus?.focus?.(); };
@@ -2482,7 +3072,6 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   $('#hStarts').textContent = D.nav.starts;
   $('#gcTop').textContent = UI.coverTop; $('#gcMain').textContent = UI.coverMain; $('#gcSub').textContent = UI.coverSub;
   $('#gcWhere').textContent = UI.coverWhere; $('#gcHand').textContent = UI.coverHand; $('#gcOpenBtn').textContent = UI.coverBtn;
-  $('#gbRuleH').textContent = UI.innerRuleH; $('#gbRuleP').textContent = UI.innerRuleP; $('#gbRuleSign').textContent = UI.innerRuleSign;
   $('#galaBannerTop').textContent = UI.bannerTop; $('#galaBannerSub').textContent = UI.bannerSub;
   $('#galaRepH').textContent = UI.repertoireH; foldBtn.textContent = UI.foldBtn;
 
@@ -2605,7 +3194,11 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   const closeReader = () => { if (rModal.hidden) return; rModal.hidden = true; rModal.innerHTML = ''; document.body.style.overflow = ''; };
 
   filtersEl.addEventListener('click', e => { const b = e.target.closest('.gala-fbtn'); if (!b) return; filter = b.dataset.f; renderFilters(); renderList(); renderDetail(); });
-  listEl.addEventListener('click', e => { const b = e.target.closest('.gala-item'); if (!b) return; selId = b.dataset.id; renderList(); renderDetail(); });
+  listEl.addEventListener('click', e => {
+    const b = e.target.closest('.gala-item'); if (!b) return;
+    selId = b.dataset.id; renderList(); renderDetail();
+    if (matchMedia('(max-width:900px)').matches) detailEl.scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'nearest'});
+  });
   detailEl.addEventListener('click', e => {
     const rb = e.target.closest('[data-read]'); if (rb){ openReader(rb.dataset.read); return; }
     const pb = e.target.closest('[data-pick]'); if (pb){
@@ -2626,8 +3219,10 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   addEventListener('keydown', e => { if (e.key === 'Escape') closeReader(); });
   addEventListener('hashchange', closeReader);
 
-  const openBook = () => { clearTimeout(openTimer); book.classList.remove('is-closed'); book.classList.add('is-open'); foldBtn.textContent = UI.foldBtn; };
-  const foldBook = () => { clearTimeout(openTimer); book.classList.remove('is-open'); book.classList.add('is-closed'); foldBtn.textContent = UI.coverBtn; };
+  let startsOpenedOnce = false;
+  const openBook = () => { clearTimeout(openTimer); startsOpenedOnce = true; book.classList.remove('is-closed'); book.classList.add('is-open'); foldBtn.hidden = false; foldBtn.textContent = UI.foldBtn; };
+  const foldBook = () => { clearTimeout(openTimer); book.classList.remove('is-open'); book.classList.add('is-closed'); foldBtn.hidden = true; foldBtn.textContent = UI.coverBtn; };
+  foldBtn.hidden = true;
   cover.addEventListener('click', openBook);
   cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openBook(); } });
   $('#gcOpenBtn').addEventListener('click', e => { e.stopPropagation(); openBook(); });
@@ -2639,9 +3234,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
       ST.forEach(x => { if (x.img){ const i = new Image(); i.src = x.img; } });
     }
     clearTimeout(openTimer);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ openBook(); return; }
-    foldBook();
-    openTimer = setTimeout(openBook, 620);
+    if (!startsOpenedOnce) foldBook();
   };
   renderFilters(); renderList(); renderDetail(); renderTicket();
 })();
@@ -2678,7 +3271,11 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
 /* ---------- навигация: каждая вещь открывает свою вкладку (как у Вити) ---------- */
 const bar = document.querySelector('.bar'), tg = $('#navTg');
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mark = r => { document.querySelectorAll('#nav a').forEach(a => a.dataset.r === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#navCur').textContent = SHORT[r] || D.nav[r]; };
+const mark = r => {
+  const navKey = ARCH_ROUTES.includes(r) ? 'archive' : r;
+  document.querySelectorAll('#nav a').forEach(a => a.dataset.r === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#navCur').textContent = SHORT[r] || D.nav[r] || '';
+};
 const closeMenu = () => { bar.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); };
 tg.addEventListener('click', () => { const o = bar.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
 document.addEventListener('click', e => { if (!e.target.closest('.bar')) closeMenu(); });
@@ -2689,7 +3286,7 @@ function route(){
   if (!PAGES.includes(h)) h = 'room';
   const changed = cur !== h; cur = h;
   document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('on', pg.dataset.route === h));
-  mark(anchor === 'records' ? 'records' : h); closeMenu(); hideCaps();
+  mark(anchor === 'records' ? 'records' : h); closeMenu(); hideCaps(); closeDrawers();
   if (h === 'room' && !panned){ const w = $('#sceneWrap'); if (w.scrollWidth > w.clientWidth){ w.scrollLeft = (w.scrollWidth - w.clientWidth) * .45; panned = true; } }
   if (h === 'album') renderAlbum();
   if (h === 'starts' && changed && window.olegEnterStarts) window.olegEnterStarts();
@@ -2705,6 +3302,15 @@ function go(r){
 }
 addEventListener('hashchange', route);
 route();
+
+/* защита от случайного нажатия при свайпе комнаты на телефоне */
+(() => {
+  const w = $('#sceneWrap'); if (!w) return;
+  let sx = 0, sy = 0, moved = false;
+  w.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; moved = false; }, {passive: true});
+  w.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) > 10 && Math.abs(e.clientX - sx) >= Math.abs(e.clientY - sy)) moved = true; }, {passive: true});
+  w.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+})();
 
 /* ---------- вход из подъезда: тётя Зина встречает ---------- */
 const fromDoor = /[?&]door\b/.test(location.search);
