@@ -33,6 +33,7 @@ body{margin:0; max-width:100%; min-height:100svh; background:var(--bg); color:va
 h1,h2,h3,h4,.bar nav a,.back,.suit-btn,.gala-btn,.gala-fbtn,.gala-fold-btn,.dos-cta,.dos-dl,.nc-btn,.tag,.tagsw,.achsw,.bq-head,.gc-top,.gc-main,.gc-open{-webkit-text-stroke:.22px currentColor}
 img{display:block; max-width:100%}
 a{color:inherit}
+a, .gtable, .board, .sq, .pcard-table, .cigar-box, .oalb-book{touch-action:manipulation}
 button{font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation}
 :focus-visible{outline:2px solid var(--brass-hi); outline-offset:3px}
 svg [tabindex]:focus{outline:none}
@@ -185,11 +186,13 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 @keyframes curtainSwayL{from{transform:skewX(.25deg)}to{transform:skewX(-.38deg)}}
 @keyframes curtainSwayR{from{transform:skewX(-.25deg)}to{transform:skewX(.38deg)}}
 #leftCurtainG{transform-origin:860px 54px; animation:curtainSwayL 9.5s ease-in-out infinite alternate}
-#rightCurtainG,#mkRightCurtain{transition:transform .52s cubic-bezier(.22,1,.36,1); transform-origin:1564px 54px; cursor:pointer}
+#rightCurtainG{transition:transform .46s cubic-bezier(.22,1.08,.36,1); transform-origin:1564px 54px; will-change:transform; cursor:pointer}
 .scene:not(.sloppy-open) #rightCurtainG{animation:curtainSwayR 10.5s ease-in-out infinite alternate}
-.scene.sloppy-open #rightCurtainG,.scene.sloppy-open #mkRightCurtain{animation:none; transform:translateX(20px) skewX(-1.4deg)}
-#sloppySvg .sloppy-actor{opacity:0; pointer-events:none; transform:translate(136px, 4px) rotate(2deg); transform-origin:1500px 520px; transition:transform .54s cubic-bezier(.22,1.14,.36,1), opacity .28s ease, filter .35s ease; cursor:pointer}
-.scene.sloppy-open #sloppySvg .sloppy-actor{opacity:1; pointer-events:auto; transform:translate(-26px, -2px) rotate(-2deg); filter:drop-shadow(-8px 6px 14px rgba(0,0,0,.55))}
+.scene.sloppy-open #rightCurtainG{animation:none; transform:translateX(20px) skewX(-1.4deg)}
+@keyframes sloppyBreathe{0%,100%{transform:translateY(0) scale(1,1) rotate(0deg)}50%{transform:translateY(-2.4px) scale(.995,1.016) rotate(-.45deg)}}
+#sloppySvg .sloppy-actor{opacity:1; pointer-events:auto; transform:translate(97px, 4px) rotate(3deg); transform-origin:1500px 520px; transition:transform .46s cubic-bezier(.22,1.08,.36,1); will-change:transform; cursor:pointer}
+#sloppySvg .sloppy-breath{transform-box:fill-box; transform-origin:55% 96%; animation:sloppyBreathe 3.6s ease-in-out infinite; will-change:transform}
+.scene.sloppy-open #sloppySvg .sloppy-actor{transform:translate(-26px, -2px) rotate(-2deg)}
 #sloppySvg .sp-tinsel-svg{opacity:0; transition:opacity .28s ease}
 .scene.sloppy-open #sloppySvg .sp-tinsel-svg{opacity:0}
 #sloppyPeek{cursor:pointer}
@@ -362,6 +365,8 @@ html[lang="en"] .rec.secret .sl::after{content:"DO NOT TOUCH"}
 .zinan .face::before{content:"КВИТАНЦИЯ № 0417"; position:absolute; left:8cqw; top:2.6cqw; font:4.6cqw/1 var(--mono); letter-spacing:.1em; color:#8a8270}
 html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .zinan span{font:700 10cqw/1.1 var(--hand)}
+.ti-art{position:relative; display:block; width:100%; height:100%}
+.ti-m{display:none}
 .baize.nolt .zinan{top:14%; bottom:auto; --r:6deg}
 .tnote{position:absolute; z-index:4; left:50%; bottom:5%; width:min(520px, 86%); margin:0; padding:10px 16px 12px; background:#120c08; border:1px solid #8a6a2c; color:var(--cream); font:italic 500 17px/1.35 var(--serif); text-align:center;
   transform:translate(-50%, 10px); opacity:0; transition:.3s; pointer-events:none; box-shadow:0 10px 26px rgba(0,0,0,.6)}
@@ -475,24 +480,30 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .arch-pills a[aria-current="page"]{background:#213a31; border-color:var(--brass-hi); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
 @media (max-width:760px){ .arch-pills{margin-left:0} }
 
-.sec-desk{position:relative; max-width:1060px; margin:18px auto 0; padding:clamp(22px,3.6vw,44px); border-radius:12px; border:14px solid #2b160a;
-  background:radial-gradient(ellipse at 50% 18%, rgba(255,214,132,.14), transparent 58%), radial-gradient(ellipse at 50% 50%, #1d5738 0%, #133c26 68%, #0c2618 100%);
-  box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 0 8px rgba(8,24,15,.5), inset 0 0 80px rgba(0,0,0,.62), 0 0 0 2px #100804, 0 28px 56px rgba(0,0,0,.68)}
-.sec-desk::before{content:""; position:absolute; inset:14px; border:1px solid rgba(241,216,142,.28); border-radius:6px; pointer-events:none}
-.sec-grid{position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:24px 28px}
-.sec-item{position:relative; display:grid; grid-template-columns:126px minmax(0,1fr); gap:18px; align-items:center; text-align:left; padding:18px 20px; border-radius:6px; text-decoration:none;
-  background:linear-gradient(160deg, rgba(16,28,23,.88), rgba(8,16,13,.94)); border:1.5px solid rgba(201,162,76,.48);
-  box-shadow:0 12px 26px rgba(0,0,0,.46); transition:transform .22s cubic-bezier(.22,1.1,.36,1), border-color .2s, box-shadow .22s}
-.sec-item:hover,.sec-item:focus-visible{transform:translateY(-4px); border-color:var(--brass-hi); box-shadow:0 18px 34px rgba(0,0,0,.6), 0 0 18px rgba(241,216,142,.2)}
-.sec-art{width:126px; height:106px; display:grid; place-items:center}
-.sec-art svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
-.sec-meta small{display:block; font:10.5px/1.2 var(--mono); letter-spacing:.11em; color:#cdb474; text-transform:uppercase}
-.sec-meta h3{margin:4px 0 6px; font:400 clamp(22px,2.4vw,28px)/1.08 var(--deco); color:var(--brass-hi)}
-.sec-meta p{margin:0 0 10px; font:600 16.5px/1.38 var(--serif); color:#e9dfc4}
-.sec-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font:11.5px/1.2 var(--mono); color:#b8a576}
-.sec-foot b{color:var(--brass-hi); font-family:var(--deco); font-size:15px; font-weight:400; letter-spacing:.05em}
-@media (max-width:860px){ .sec-grid{grid-template-columns:1fr} }
-@media (max-width:520px){ .sec-item{grid-template-columns:1fr; justify-items:center; text-align:center} .sec-foot{justify-content:center} }
+.sec-desk{position:relative; max-width:1060px; margin:18px auto 0; padding:clamp(22px,3.6vw,44px) clamp(18px,3.4vw,42px) clamp(18px,2.8vw,30px); border-radius:12px; border:16px solid #2c160a;
+  background:radial-gradient(ellipse 68% 48% at 50% 10%, rgba(255,214,132,.18), transparent 64%), radial-gradient(ellipse at 50% 50%, #1d5738 0%, #123a25 66%, #0b2416 100%);
+  box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 0 8px rgba(8,24,15,.55), inset 0 22px 48px rgba(0,0,0,.55), inset 0 -18px 38px rgba(0,0,0,.5), 0 0 0 2px #100804, 0 28px 56px rgba(0,0,0,.7)}
+.sec-desk::before{content:""; position:absolute; inset:14px; border:1px solid rgba(241,216,142,.3); border-radius:6px; pointer-events:none}
+.sec-desk::after{content:""; position:absolute; left:50%; bottom:-13px; width:44px; height:10px; transform:translateX(-50%); border-radius:3px; background:linear-gradient(180deg,#f6e29c,#a67c2c 60%,#5c4214); border:1px solid #2b160a; box-shadow:0 2px 6px rgba(0,0,0,.6); pointer-events:none}
+.sec-grid{position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:36px 40px; padding:12px 6px 8px}
+.sec-obj{display:flex; flex-direction:column; align-items:center; gap:14px; text-decoration:none; color:inherit; border-radius:8px; padding:6px 4px; outline-offset:6px; cursor:pointer}
+.so-stage{width:min(272px, 100%); aspect-ratio:280/210; display:grid; place-items:center; transform:rotate(var(--rot,0deg)); transition:transform .28s cubic-bezier(.22,1.1,.36,1), filter .25s ease; filter:drop-shadow(0 16px 20px rgba(0,0,0,.58))}
+.so-stage svg{width:100%; height:100%; display:block; overflow:visible}
+.sec-obj:hover .so-stage,.sec-obj:focus-visible .so-stage{transform:translateY(-8px) rotate(calc(var(--rot,0deg) * .35)) scale(1.04); filter:drop-shadow(0 24px 28px rgba(0,0,0,.66)) drop-shadow(0 0 18px rgba(241,216,142,.22))}
+.so-plate{display:inline-flex; flex-direction:column; align-items:center; gap:3px; min-width:min(210px, 100%); max-width:100%; padding:8px 18px 9px; border-radius:3px; text-align:center;
+  background:linear-gradient(180deg, rgba(22,38,32,.96), rgba(10,18,15,.98)); border:1px solid rgba(226,186,104,.74);
+  box-shadow:inset 0 0 0 2px rgba(9,16,13,.88), inset 0 0 0 2.75px rgba(241,216,142,.22), 0 8px 18px rgba(0,0,0,.52); transition:border-color .18s, background .18s}
+.sec-obj:hover .so-plate,.sec-obj:focus-visible .so-plate{border-color:var(--brass-hi); background:linear-gradient(180deg, rgba(30,52,44,.98), rgba(14,24,20,.99))}
+.so-plate strong{font:400 21px/1.08 var(--deco); letter-spacing:.05em; color:var(--brass-hi)}
+.so-plate span{font:11px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#d2be88}
+.so-desc{display:none; margin:0; max-width:34ch; text-align:center; font:600 15.5px/1.36 var(--serif); color:#e7ddc2}
+.sec-whisper{position:relative; z-index:2; margin:26px auto 2px; max-width:64ch; min-height:2.6em; padding:9px 16px 2px; text-align:center; font:italic 600 17px/1.38 var(--serif); color:#e6d9b6; border-top:1px dashed rgba(241,216,142,.28)}
+@media (max-width:760px){
+  .sec-grid{grid-template-columns:1fr; gap:26px; padding:8px 0 6px}
+  .so-stage{width:min(242px, 78vw); filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+  .so-desc{display:block}
+  .sec-whisper{display:none}
+}
 
 /* досье: частное портфолио ар-деко 1996 */
 .dossier{max-width:1040px; margin:0 auto; padding:clamp(22px,4.2vw,52px); background:radial-gradient(ellipse at 18% 8%, rgba(255,252,244,.8), transparent 55%), #f2e9d3; color:var(--ink); position:relative; box-shadow:0 24px 52px rgba(0,0,0,.62); overflow:hidden}
@@ -549,7 +560,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .lh{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:8px}
 .lh ul{margin:0; padding-left:20px; font-size:18px; font-weight:600; line-height:1.52; color:#1c150d; display:grid; gap:5px}
 .dos-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:30px; padding:16px 18px; background:linear-gradient(160deg,#152a24,#0d1a16); border:1px solid #b88f3a; color:var(--cream)}
-.dos-foot p{margin:0; font:italic 17px/1.4 var(--serif); color:var(--cream-2); max-width:52ch}
+.dossier .dos-foot p{margin:0; font:italic 17px/1.4 var(--serif); color:#e9dfc4; max-width:52ch}
 .dos-cta{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--brass-hi); background:rgba(201,162,76,.14); color:var(--brass-hi); font:400 17px/1 var(--deco); letter-spacing:.07em; text-decoration:none; white-space:nowrap}
 .dos-cta:hover{background:rgba(201,162,76,.28)}
 @media (max-width:860px){ .dos-story,.quotes{grid-template-columns:1fr} .dos-seal{display:none} .dossier h2{padding-right:0} }
@@ -981,25 +992,45 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .tnote{position:fixed; bottom:calc(14px + env(safe-area-inset-bottom)); width:calc(100% - 28px)}
   .srow{gap:20px; padding-right:40px}
 }
+/* мобильная навигация по актам стартов (вместо вложенного списка) */
+.gala-mnav,.gala-mfoot{display:none}
+@media (max-width:900px){
+  .gala-left{display:none}
+  .gala-mnav{display:grid; gap:9px; padding:11px 12px; background:#e7dec5; border-bottom:1px solid rgba(138,106,44,.48)}
+  .gm-pills{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
+  .gm-pill{min-width:38px; min-height:36px; padding:0 8px; border:1px solid rgba(138,106,44,.58); border-radius:3px; background:#f8f2e2; color:#2b1f10; font:700 13.5px/1 var(--mono); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:2px}
+  .gm-pill[aria-current="true"]{background:linear-gradient(160deg,#1a342c,#0d1b17); border-color:#c9a24c; color:#f6e29c; box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  .gm-step{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px}
+  .gm-step button,.gala-mfoot button{min-height:38px; padding:6px 11px; border:1px solid #9f7930; border-radius:2px; background:#14251f; color:#f6e29c; font:400 15px/1.1 var(--deco); letter-spacing:.04em; cursor:pointer; white-space:normal; text-align:center}
+  .gm-step button:disabled,.gala-mfoot button:disabled{opacity:.35; cursor:default}
+  .gm-step span{text-align:center; font:700 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#4f3812}
+  .gala-mfoot{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; padding-top:12px; border-top:1px dashed rgba(138,106,44,.42)}
+}
 /* полная адаптация под телефоны (iPhone и Android) */
-@media (hover:none){
-  .sec-item:hover,.dos-botbtn:hover,.pcard:hover,.suit-btn:hover,.ti:hover{transform:none}
+@media (hover:none), (pointer:coarse){
+  .fx-grain{display:none}
+  .fx-blend,.fx-blend *{mix-blend-mode:normal!important}
+  #leftCurtainG,.scene:not(.sloppy-open) #rightCurtainG{animation:none}
+  .scene{contain:layout paint}
+  .sec-obj:hover .so-stage,.dos-botbtn:hover,.pcard:hover,.suit-btn:hover,.ti:hover{transform:none}
   .pcard:hover{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
 }
 @media (max-width:760px){
   .bar{gap:6px; padding:0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left))}
-  .nav-tg{padding:6px 9px; font-size:15.5px; gap:7px}
-  .bar .sw{padding:3px 7px; font-size:12px}
-  .bar.open nav{max-height:calc(100svh - 58px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+  .nav-tg{min-width:0; flex:0 1 auto; max-width:calc(100% - 96px); padding:6px 9px; font-size:15.5px; gap:7px}
+  .nav-tg .cur{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .bar .sw{flex:none; padding:3px 7px; font-size:12px}
+  .bar.open nav{max-height:calc(var(--vh1, 1svh) * 100 - 58px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
   .srail{display:none}
   .block{width:calc(100% - 24px); padding-inline:0}
   .scene-wrap{overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pan-y}
   .scene-wrap::-webkit-scrollbar{display:none}
-  .scene{--sceneH:clamp(476px, calc(100svh - 132px), 660px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); max-height:none; aspect-ratio:auto}
-  .scene-hud{top:10px; right:10px; bottom:auto; flex-direction:row; align-items:center; gap:6px; z-index:8}
+  .scene{--sceneH:clamp(460px, calc(var(--vh1, 1svh) * 100 - 130px), 650px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); max-height:none; aspect-ratio:auto}
+  .scene-hud{top:10px; right:10px; bottom:auto; max-width:calc(100% - 20px); flex-direction:row; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px; z-index:8}
   .tagsw,.achsw{height:32px; padding:0 9px 0 7px; gap:5px; font-size:11px; letter-spacing:.05em}
-  .sloppy-pop{top:18%; right:6.8%; width:min(238px, 68vw)}
-  .sloppy-say{font-size:16px; line-height:1.22}
+  .sloppy-pop{top:16%; right:6.4%; width:min(234px, 66vw)}
+  .sloppy-say{font-size:15.5px; line-height:1.22}
+  .cap .cap-go{display:flex; width:100%; justify-content:center; text-align:center; white-space:normal; line-height:1.2}
   .deckbar{padding:8px max(12px, env(safe-area-inset-right)) 9px max(12px, env(safe-area-inset-left)); gap:6px 10px}
   .db-btns button{width:38px; height:38px}
   .db-btns .db-pp{width:44px; height:44px}
@@ -1011,25 +1042,44 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .shelf-ctl{width:100%; justify-content:space-between; gap:10px}
   .vol{flex:1; min-width:140px}
   .vol input{width:100%; min-width:90px}
-  .baize{padding:18px 12px 22px; gap:18px 12px; border-width:8px}
-  .vcard{width:92%}
-  .vcard b{font-size:clamp(13px, 9cqw, 24px)}
-  .vcard i{font-size:clamp(10.5px, 6.4cqw, 17px)}
-  .vcard em{font-size:clamp(11px, 7cqw, 18px)}
-  .vcard small{font-size:clamp(9px, 4.6cqw, 13px)}
-  .invite i{font-size:clamp(10.5px, 8cqw, 16px)}
-  .invite b{font-size:clamp(13px, 11cqw, 22px)}
-  .sec-desk{border-width:8px; padding:16px 12px}
-  .sec-grid{gap:14px}
-  .sec-item{padding:14px}
+  /* ломберный стол на телефоне: аккуратный ряд нерастянутых миниатюр */
+  .baize{height:auto; display:grid; grid-template-columns:1fr; gap:10px; padding:14px 12px; border-width:8px}
+  .baize::before,.baize .fan,.tnote{display:none}
+  .ti{position:relative; left:auto; right:auto; top:auto; bottom:auto; width:100%!important; aspect-ratio:auto!important; transform:none!important; container-type:normal; display:grid; grid-template-columns:86px minmax(0,1fr); gap:12px; align-items:center; padding:11px 12px; border-radius:6px; background:rgba(9,24,16,.76); border:1px solid rgba(241,216,142,.34); box-shadow:0 4px 12px rgba(0,0,0,.35); filter:none; transition:border-color .16s, background .16s}
+  .ti.is-active,.ti:focus-visible{border-color:var(--brass-hi); background:rgba(19,44,31,.92)}
+  .ti-art{position:relative; display:block; width:86px; height:auto; container-type:inline-size; transform:rotate(calc(var(--r,0deg) * .5)); justify-self:center; filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+  .vcard .ti-art{aspect-ratio:1.65}
+  .invite .ti-art{width:62px; aspect-ratio:.74}
+  .ltrs .ti-art{aspect-ratio:1.35}
+  .pulya .ti-art{aspect-ratio:1.1}
+  .chips .ti-art{aspect-ratio:1.2}
+  .zinan .ti-art{aspect-ratio:1.25}
+  .vcard .ti-art .face{gap:2px; padding:4px 3px}
+  .vcard .ti-art b{font-size:8.5px; letter-spacing:.06em}
+  .vcard .ti-art i,.vcard .ti-art em,.vcard .ti-art small{display:none}
+  .invite .ti-art .face{gap:2px; padding:6px 4px}
+  .invite .ti-art .sun{width:24px; height:12px}
+  .invite .ti-art i{font-size:6.5px}
+  .invite .ti-art b{font-size:7.5px; white-space:normal}
+  .invite .ti-art em,.invite .ti-art small,.invite .ti-art .hand{display:none}
+  .ltrs .ti-art .lbl{font-size:8px; padding:2px 4px; left:18%; top:40%}
+  .zinan .ti-art .face{padding:11px 6px 8px}
+  .zinan .ti-art .face::before{font-size:4.6px; left:5px; top:3px}
+  .zinan .ti-art span{font-size:6.2px; line-height:1.1; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .ti-m{display:grid; gap:3px; min-width:0; text-align:left}
+  .baize .ti .ti-m b{font:400 18px/1.12 var(--deco); letter-spacing:.04em; color:var(--brass-hi); white-space:normal; overflow-wrap:break-word}
+  .baize .ti .ti-m small{display:block; font:600 14.5px/1.32 var(--serif); color:#e6dcc0; white-space:normal; overflow-wrap:break-word}
+  .baize .ti .ti-m em{display:block; font:normal 700 11.5px/1.2 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#e6c97a; margin-top:2px; white-space:normal}
+  .sec-desk{border-width:8px; padding:18px 12px 20px}
   .arch-bar{gap:8px; margin-bottom:14px}
-  .arch-pills{width:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:6px; padding-bottom:2px; -webkit-overflow-scrolling:touch}
-  .arch-pills::-webkit-scrollbar{display:none}
-  .arch-pills a{flex:none; min-height:36px; display:inline-flex; align-items:center}
+  .arch-pills{display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; overflow:visible}
+  .arch-pills a{min-height:38px; padding:7px 8px; display:flex; align-items:center; justify-content:center; text-align:center; white-space:normal; font-size:14.5px; line-height:1.12}
   .oalb-book{--pw:min(calc(100vw - 48px), 400px); padding:10px}
-  .apager button{min-height:42px; padding:8px 14px}
+  .apager{gap:8px}
+  .apager button{min-width:0; min-height:42px; padding:8px 10px; font-size:15.5px; white-space:normal; text-align:center}
+  .apager span{flex:none; white-space:nowrap}
   .alb-zoom{max-width:calc(100vw - 20px); padding:12px 12px 16px}
-  .alb-zoom .nc-x{right:6px; top:6px}
+  .alb-zoom .nc-x{right:8px; top:8px; z-index:5}
   .lstack{scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; gap:8px}
   .lstack li{scroll-snap-align:start}
   .lsheet{padding:18px 14px 22px; font-size:21px}
@@ -1040,25 +1090,27 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .cb-crest b{font-size:16px}
   .tkt-grid{grid-template-columns:1fr; gap:14px}
   .tstub-inner{min-height:208px}
+  .tstub-front .tk-top,.tstub-front .tk-bot{flex-wrap:wrap; gap:4px 8px}
+  .tstub-front .tk-kind,.tstub-front .tk-badge{white-space:normal; text-align:center}
   .gala-cover-card{min-height:370px; padding:26px 16px}
   .gala-cover-card .gc-main{font-size:clamp(26px, 7.4vw, 36px)}
   .gala-cover-card .gc-open{width:100%; min-height:44px; display:inline-flex; align-items:center; justify-content:center}
+  .gala-fold-btn{height:auto; min-height:36px; padding:7px 11px; white-space:normal; text-align:center}
   .gala-banner{padding:14px 12px 12px}
-  .gala-filters{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding-bottom:2px; -webkit-overflow-scrolling:touch}
-  .gala-filters::-webkit-scrollbar{display:none}
-  .gala-fbtn{flex:none; min-height:36px}
-  .gala-left{padding:12px; max-height:230px}
+  .gala-filters{display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; overflow:visible}
+  .gala-fbtn{min-height:38px; height:auto; padding:7px 8px; display:flex; align-items:center; justify-content:center; text-align:center; white-space:normal; font-size:13.5px; line-height:1.15}
   .gala-right{padding:14px 12px 18px}
   .gala-actions{flex-direction:column}
-  .gala-actions .gala-btn{width:100%; min-height:44px; text-align:center; justify-content:center}
+  .gala-actions .gala-btn{width:100%; min-height:44px; text-align:center; justify-content:center; white-space:normal}
   .gala-ticket{padding:12px; flex-direction:column; align-items:flex-start; gap:8px}
+  .gala-ticket .gt-stamp{white-space:normal; text-align:center; transform:none}
   .npc-ov{padding:10px}
-  .st-modal{max-height:calc(100svh - 20px)}
+  .st-modal{max-height:calc(var(--vh1, 1svh) * 100 - 20px)}
   .st-head{padding:14px 46px 10px 14px}
   .st-body{padding:14px; font-size:17.5px; line-height:1.56}
   .st-foot{padding:10px 12px; gap:8px}
   .st-foot-nav{width:100%; display:flex; gap:6px}
-  .st-foot-nav .st-btn{flex:1; justify-content:center; min-height:40px}
+  .st-foot-nav .st-btn{flex:1; min-width:0; justify-content:center; min-height:40px; white-space:normal; text-align:center}
   #stCopyBtn{width:100%; justify-content:center; min-height:40px}
   .dossier{padding:20px 14px 24px}
   .dossier::before{inset:6px}
@@ -1067,10 +1119,12 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .dgrid .pf{width:min(220px, 74%)}
   .dos-botbox{padding:14px 12px}
   .dos-botbtn{min-height:46px}
-  .dos-foot a.dos-cta{flex:1 1 auto; text-align:center; justify-content:center; min-height:42px}
-  .felt-suits{width:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; -webkit-overflow-scrolling:touch}
-  .felt-suits::-webkit-scrollbar{display:none}
-  .suit-btn{flex:none; height:36px; padding:0 11px; font-size:15px}
+  .dos-foot{flex-direction:column; align-items:stretch}
+  .dos-foot > div{width:100%; display:grid!important; grid-template-columns:1fr; gap:8px}
+  .dos-cta{width:100%; justify-content:center; text-align:center; white-space:normal; min-height:42px}
+  .felt-suits{display:grid; grid-template-columns:1fr 1fr; gap:6px; width:100%; overflow:visible}
+  .suit-btn{width:100%; min-height:38px; height:auto; padding:7px 8px; justify-content:center; text-align:center; white-space:normal; font-size:14px; line-height:1.12}
+  .suit-btn[data-s="all"]{grid-column:1 / -1}
   .pcard-table{border-width:7px; padding:12px 6px 18px}
   .baize-links:not(.is-focus){opacity:0}
   .pcard{width:calc(50% - 5px); max-width:166px}
@@ -1082,9 +1136,21 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .npc-card.npc-zoom{padding:16px 14px 18px; gap:14px}
   .zcard-wrap{max-width:210px; margin:0 auto}
   .zcard-cap{min-height:40px}
+  .nc-ties{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .nc-ties button{max-width:100%; white-space:normal; text-align:left}
   .nc-btns{display:grid; grid-template-columns:1fr; gap:8px}
-  .nc-btns .nc-btn{width:100%; justify-content:center; min-height:44px}
+  .nc-btns .nc-btn{width:100%; justify-content:center; min-height:44px; white-space:normal; text-align:center}
   .ach{left:12px; right:12px; width:auto; bottom:max(12px, env(safe-area-inset-bottom)); padding:10px 12px}
+  .ach-foot{flex-wrap:wrap; gap:8px}
+  .ach-reset{white-space:normal; text-align:left}
+}
+@media (max-width:560px){
+  .shelf-ctl{flex-direction:column; align-items:stretch; gap:10px}
+  .shelf-sp{width:100%; justify-content:center; white-space:normal; text-align:center}
+  .vol{width:100%}
+  .fields{grid-template-columns:1fr}
+  .fields dt{padding:8px 0 2px; border-bottom:0}
+  .fields dd{padding:0 0 8px}
 }
 @media (max-width:600px){
   .book{grid-template-columns:1fr; padding:10px}
@@ -1096,16 +1162,18 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .entry .p{font-size:20px}
   .entry .t{word-break:break-word}
 }
-@media (max-width:560px){
-  .fields{grid-template-columns:1fr}
-  .fields dt{padding:8px 0 2px; border-bottom:0}
-  .fields dd{padding:0 0 8px}
-}
 @media (max-height:520px) and (orientation:landscape){
-  .scene{--sceneH:clamp(290px, calc(100svh - 58px), 430px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); aspect-ratio:auto}
+  .scene{--sceneH:clamp(280px, calc(var(--vh1, 1svh) * 100 - 58px), 420px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); aspect-ratio:auto}
 }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
 </style>
+<script>
+(() => {
+  const de = document.documentElement; let lw = 0;
+  const setVh = () => { if (Math.abs(innerWidth - lw) < 2) return; lw = innerWidth; de.style.setProperty('--vh1', (innerHeight * 0.01) + 'px'); };
+  setVh(); addEventListener('resize', setVh); addEventListener('orientationchange', () => { lw = 0; setTimeout(setVh, 220); });
+})();
+</script>
 </head>
 <body>
 
@@ -1187,7 +1255,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
     <!-- стены: изумрудный лак, латунные полосы, фриз -->
     <rect width="1600" height="700" fill="url(#wall)"/>
-    <rect y="52" width="1600" height="640" filter="url(#wallTex)" opacity=".55" pointer-events="none"/>
+    <rect y="52" width="1600" height="640" class="fx-grain" filter="url(#wallTex)" opacity=".55" pointer-events="none"/>
     <g id="stripes"></g>
     <rect y="0" width="1600" height="46" fill="#08110f"/>
     <rect y="46" width="1600" height="6" fill="url(#brass)"/>
@@ -1239,11 +1307,8 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     </g>
     <g id="sloppySvg" class="sloppy-svg" clip-path="url(#sloppyClip)">
       <g class="sloppy-actor" id="sloppyActor">
-        <image id="sloppyImg" href="assets/oleg/hide-sloppy.webp" x="1406" y="352" width="170" height="260" preserveAspectRatio="xMidYMax meet"/>
-        <g class="sp-tinsel-svg" pointer-events="none">
-          <circle cx="1420" cy="458" r="2.2" fill="#fff"/>
-          <circle cx="1426" cy="472" r="2.4" fill="#f3dc92"/>
-          <circle cx="1421" cy="486" r="1.8" fill="#dce8ff"/>
+        <g class="sloppy-breath">
+          <image id="sloppyImg" href="assets/oleg/hide-sloppy.webp" x="1406" y="352" width="170" height="260" preserveAspectRatio="xMidYMax meet"/>
         </g>
       </g>
     </g>
@@ -1374,7 +1439,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     </a>
 
     <!-- стеллаж с пластинками -->
-    <g class="egg" data-egg="shelf" data-open="records" role="button" tabindex="0" aria-label="Стеллаж с пластинками">
+    <g>
       <rect x="40" y="110" width="500" height="420" fill="#000" opacity=".5" filter="url(#soft)" transform="translate(10 10)"/>
       <rect x="40" y="110" width="500" height="420" fill="url(#lacq)"/>
       <rect x="40" y="110" width="500" height="8" fill="url(#brassH)"/>
@@ -1505,7 +1570,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
     <!-- пол: ёлочка в перспективе, лунный свет, ковёр -->
     <rect y="690" width="1600" height="210" fill="url(#floorG)"/>
-    <rect y="690" width="1600" height="210" filter="url(#woodTex)" opacity=".7" pointer-events="none"/>
+    <rect y="690" width="1600" height="210" class="fx-grain" filter="url(#woodTex)" opacity=".7" pointer-events="none"/>
     <g id="planks" clip-path="url(#floorClip)"></g>
     <g class="moonfloor" fill="#9fb4e6" opacity=".07" pointer-events="none"><path d="M900 700h220l60 200H940z"/><path d="M1130 700h200l90 200h-230z"/><path d="M1340 700h190l120 200h-220z"/></g>
     <path d="M300 760h1000l120 140H180z" fill="#e3d6b8"/>
@@ -1728,14 +1793,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <path class="beam beam-sconce" d="M640 134H720L790 360H570Z" fill="url(#beamG)" opacity=".42"/>
     </g>
     <!-- светотень, глубина и отблески ламп / холодный блик от окна -->
-    <g id="roomChiaroscuro" pointer-events="none">
+    <g id="roomChiaroscuro" class="fx-blend" pointer-events="none">
       <rect width="1600" height="900" fill="url(#chiaroMul)" opacity=".46" style="mix-blend-mode:multiply"/>
       <circle class="scr-floor" cx="566" cy="310" r="320" fill="url(#bloomFloor)" style="mix-blend-mode:screen"/>
       <circle class="scr-green" cx="842" cy="560" r="180" fill="url(#bloomGreen)" style="mix-blend-mode:screen"/>
       <circle class="scr-sconce" cx="680" cy="180" r="190" fill="url(#bloomSconce)" style="mix-blend-mode:screen"/>
       <path d="M916 539h478v18H916z" fill="url(#winRimSofa)" style="mix-blend-mode:screen"/>
     </g>
-    <rect width="1600" height="900" fill="url(#grade)" opacity=".28" style="mix-blend-mode:soft-light" pointer-events="none"/>
+    <rect width="1600" height="900" class="fx-blend" fill="url(#grade)" opacity=".28" style="mix-blend-mode:soft-light" pointer-events="none"/>
     <rect id="dark" width="1600" height="900" fill="#03060f" mask="url(#darkMask)" pointer-events="none"/>
     <g class="night-fx" pointer-events="none">
       <ellipse cx="1190" cy="360" rx="760" ry="520" fill="url(#nightWinWash)" filter="url(#blur28)"/>
@@ -1770,7 +1835,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     <!-- светлые пятна и виньетка -->
     <rect width="1600" height="900" fill="url(#vign)" pointer-events="none"/>
     <g id="callouts" pointer-events="none"></g>
-    <rect width="1600" height="900" filter="url(#grain)" opacity=".45" pointer-events="none"/>
+    <rect width="1600" height="900" class="fx-grain" filter="url(#grain)" opacity=".45" pointer-events="none"/>
   </svg>
   <div class="sloppy-pop" id="sloppyPop" aria-live="polite">
     <p class="sloppy-say" id="sloppySay"></p>
@@ -1811,7 +1876,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   <section class="block" id="archiveSec" aria-labelledby="hArch">
     <a class="back" href="#/"></a>
     <h2 id="hArch"></h2><p class="sub" id="subArch"></p>
-    <div class="sec-desk"><div class="sec-grid" id="secGrid"></div></div>
+    <div class="sec-desk"><div class="sec-grid" id="secGrid"></div><p class="sec-whisper" id="secWhisper" aria-live="polite"></p></div>
   </section>
 </div></main>
 
@@ -1900,6 +1965,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
             <p id="galaBannerSub"></p>
             <div class="gala-filters" id="galaFilters" role="group"></div>
           </div>
+          <div class="gala-mnav" id="galaMnav"></div>
           <div class="gala-pages">
             <aside class="gala-left">
               <h3 id="galaRepH"></h3>
@@ -1942,7 +2008,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 <footer><span id="foot"></span></footer>
 
 <script src="oleg.data.js?v=20261226f"></script>
-<script src="oleg.games.js?v=20261226d"></script>
+<script src="oleg.games.js?v=20261226f"></script>
 <script>
 (() => {
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
@@ -1964,7 +2030,7 @@ $('#panHint').textContent = LANG === 'en' ? '← swipe the room sideways →' : 
 $('#foot').innerHTML = (LANG === 'en' ? 'Likhiye · Oleg Barinov · the bot is in the works' : 'Лихие · Олег Баринов · бот в работе') + ` · <a href="${HALL}">${D.nav.back}</a>`;
 const PAGES = ['room', 'starts', 'archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
 const ARCH_ROUTES = ['archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets']);
-const routes = ['room', 'starts', 'records', 'archive', 'dossier', 'lyudi', 'igry'];
+const routes = ['room', 'starts', 'archive', 'dossier', 'lyudi', 'igry'];
 const SHORT = LANG === 'en' ? {room:'Room', starts:'Starts', records:'Records', archive:'Archive', book:'Book', album:'Album', letters:'Letters', tickets:'Tickets', dossier:'File', lyudi:'Circle', igry:'Games'} : {room:'Комната', starts:'Старты', records:'Пластинки', archive:'Архив', book:'Книжка', album:'Альбом', letters:'Письма', tickets:'Билеты', dossier:'Досье', lyudi:'Окружение', igry:'Игры'};
 $('#nav').innerHTML = routes.map(r => `<a href="#/${r === 'room' ? '' : r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
 document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
@@ -2231,8 +2297,8 @@ drawAch();
       say.textContent = D.sloppy.lines[sn++ % D.sloppy.lines.length];
       window.olegOnce('sloppy');
       const w = $('#sceneWrap');
-      if (w && w.scrollWidth > w.clientWidth + 8){
-        w.scrollTo({left: w.scrollWidth - w.clientWidth, behavior: reduce() ? 'auto' : 'smooth'});
+      if (w && w.scrollWidth > w.clientWidth + 8 && w.scrollLeft < w.scrollWidth - w.clientWidth - 20){
+        w.scrollLeft = w.scrollWidth - w.clientWidth;
       }
     }
   };
@@ -2425,7 +2491,7 @@ document.querySelectorAll('#room .egg').forEach(el => {
 (() => {
   const coLayer = $('#callouts');
   const PLAQUES = [
-    {r:'records', x:18.0, y:8.6,  ax:18.0, ay:12.2, eggs:['shelf']},
+    {r:'records', x:18.0, y:8.6,  ax:18.0, ay:12.2, eggs:[]},
     {r:'dossier', x:42.5, y:8.6,  ax:42.5, ay:16.9, eggs:['portrait']},
     {r:'book',    x:53.6, y:52.8, ax:49.4, ay:64.6, eggs:['phone']},
     {r:'lyudi',   x:30.6, y:81.4, ax:30.6, ay:55.5, path:'M490 715 H546 V500 H492', eggs:['familyFrame']},
@@ -2578,42 +2644,209 @@ ui();
   const chip = (x, y, col) => Array.from({length:5}, (_, k) => `<g transform="translate(${x} ${y - k * 7})"><ellipse rx="26" ry="9" cy="5" fill="${col}" opacity=".75"/><ellipse rx="26" ry="9" fill="${col}"/><ellipse rx="26" ry="9" fill="none" stroke="#f1e2b8" stroke-width="3" stroke-dasharray="5 6"/><ellipse rx="13" ry="4.5" fill="none" stroke="#f1e2b8" stroke-width="1"/></g>`).join('');
   const chips = `<svg viewBox="0 0 140 110" aria-hidden="true">${chip(40, 84, '#a8261f')}${chip(98, 92, '#1b1b1c')}<g transform="translate(76 40) rotate(-12)"><ellipse rx="26" ry="9" fill="#efe3c6"/><ellipse rx="26" ry="9" fill="none" stroke="#a8261f" stroke-width="3" stroke-dasharray="5 6"/></g></svg>`;
   if (!D.letters) $('#baize').classList.add('nolt');
+  const mTitles = LANG === 'en'
+    ? {cardNote:'Oleg’s Business Card', inviteNote:'White Nights Invitation', bundleNote:'Bundle of Letters (1979–81)', pulyaNote:'Preferans Score Sheet', chipsNote:'White Nights Chips', zinaNote:'Aunt Zina’s Receipt Note'}
+    : {cardNote:'Визитка Олега', inviteNote:'Приглашение в «Белые ночи»', bundleNote:'Пачка писем (1979–1981)', pulyaNote:'Преферансная пуля', chipsNote:'Фишки «Белых ночей»', zinaNote:'Записка тёти Зины'};
+  const openLbl = LANG === 'en' ? 'Open →' : 'Открыть →';
+  const mSpan = (k, hasGo) => `<span class="ti-m"><b>${esc(mTitles[k] || '')}</b><small>${esc(T[k] || '')}</small>${hasGo ? `<em>${esc(openLbl)}</em>` : ''}</span>`;
   $('#baize').innerHTML = fan
-    + `<button type="button" class="ti vcard" data-go="dossier" data-n="cardNote"><span class="face"><b>${esc(c[0])}</b><span class="rl"></span><i>${esc(c[1])}</i><em>${esc(c[2])}</em><small>${esc(c[3])}</small></span></button>`
-    + `<button type="button" class="ti invite" data-go="starts" data-n="inviteNote"><span class="face"><span class="sun"></span><i>${esc(v[0])}</i><b>${esc(v[1])}</b><span class="rl"></span><em>${esc(v[2])}</em><small>${esc(v[3])}</small><span class="hand">${esc(T.inviteHand)}</span></span></button>`
-    + (D.letters ? `<button type="button" class="ti ltrs" data-go="letters" data-n="bundleNote" aria-label="${esc(T.bundleNote)}"><span class="pp"></span><span class="pp"></span><span class="pp"></span><span class="tw h"></span><span class="tw v"></span><span class="lbl">${esc(T.bundle)}</span></button>` : '')
-    + `<button type="button" class="ti pulya" data-n="pulyaNote">${pulya}</button>`
-    + `<button type="button" class="ti chips" data-go="igry/ruletka" data-n="chipsNote" aria-label="${esc(T.chipsNote)}">${chips}</button>`
-    + `<button type="button" class="ti zinan" data-n="zinaNote"><span class="face"><span>${esc(T.zina)}</span></span></button>`
+    + `<button type="button" class="ti vcard" data-go="dossier" data-n="cardNote"><span class="ti-art"><span class="face"><b>${esc(c[0])}</b><span class="rl"></span><i>${esc(c[1])}</i><em>${esc(c[2])}</em><small>${esc(c[3])}</small></span></span>${mSpan('cardNote', true)}</button>`
+    + `<button type="button" class="ti invite" data-go="starts" data-n="inviteNote"><span class="ti-art"><span class="face"><span class="sun"></span><i>${esc(v[0])}</i><b>${esc(v[1])}</b><span class="rl"></span><em>${esc(v[2])}</em><small>${esc(v[3])}</small><span class="hand">${esc(T.inviteHand)}</span></span></span>${mSpan('inviteNote', true)}</button>`
+    + (D.letters ? `<button type="button" class="ti ltrs" data-go="letters" data-n="bundleNote" aria-label="${esc(T.bundleNote)}"><span class="ti-art"><span class="pp"></span><span class="pp"></span><span class="pp"></span><span class="tw h"></span><span class="tw v"></span><span class="lbl">${esc(T.bundle)}</span></span>${mSpan('bundleNote', true)}</button>` : '')
+    + `<button type="button" class="ti pulya" data-n="pulyaNote"><span class="ti-art">${pulya}</span>${mSpan('pulyaNote', false)}</button>`
+    + `<button type="button" class="ti chips" data-go="igry/ruletka" data-n="chipsNote" aria-label="${esc(T.chipsNote)}"><span class="ti-art">${chips}</span>${mSpan('chipsNote', true)}</button>`
+    + `<button type="button" class="ti zinan" data-n="zinaNote"><span class="ti-art"><span class="face"><span>${esc(T.zina)}</span></span></span>${mSpan('zinaNote', false)}</button>`
     + `<p class="tnote" id="tnote" aria-live="polite"></p>`;
   let tt;
   document.querySelectorAll('#baize .ti').forEach(b => b.addEventListener('click', () => {
+    if (matchMedia('(max-width:760px)').matches){
+      if (b.dataset.go){ go(b.dataset.go); return; }
+      const was = b.classList.contains('is-active');
+      document.querySelectorAll('#baize .ti').forEach(x => x.classList.remove('is-active'));
+      if (!was) b.classList.add('is-active');
+      return;
+    }
     const n = $('#tnote'); n.textContent = T[b.dataset.n] || ''; n.classList.add('on'); clearTimeout(tt);
     if (b.dataset.go) tt = setTimeout(() => { n.classList.remove('on'); go(b.dataset.go); }, 650);
     else tt = setTimeout(() => n.classList.remove('on'), 5200);
   }));
 })();
 
-/* ---------- личный архив: секретер из красного дерева + общая полоса навигации ---------- */
+/* ---------- личный архив: открытый бархатный ящик секретера с вещами ---------- */
 (() => {
   const A = D.archiveUi; if (!A) return;
   $('#hArch').textContent = A.h; $('#subArch').textContent = A.sub;
+  const SEC_ROT = {book:'-2.8deg', album:'2.4deg', letters:'2.1deg', tickets:'-2.5deg'};
   const SEC_SVG = {
-    book: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="20" y="14" width="84" height="78" rx="4" fill="#3a1910" stroke="#c9a24c" stroke-width="1.5"/><rect x="26" y="19" width="72" height="68" fill="#5b2817"/><rect x="92" y="22" width="12" height="14" rx="1" fill="#c9a24c"/><rect x="92" y="39" width="12" height="14" rx="1" fill="#a8261f"/><rect x="92" y="56" width="12" height="14" rx="1" fill="#2b4a8b"/><rect x="92" y="73" width="12" height="11" rx="1" fill="#e5d9bd"/><rect x="34" y="28" width="48" height="2" fill="#f1d88e" opacity=".6"/><rect x="34" y="38" width="38" height="1.5" fill="#f1d88e" opacity=".4"/><text x="98" y="32" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#1b1008">А</text><text x="98" y="49" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#fff">В</text><text x="98" y="66" text-anchor="middle" font-family="PT Mono,monospace" font-size="8" font-weight="700" fill="#fff">Г</text><path d="M26 14v78" stroke="#240f08" stroke-width="4"/></svg>',
-    album: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="16" y="16" width="94" height="74" rx="3" fill="#4f1422" stroke="#c9a24c" stroke-width="1.6"/><rect x="24" y="23" width="78" height="60" fill="none" stroke="#f1d88e" stroke-opacity=".48"/><path d="M16 16h12L16 28zM110 16H98l12 12zM16 90h12L16 78zM110 90H98l12-12z" fill="#c9a24c"/><rect x="42" y="39" width="42" height="28" rx="1.5" fill="#2a0a12" stroke="#f1d88e" stroke-width="1"/><line x1="48" y1="49" x2="78" y2="49" stroke="#f1d88e" stroke-width="1.2"/><line x1="53" y1="57" x2="73" y2="57" stroke="#c9a24c" stroke-width="1"/></svg>',
-    letters: '<svg viewBox="0 0 126 106" aria-hidden="true"><g transform="rotate(-7 63 53)"><rect x="16" y="26" width="90" height="58" rx="2" fill="#e6d9bd" stroke="#7d6844" stroke-width="1.2"/><path d="M16 26l45 30 45-30" fill="none" stroke="#8a7450" stroke-width="1.2"/></g><g transform="rotate(6 66 56)"><polygon points="24,22 104,22 64,84" fill="#f3ebd8" stroke="#7b6540" stroke-width="1.2"/><path d="M24 22l40 28 40-28" fill="none" stroke="#98825a" stroke-width="1"/></g><path d="M16 52h94M63 18v70" stroke="#9b7844" stroke-width="2.4"/><circle cx="63" cy="52" r="9" fill="#8f1e24" stroke="#f1d88e" stroke-width="1"/></svg>',
-    tickets: '<svg viewBox="0 0 126 106" aria-hidden="true"><rect x="14" y="38" width="98" height="54" rx="3" fill="#462614" stroke="#c9a24c" stroke-width="1.5"/><rect x="20" y="44" width="86" height="42" fill="#2a1509"/><g transform="rotate(-12 44 44)"><rect x="24" y="22" width="46" height="28" rx="1.5" fill="#faf0d8" stroke="#b99344"/></g><g transform="rotate(5 68 42)"><rect x="46" y="18" width="46" height="28" rx="1.5" fill="#f5e1dc" stroke="#8a1820"/></g><g transform="rotate(-4 86 48)"><rect x="64" y="26" width="44" height="26" rx="1.5" fill="#e5edf7" stroke="#1e4b7a"/></g><rect x="14" y="54" width="98" height="38" rx="2" fill="#542f18" stroke="#c9a24c" stroke-width="1.4"/><rect x="34" y="64" width="58" height="16" rx="1" fill="#7a1b1f" stroke="#f1d88e" stroke-width=".9"/><text x="63" y="75" text-anchor="middle" font-family="PT Mono,monospace" font-size="7.2" fill="#f6e29c" letter-spacing=".8">HAVANA</text></svg>'
+    book: `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="sbCov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c311b"/><stop offset=".55" stop-color="#481e10"/><stop offset="1" stop-color="#2b1008"/></linearGradient>
+        <linearGradient id="sbSp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#210b05"/><stop offset=".45" stop-color="#582615"/><stop offset="1" stop-color="#270e07"/></linearGradient>
+        <linearGradient id="sbGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e6a6"/><stop offset=".5" stop-color="#c9a24c"/><stop offset="1" stop-color="#7a571c"/></linearGradient>
+      </defs>
+      <rect x="48" y="34" width="182" height="148" rx="7" fill="#170904"/>
+      <rect x="50" y="29" width="178" height="144" rx="5" fill="#e9dec3" stroke="#8a7450" stroke-width="1"/>
+      <g stroke="#c9bc9a" stroke-width=".8"><line x1="218" y1="34" x2="218" y2="168"/><line x1="222" y1="34" x2="222" y2="168"/><line x1="225" y1="34" x2="225" y2="168"/></g>
+      <g font-family="PT Mono,monospace" font-size="8.5" font-weight="700" text-anchor="middle">
+        <rect x="218" y="33" width="22" height="17" rx="2" fill="#d4ad52" stroke="#5a3f12" stroke-width=".7"/><text x="230" y="45" fill="#1c1208">А</text>
+        <rect x="218" y="51" width="22" height="17" rx="2" fill="#8f2024" stroke="#420b0d" stroke-width=".7"/><text x="230" y="63" fill="#fff2d6">Б</text>
+        <rect x="218" y="69" width="22" height="17" rx="2" fill="#2b4a8b" stroke="#132346" stroke-width=".7"/><text x="230" y="81" fill="#fff2d6">В</text>
+        <rect x="218" y="87" width="22" height="17" rx="2" fill="#3a6b48" stroke="#17301e" stroke-width=".7"/><text x="230" y="99" fill="#fff2d6">Д</text>
+        <rect x="218" y="105" width="22" height="17" rx="2" fill="#9c6a2a" stroke="#482f10" stroke-width=".7"/><text x="230" y="117" fill="#fff2d6">З</text>
+        <rect x="218" y="123" width="22" height="17" rx="2" fill="#6b2b4a" stroke="#301120" stroke-width=".7"/><text x="230" y="135" fill="#fff2d6">Л</text>
+        <rect x="218" y="141" width="22" height="17" rx="2" fill="#b49c74" stroke="#544732" stroke-width=".7"/><text x="230" y="153" fill="#1e150c">М</text>
+        <rect x="218" y="158" width="22" height="14" rx="2" fill="#4f3320" stroke="#26170d" stroke-width=".7"/><text x="230" y="168" fill="#f3dca0">О</text>
+      </g>
+      <rect x="44" y="25" width="178" height="150" rx="6" fill="url(#sbCov)" stroke="url(#sbGold)" stroke-width="2"/>
+      <rect x="44" y="25" width="24" height="150" rx="4" fill="url(#sbSp)"/>
+      <g fill="url(#sbGold)" opacity=".75"><rect x="46" y="47" width="20" height="3"/><rect x="46" y="79" width="20" height="3"/><rect x="46" y="119" width="20" height="3"/><rect x="46" y="151" width="20" height="3"/></g>
+      <rect x="76" y="34" width="136" height="132" fill="none" stroke="url(#sbGold)" stroke-width="1.3" opacity=".82"/>
+      <rect x="81" y="39" width="126" height="122" fill="none" stroke="#f6e29c" stroke-width=".6" opacity=".42"/>
+      <path d="M76 48l14-14M198 34l14 14M76 152l14 14M198 166l14-14" stroke="#f6e29c" stroke-width="1.1" opacity=".7"/>
+      <polygon points="144,64 166,77 166,101 144,114 122,101 122,77" fill="none" stroke="url(#sbGold)" stroke-width="1.4"/>
+      <text x="144" y="94" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700" fill="#f1d88e">А—Я</text>
+      <text x="144" y="138" text-anchor="middle" font-family="PT Mono,monospace" font-size="9" letter-spacing="2.2" fill="#e6c97a">1996</text>
+      <path d="M116 174v26l7-6 7 6v-26z" fill="#9c1f24" stroke="#520e11" stroke-width=".7"/>
+      <g transform="translate(70 148) rotate(-32)">
+        <rect x="0" y="0" width="132" height="11" rx="5.5" fill="#101112" stroke="#c9a24c" stroke-width=".9"/>
+        <rect x="46" y="-1" width="6" height="13" fill="url(#sbGold)"/>
+        <rect x="114" y="2" width="14" height="3" rx="1.5" fill="url(#sbGold)"/>
+        <polygon points="0,2.5 -16,5.5 0,8.5" fill="url(#sbGold)"/>
+        <line x1="-16" y1="5.5" x2="-4" y2="5.5" stroke="#241a08" stroke-width=".9"/>
+        <line x1="12" y1="3" x2="108" y2="3" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+      </g>
+    </svg>`,
+    album: `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs>
+        <radialGradient id="saVel" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="#7c1d33"/><stop offset=".55" stop-color="#4e1120"/><stop offset="1" stop-color="#29070f"/></radialGradient>
+        <linearGradient id="saG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fae6a8"/><stop offset=".5" stop-color="#c9a24c"/><stop offset="1" stop-color="#6e4e18"/></linearGradient>
+      </defs>
+      <g transform="translate(178 44) rotate(13)">
+        <rect x="0" y="0" width="68" height="84" rx="2" fill="#f3ebd6" stroke="#b9a780" stroke-width="1"/>
+        <rect x="6" y="6" width="56" height="62" fill="#7d6c51"/>
+        <circle cx="34" cy="28" r="11" fill="#4f422e" opacity=".75"/>
+        <path d="M16 66c3-18 11-24 18-24s15 6 18 24z" fill="#4f422e" opacity=".75"/>
+        <line x1="10" y1="76" x2="54" y2="76" stroke="#5c6c96" stroke-width="1.6"/>
+      </g>
+      <rect x="38" y="34" width="194" height="148" rx="6" fill="#181513"/>
+      <rect x="42" y="31" width="188" height="142" rx="4" fill="#3a3630"/>
+      <g stroke="#595246" stroke-width=".8"><line x1="224" y1="36" x2="224" y2="168"/><line x1="227" y1="36" x2="227" y2="168"/></g>
+      <rect x="34" y="25" width="192" height="148" rx="5" fill="url(#saVel)" stroke="url(#saG)" stroke-width="2"/>
+      <rect x="34" y="25" width="22" height="148" rx="3" fill="#2c0710" opacity=".68"/>
+      <path d="M56 26v146" stroke="#c9a24c" stroke-opacity=".42" stroke-width="1.1"/>
+      <rect x="63" y="36" width="152" height="126" fill="none" stroke="url(#saG)" stroke-width="1.2" opacity=".76"/>
+      <rect x="68" y="41" width="142" height="116" fill="none" stroke="#fae6a8" stroke-width=".55" opacity=".36"/>
+      <path d="M34 25h28l-28 28z M226 25h-28l28 28z M34 173h28l-28-28z M226 173h-28l28-28z" fill="url(#saG)" stroke="#5c3f12" stroke-width=".8"/>
+      <g fill="#5c3f12"><circle cx="42" cy="33" r="1.8"/><circle cx="218" cy="33" r="1.8"/><circle cx="42" cy="165" r="1.8"/><circle cx="218" cy="165" r="1.8"/></g>
+      <polygon points="104,70 176,70 188,82 188,116 176,128 104,128 92,116 92,82" fill="#2a0811" stroke="url(#saG)" stroke-width="1.6"/>
+      <polygon points="108,75 172,75 182,85 182,113 172,123 108,123 98,113 98,85" fill="none" stroke="#f6e29c" stroke-width=".6" opacity=".55"/>
+      <text x="140" y="96" text-anchor="middle" font-family="Poiret One,Cormorant Garamond,serif" font-size="14" letter-spacing="1.6" fill="#f6e29c">АЛЬБОМ</text>
+      <line x1="112" y1="104" x2="168" y2="104" stroke="#c9a24c" stroke-width=".8"/>
+      <text x="140" y="116" text-anchor="middle" font-family="PT Mono,monospace" font-size="9" letter-spacing="1.2" fill="#e6c97a">1972—1996</text>
+    </svg>`,
+    letters: `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="slWax" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c43038"/><stop offset=".55" stop-color="#8b1820"/><stop offset="1" stop-color="#4e0b10"/></linearGradient>
+      </defs>
+      <g transform="translate(36 52) rotate(-8)">
+        <rect x="0" y="0" width="188" height="114" rx="3" fill="#e7dac0" stroke="#7d6744" stroke-width="1.2"/>
+        <path d="M0 3l94 58L188 3" fill="none" stroke="#99825c" stroke-width="1.2"/>
+        <g fill="none" stroke="#a6b5cc" stroke-width=".6" opacity=".55"><line x1="12" y1="80" x2="176" y2="80"/><line x1="12" y1="90" x2="176" y2="90"/><line x1="12" y1="100" x2="176" y2="100"/></g>
+      </g>
+      <g transform="translate(46 40) rotate(5)">
+        <rect x="0" y="0" width="190" height="118" rx="3" fill="#fbf7ec" stroke="#857152" stroke-width="1.2"/>
+        <path d="M0 0h190v6H0z M0 112h190v6H0z" fill="repeating-linear-gradient(45deg,#b52d26 0 6px,#fff 6px 10px,#2b4a8b 10px 16px,#fff 16px 20px)" opacity=".6"/>
+        <g fill="#2b4a8b" opacity=".78"><rect x="6" y="1" width="14" height="5"/><rect x="34" y="1" width="14" height="5"/><rect x="62" y="1" width="14" height="5"/><rect x="90" y="1" width="14" height="5"/><rect x="118" y="1" width="14" height="5"/><rect x="146" y="1" width="14" height="5"/><rect x="172" y="1" width="14" height="5"/></g>
+        <g fill="#a8261f" opacity=".78"><rect x="20" y="1" width="14" height="5"/><rect x="48" y="1" width="14" height="5"/><rect x="76" y="1" width="14" height="5"/><rect x="104" y="1" width="14" height="5"/><rect x="132" y="1" width="14" height="5"/><rect x="160" y="1" width="14" height="5"/></g>
+        <rect x="148" y="16" width="28" height="34" rx="1" fill="#8f2428" stroke="#f4ece0" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+        <text x="162" y="38" text-anchor="middle" font-family="PT Mono,monospace" font-size="7" fill="#fff2d8">5 коп</text>
+        <circle cx="136" cy="36" r="18" fill="none" stroke="#2c241c" stroke-width="1.1" opacity=".62"/>
+        <circle cx="136" cy="36" r="14" fill="none" stroke="#2c241c" stroke-width=".6" opacity=".45"/>
+        <text x="136" y="39" text-anchor="middle" font-family="PT Mono,monospace" font-size="5.6" fill="#2c241c" opacity=".7">1980</text>
+      </g>
+      <g transform="translate(52 24) rotate(-2)">
+        <polygon points="8,8 176,8 92,150" fill="#efe2c2" stroke="#7d6742" stroke-width="1.4"/>
+        <polygon points="8,8 176,8 92,76" fill="#e6d6b2" stroke="#99825a" stroke-width="1"/>
+        <path d="M92 76L8 8M92 76L176 8" stroke="#b59d70" stroke-width=".8"/>
+        <polygon points="36,18 66,18 51,42" fill="none" stroke="#4f3d85" stroke-width="1.2" opacity=".75"/>
+        <text x="92" y="29" text-anchor="middle" font-family="PT Mono,monospace" font-size="7.5" letter-spacing="1.4" fill="#5e4b2e">ВОИНСКОЕ</text>
+        <text x="92" y="45" text-anchor="middle" font-family="Caveat,cursive" font-size="14" fill="#2b2640">Олегу Баринову</text>
+      </g>
+      <g stroke="#b89864" stroke-width="4.2" fill="none" stroke-linecap="round">
+        <path d="M28 96Q140 86 252 98"/>
+        <path d="M142 18Q136 106 144 190"/>
+      </g>
+      <g stroke="#6b5128" stroke-width="1.1" fill="none" stroke-dasharray="3 3" opacity=".7">
+        <path d="M28 96Q140 86 252 98"/>
+        <path d="M142 18Q136 106 144 190"/>
+      </g>
+      <path d="M142 92c-16-22-36-10-20 4c-18 14 2 28 20 8c18 20 38 6 20-8c16-14-4-26-20-4z" fill="none" stroke="#a68450" stroke-width="3"/>
+      <circle cx="142" cy="94" r="17" fill="url(#slWax)" stroke="#f1d88e" stroke-width="1"/>
+      <circle cx="142" cy="94" r="12.5" fill="none" stroke="#e8a4a8" stroke-opacity=".45" stroke-width="1"/>
+      <text x="142" y="99" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#f6e29c">ВГ</text>
+    </svg>`,
+    tickets: `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="stWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4724"/><stop offset=".55" stop-color="#522c14"/><stop offset="1" stop-color="#31180a"/></linearGradient>
+        <linearGradient id="stLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#693b1d"/><stop offset="1" stop-color="#3c1f0e"/></linearGradient>
+        <linearGradient id="stG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6424"/><stop offset=".5" stop-color="#f6e29c"/><stop offset="1" stop-color="#8a6424"/></linearGradient>
+      </defs>
+      <path d="M36 86l12-52h184l12 52z" fill="url(#stLid)" stroke="#c9a24c" stroke-width="1.5"/>
+      <path d="M52 78l8-34h160l8 34z" fill="none" stroke="#f1d88e" stroke-opacity=".38" stroke-width="1"/>
+      <rect x="30" y="84" width="220" height="94" rx="4" fill="#211007" stroke="#c9a24c" stroke-width="1.4"/>
+      <g transform="translate(46 56) rotate(-14)">
+        <rect x="0" y="0" width="76" height="46" rx="2" fill="#faf0d6" stroke="#b58d3d" stroke-width="1.2"/>
+        <text x="38" y="16" text-anchor="middle" font-family="PT Mono,monospace" font-size="6.5" fill="#7a581c">МАРИИНСКИЙ</text>
+        <line x1="8" y1="22" x2="68" y2="22" stroke="#b58d3d" stroke-dasharray="2 2"/>
+        <text x="38" y="34" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="700" fill="#2a1c0c">БАЛЕТ · ПАРТЕР</text>
+      </g>
+      <g transform="translate(94 42) rotate(-3)">
+        <rect x="0" y="0" width="78" height="48" rx="2" fill="#f7e2de" stroke="#8a1820" stroke-width="1.2"/>
+        <text x="39" y="16" text-anchor="middle" font-family="PT Mono,monospace" font-size="6.5" fill="#8a1820">БДТ · 1996</text>
+        <line x1="8" y1="22" x2="70" y2="22" stroke="#8a1820" stroke-dasharray="2 2"/>
+        <text x="39" y="35" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9.5" font-weight="700" fill="#320b0d">«Макбет»</text>
+      </g>
+      <g transform="translate(150 50) rotate(9)">
+        <rect x="0" y="0" width="76" height="46" rx="2" fill="#e6eef7" stroke="#1e4b7a" stroke-width="1.2"/>
+        <text x="38" y="16" text-anchor="middle" font-family="PT Mono,monospace" font-size="6.2" fill="#1e4b7a">PORI JAZZ</text>
+        <line x1="8" y1="22" x2="68" y2="22" stroke="#1e4b7a" stroke-dasharray="2 2"/>
+        <text x="38" y="34" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="9" font-weight="700" fill="#102944">JULY · VIP</text>
+      </g>
+      <g transform="translate(72 68) rotate(4)">
+        <rect x="0" y="0" width="70" height="42" rx="2" fill="#f2e6c0" stroke="#966a22" stroke-width="1.1"/>
+        <text x="35" y="16" text-anchor="middle" font-family="PT Mono,monospace" font-size="6" fill="#6b4810">БОЛЬШОЙ</text>
+      </g>
+      <g transform="translate(132 66) rotate(-7)">
+        <rect x="0" y="0" width="72" height="44" rx="2" fill="#ece5da" stroke="#36322d" stroke-width="1.1"/>
+        <text x="36" y="16" text-anchor="middle" font-family="PT Mono,monospace" font-size="6" fill="#36322d">РОК-КЛУБ</text>
+      </g>
+      <rect x="30" y="96" width="220" height="84" rx="3" fill="url(#stWood)" stroke="#c9a24c" stroke-width="1.6"/>
+      <g stroke="#2a1306" stroke-width=".8" opacity=".4"><line x1="36" y1="112" x2="244" y2="112"/><line x1="36" y1="138" x2="244" y2="138"/><line x1="36" y1="164" x2="244" y2="164"/></g>
+      <rect x="78" y="114" width="124" height="48" rx="3" fill="#7c1b20" stroke="url(#stG)" stroke-width="1.8"/>
+      <rect x="84" y="120" width="112" height="36" fill="none" stroke="#f6e29c" stroke-width=".7" opacity=".7"/>
+      <text x="140" y="137" text-anchor="middle" font-family="Poiret One,Cormorant Garamond,serif" font-size="16" letter-spacing="2.6" fill="#f6e29c">HAVANA</text>
+      <text x="140" y="150" text-anchor="middle" font-family="PT Mono,monospace" font-size="7" letter-spacing="1.4" fill="#e6cf98">CUBA · CEDAR · 1996</text>
+      <rect x="126" y="92" width="28" height="10" rx="2" fill="url(#stG)" stroke="#4c3510" stroke-width=".9"/>
+      <circle cx="140" cy="97" r="2" fill="#2a1608"/>
+    </svg>`
   };
   const items = A.items.filter(it => it.route !== 'letters' || D.letters);
-  $('#secGrid').innerHTML = items.map(it => `<a class="sec-item" href="#/${esc(it.route)}">
-    <div class="sec-art">${SEC_SVG[it.id] || ''}</div>
-    <div class="sec-meta">
-      <small>${esc(it.kicker)}</small>
-      <h3>${esc(it.title)}</h3>
-      <p>${esc(it.desc)}</p>
-      <div class="sec-foot"><span>${esc(it.count)}</span><b>${esc(it.cta)}</b></div>
-    </div>
+  const defWhisper = LANG === 'en' ? 'Hover an item in the drawer or click to take it out.' : 'Наведите на вещь в ящике или нажмите, чтобы достать.';
+  const whisper = $('#secWhisper');
+  if (whisper) whisper.textContent = defWhisper;
+  $('#secGrid').innerHTML = items.map(it => `<a class="sec-obj" href="#/${esc(it.route)}" data-desc="${esc(it.desc)}" style="--rot:${SEC_ROT[it.id] || '0deg'}">
+    <span class="so-stage">${SEC_SVG[it.id] || ''}</span>
+    <span class="so-plate"><strong>${esc(it.title)}</strong><span>${esc(it.count)} · ${esc(it.cta)}</span></span>
+    <span class="so-desc">${esc(it.desc)}</span>
   </a>`).join('');
+  if (whisper){
+    document.querySelectorAll('#secGrid .sec-obj').forEach(a => {
+      a.addEventListener('pointerenter', () => { whisper.textContent = a.dataset.desc || defWhisper; });
+      a.addEventListener('focus', () => { whisper.textContent = a.dataset.desc || defWhisper; });
+      a.addEventListener('pointerleave', () => { whisper.textContent = defWhisper; });
+      a.addEventListener('blur', () => { whisper.textContent = defWhisper; });
+    });
+  }
   document.querySelectorAll('.arch-bar[data-arch]').forEach(barEl => {
     const active = barEl.dataset.arch;
     barEl.innerHTML = `<a class="back" href="#/archive">${esc(A.backToArchive)}</a><nav class="arch-pills" aria-label="${esc(A.h)}">${items.map(it => `<a href="#/${esc(it.route)}"${it.route === active ? ' aria-current="page"' : ''}>${esc(it.title)}</a>`).join('')}</nav>`;
@@ -2747,8 +2980,10 @@ albSp.addEventListener('pointerup', e => {
   const dx = e.clientX - albSwX; albSwX = null;
   if (Math.abs(dx) > 48) turnAlbum(dx < 0 ? 1 : -1);
 });
-let lastAlbSingle = isAlbSingle();
+let lastAlbSingle = isAlbSingle(), lastAlbW = innerWidth;
 addEventListener('resize', () => {
+  if (Math.abs(innerWidth - lastAlbW) < 2) return;
+  lastAlbW = innerWidth;
   const nowS = isAlbSingle();
   if (nowS !== lastAlbSingle){ aIdx = nowS ? aIdx * 2 : Math.floor(aIdx / 2); lastAlbSingle = nowS; }
   renderAlbum();
@@ -2969,7 +3204,8 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
     const c = e.target.closest('.pcard[data-id]'); if (!c) return;
     openNpc(c.dataset.id, c);
   });
-  addEventListener('resize', () => { if (cur === 'lyudi') drawLinks(); });
+  let lastLyudiW = innerWidth;
+  addEventListener('resize', () => { if (cur === 'lyudi' && Math.abs(innerWidth - lastLyudiW) >= 2){ lastLyudiW = innerWidth; drawLinks(); } });
   window.olegRedrawLyudi = drawLinks;
 
   const modal = $('#olegNpcModal'); let lastFocus = null;
@@ -3123,6 +3359,16 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
       <span><span class="gi-t">${esc(s.title)}</span><span class="gi-w">${esc(s.when)}</span></span>
       <span class="gi-star" aria-hidden="true">${pickedId === s.id ? '★' : ''}</span>
     </button></li>`).join('');
+    const mnav = $('#galaMnav');
+    if (mnav){
+      const idx = Math.max(0, list.findIndex(x => x.id === selId));
+      const curS = list[idx] || ST[0];
+      const actWord = LANG === 'en' ? 'ACT' : 'АКТ';
+      const prevTxt = LANG === 'en' ? '‹ Prev' : '‹ Пред.';
+      const nextTxt = LANG === 'en' ? 'Next ›' : 'След. ›';
+      mnav.innerHTML = `<div class="gm-pills">${list.map(s => `<button type="button" class="gm-pill" data-id="${s.id}" aria-current="${s.id === selId}">${esc(s.act)}${pickedId === s.id ? '★' : ''}</button>`).join('')}</div>
+        <div class="gm-step"><button type="button" data-gstep="-1" ${idx <= 0 ? 'disabled' : ''}>${prevTxt}</button><span>${actWord} ${esc(curS.act)} · ${idx + 1} / ${list.length}</span><button type="button" data-gstep="1" ${idx >= list.length - 1 ? 'disabled' : ''}>${nextTxt}</button></div>`;
+    }
   }
   function renderTicket(){
     const p = ST.find(x => x.id === pickedId);
@@ -3154,7 +3400,14 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
       <div class="gala-actions">
         <button type="button" class="gala-btn" data-read="${s.id}">${esc(UI.readBtn)}</button>
         <button type="button" class="gala-btn alt${isPicked ? ' picked' : ''}" data-pick="${s.id}">${esc(isPicked ? UI.pickedBtn : UI.pickBtn)}</button>
-      </div>`;
+      </div>
+      ${(() => {
+        const list = filter === 'all' ? ST : ST.filter(x => x.cat === filter);
+        const idx = Math.max(0, list.findIndex(x => x.id === s.id));
+        const pLbl = LANG === 'en' ? '‹ Previous act' : '‹ Предыдущий акт';
+        const nLbl = LANG === 'en' ? 'Next act ›' : 'Следующий акт ›';
+        return `<div class="gala-mfoot"><button type="button" data-gstep="-1" ${idx <= 0 ? 'disabled' : ''}>${pLbl}</button><button type="button" data-gstep="1" ${idx >= list.length - 1 ? 'disabled' : ''}>${nLbl}</button></div>`;
+      })()}`;
     const artImg = $('#galaArtBox img');
     if (artImg){
       artImg.addEventListener('error', () => {
@@ -3198,13 +3451,30 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   }
   const closeReader = () => { if (rModal.hidden) return; rModal.hidden = true; rModal.innerHTML = ''; document.body.style.overflow = ''; };
 
+  const stepAct = d => {
+    const list = filter === 'all' ? ST : ST.filter(x => x.cat === filter);
+    const idx = Math.max(0, list.findIndex(x => x.id === selId));
+    const nIdx = Math.max(0, Math.min(list.length - 1, idx + d));
+    if (list[nIdx] && list[nIdx].id !== selId){ selId = list[nIdx].id; renderList(); renderDetail(); }
+  };
   filtersEl.addEventListener('click', e => { const b = e.target.closest('.gala-fbtn'); if (!b) return; filter = b.dataset.f; renderFilters(); renderList(); renderDetail(); });
+  $('#galaMnav')?.addEventListener('click', e => {
+    const p = e.target.closest('.gm-pill'); if (p){ selId = p.dataset.id; renderList(); renderDetail(); return; }
+    const st = e.target.closest('[data-gstep]'); if (st) stepAct(+st.dataset.gstep);
+  });
+  let gSwX = null, gSwY = null;
+  detailEl.addEventListener('pointerdown', e => { gSwX = e.clientX; gSwY = e.clientY; }, {passive: true});
+  detailEl.addEventListener('pointerup', e => {
+    if (gSwX === null) return;
+    const dx = e.clientX - gSwX, dy = e.clientY - gSwY; gSwX = gSwY = null;
+    if (matchMedia('(max-width:900px)').matches && Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.5) stepAct(dx < 0 ? 1 : -1);
+  });
   listEl.addEventListener('click', e => {
     const b = e.target.closest('.gala-item'); if (!b) return;
     selId = b.dataset.id; renderList(); renderDetail();
-    if (matchMedia('(max-width:900px)').matches) detailEl.scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'nearest'});
   });
   detailEl.addEventListener('click', e => {
+    const st = e.target.closest('[data-gstep]'); if (st){ stepAct(+st.dataset.gstep); return; }
     const rb = e.target.closest('[data-read]'); if (rb){ openReader(rb.dataset.read); return; }
     const pb = e.target.closest('[data-pick]'); if (pb){
       pickedId = pickedId === pb.dataset.pick ? '' : pb.dataset.pick;
@@ -3249,6 +3519,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   const rail = $('#scrollRail'), tip = $('#srailTip'); if (!rail) return;
   const SUITS = ['♦', '♥', '♣', '♠'];
   const update = () => {
+    if (innerWidth <= 760) return;
     const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     rail.classList.toggle('is-idle', max <= 12);
     const p = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
@@ -3291,7 +3562,7 @@ function route(){
   if (!PAGES.includes(h)) h = 'room';
   const changed = cur !== h; cur = h;
   document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('on', pg.dataset.route === h));
-  mark(anchor === 'records' ? 'records' : h); closeMenu(); hideCaps(); closeDrawers();
+  mark(anchor === 'records' ? 'room' : h); closeMenu(); hideCaps(); closeDrawers();
   if (h === 'room' && !panned){ const w = $('#sceneWrap'); if (w.scrollWidth > w.clientWidth){ w.scrollLeft = (w.scrollWidth - w.clientWidth) * .45; panned = true; } }
   if (h === 'album') renderAlbum();
   if (h === 'starts' && changed && window.olegEnterStarts) window.olegEnterStarts();
@@ -3308,12 +3579,16 @@ function go(r){
 addEventListener('hashchange', route);
 route();
 
-/* защита от случайного нажатия при свайпе комнаты на телефоне */
+/* защита от случайного нажатия при любом свайпе комнаты (по горизонтали и вертикали) */
 (() => {
   const w = $('#sceneWrap'); if (!w) return;
   let sx = 0, sy = 0, moved = false;
-  w.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; moved = false; }, {passive: true});
-  w.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) > 10 && Math.abs(e.clientX - sx) >= Math.abs(e.clientY - sy)) moved = true; }, {passive: true});
+  const start = (x, y) => { sx = x; sy = y; moved = false; };
+  const move = (x, y) => { if (Math.hypot(x - sx, y - sy) > 9) moved = true; };
+  w.addEventListener('pointerdown', e => start(e.clientX, e.clientY), {passive: true});
+  w.addEventListener('pointermove', e => move(e.clientX, e.clientY), {passive: true});
+  w.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) start(t.clientX, t.clientY); }, {passive: true});
+  w.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, {passive: true});
   w.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 })();
 

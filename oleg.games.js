@@ -89,7 +89,7 @@ const css = `
 .gtabs{display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 18px}
 .gtabs button{padding:9px 16px 10px; border:1px solid #8a6a2c; background:#120c08; color:#cdbf98; font:400 19px/1 var(--deco); letter-spacing:.06em; cursor:pointer}
 .gtabs button[aria-selected="true"]{background:linear-gradient(#3a2a14,#1c120a); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
-.gtable{position:relative; padding:clamp(14px,2.4vw,28px); border:14px solid #2a170c; border-radius:16px; color:var(--cream);
+.gtable{position:relative; padding:clamp(14px,2.4vw,28px); border:14px solid #2a170c; border-radius:16px; color:var(--cream); touch-action:manipulation;
   background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.07), transparent 62%), repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px), #1b5536;
   box-shadow:inset 0 0 0 2px #c9a24c, inset 0 0 80px rgba(0,0,0,.55), 0 24px 44px rgba(0,0,0,.55)}
 .osay{display:flex; align-items:center; gap:12px; min-height:62px; margin-bottom:14px}
@@ -130,22 +130,23 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
 @media (max-width:760px){ .crd{width:50px; height:74px; font-size:15px} .crd .mid{font-size:22px} .crd .tl,.crd .br{font-size:12px; left:4px; top:3px} .crd .br{left:auto; right:4px; top:auto; bottom:3px}
   .ohand .crd{margin-left:-32px} .yhand .crd{margin-left:-8px} .pair{width:66px; height:90px} .pair .crd + .crd{left:13px; top:14px} .deckbox{width:92px; height:84px} .deckbox .trumpc{left:24px} .dzone{grid-template-columns:1fr} .deckbox{margin:0 auto 10px} }
 /* шахматы */
-.chesswrap{display:grid; grid-template-columns:minmax(0,560px) 1fr; gap:22px; align-items:start}
-.board{display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1; border:10px solid #2a170c; box-shadow:0 0 0 2px #c9a24c, 0 14px 30px rgba(0,0,0,.5)}
-.sq{position:relative; border:0; padding:0; aspect-ratio:1; display:grid; place-items:center; font-size:clamp(26px,5.2vw,50px); line-height:1; cursor:pointer; background:#e9dcc0; color:#111}
+.chesswrap{display:grid; grid-template-columns:minmax(0,540px) minmax(0,1fr); gap:22px; align-items:start}
+.board{position:relative; width:100%; max-width:540px; aspect-ratio:1 / 1; display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); grid-template-rows:repeat(8, minmax(0, 1fr)); border:10px solid #2a170c; box-shadow:0 0 0 2px #c9a24c, 0 14px 30px rgba(0,0,0,.5); touch-action:manipulation; user-select:none; -webkit-user-select:none; contain:layout style}
+.sq{position:relative; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; border:0; padding:0; margin:0; border-radius:0; appearance:none; -webkit-appearance:none; display:block; line-height:1; cursor:pointer; background:#e9dcc0; color:#111; touch-action:manipulation}
 .sq.dk{background:#7a5232}
-.sq .pc-svg{width:76%; height:76%; display:block; filter:drop-shadow(0 2px 2.5px rgba(0,0,0,.46)); pointer-events:none}
+.sq .sq-pc{position:absolute; inset:0; pointer-events:none}
+.sq .pc-svg{position:absolute; left:12%; top:12%; width:76%; height:76%; display:block; filter:drop-shadow(0 2px 2.5px rgba(0,0,0,.46)); pointer-events:none}
 .sq.sel{box-shadow:inset 0 0 0 4px #f1d88e}
 .sq.last{background-image:linear-gradient(rgba(241,216,142,.38),rgba(241,216,142,.38))}
 .sq.chk{background-image:radial-gradient(circle, rgba(220,40,30,.75), transparent 70%)}
-.sq.mv::after{content:""; position:absolute; width:26%; height:26%; border-radius:50%; background:rgba(20,60,30,.55)}
-.sq.cap::after{content:""; position:absolute; inset:6%; border-radius:50%; border:4px solid rgba(20,60,30,.55)}
-.sq .co{position:absolute; left:3px; bottom:1px; font:10px var(--mono); opacity:.6}
+.sq.mv::after{content:""; position:absolute; left:37%; top:37%; width:26%; height:26%; border-radius:50%; background:rgba(20,60,30,.55); pointer-events:none}
+.sq.cap::after{content:""; position:absolute; inset:7%; border-radius:50%; border:4px solid rgba(20,60,30,.55); pointer-events:none}
+.sq .co{position:absolute; left:3px; bottom:1px; font:10px var(--mono); opacity:.6; pointer-events:none}
 .cside .lvl{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; font:14px var(--mono); color:#cdbf98}
 .caps{margin-top:12px; min-height:30px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 .caps-row{display:flex; flex-wrap:wrap; gap:2px; align-items:center}
 .caps-row .pc-svg{width:26px; height:26px; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
-@media (max-width:860px){ .chesswrap{grid-template-columns:1fr} }
+@media (max-width:860px){ .chesswrap{grid-template-columns:minmax(0,1fr)} }
 /* рулетка */
 .rwrap{display:grid; grid-template-columns:minmax(0,430px) 1fr; gap:26px; align-items:center}
 .wheelbox{position:relative; aspect-ratio:1}
@@ -184,18 +185,20 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
   button.crd:hover:not([disabled]), .chipsel button:hover{transform:none}
 }
 @media (max-width:760px){
-  .gtabs{gap:6px}
-  .gtabs button{flex:1; min-height:42px; padding:8px 10px; font-size:17px; text-align:center}
+  .gtabs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; width:100%}
+  .gtabs button{min-width:0; min-height:42px; padding:8px 4px; font-size:15.5px; line-height:1.1; white-space:normal; text-align:center}
   .gtable{border-width:7px; border-radius:12px; padding:12px 10px 16px}
   .osay{gap:10px; min-height:50px; margin-bottom:10px}
   .osay img{width:44px; height:44px}
   .osay p{font-size:18px; padding:7px 11px 8px}
-  .gbtns .gbtn{min-height:42px; flex:1 1 auto; text-align:center}
+  .gbtns{display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:8px}
+  .gbtns .gbtn{width:100%; min-width:0; min-height:42px; padding:9px 8px; line-height:1.15; white-space:normal; text-align:center}
+  .cside .lvl button{min-height:36px; white-space:normal; line-height:1.12}
   .board{border-width:6px; width:100%; max-width:380px; margin:0 auto}
   .sq .co{font-size:8.5px}
   .wheelbox{max-width:256px; margin:0 auto}
   .bets{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
-  .bets button{min-height:44px; font-size:16px}
+  .bets button{min-height:44px; font-size:16px; white-space:normal; line-height:1.12}
   .bets button.z{grid-column:1 / -1}
   .bets .num{grid-column:1 / -1; min-height:46px; padding:6px 10px}
   .bets .num .num-step{width:36px; height:36px; font-size:18px}
@@ -374,7 +377,7 @@ function Chess(root){
     const body = PIECE_SHAPES[t]
       .replace(/class="pc-det"/g, `stroke="${det}"`)
       .replace(/class="pc-eye"/g, `fill="${det}" stroke="none"`);
-    return `<svg class="pc-svg ${p[0]}" viewBox="0 0 48 48" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+    return `<svg class="pc-svg ${p[0]}" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
   };
   const VAL = {P:100, N:320, B:330, R:500, Q:900, K:0};
   const PST = {
@@ -476,13 +479,28 @@ function Chess(root){
       <div class="gbtns"><button class="gbtn" data-a="new">${C.newGame}</button><button class="gbtn" data-a="undo">${C.undo}</button></div>
       <div class="lvl">${C.level}: <button class="gbtn" data-lv="1">${C.sober}</button><button class="gbtn" data-lv="2">${C.tipsy}</button></div></div></div></div>`;
   const G = root.querySelector('.gtable'), board = G.querySelector('.board');
+  board.innerHTML = Array.from({length: 64}, (_, i) => {
+    const r = i >> 3, c = i & 7;
+    return `<button type="button" class="sq${(r + c) % 2 ? ' dk' : ''}" data-i="${i}" data-p=""><span class="sq-pc"></span>${c === 0 ? `<span class="co">${8 - r}</span>` : ''}</button>`;
+  }).join('');
+  const sqBtns = [...board.querySelectorAll('.sq')];
+  board.addEventListener('dblclick', e => e.preventDefault());
   const setLv = lv => { depth = lv === 1 ? 3 : 1; G.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lv === lv)); G.querySelectorAll('[data-lv]').forEach(b => b.style.outline = +b.dataset.lv === lv ? '2px solid #f1d88e' : ''); };
   function draw(){
     const targets = sel !== null ? legal('w').filter(m => m.from === sel) : [];
     const chk = inCheck(turn) ? kingSq(turn) : -1;
-    board.innerHTML = B.map((p, i) => { const r = i >> 3, c = i & 7, t = targets.find(m => m.to === i);
-      const cls = ['sq', (r + c) % 2 ? 'dk' : '', sel === i ? 'sel' : '', last && (last.from === i || last.to === i) ? 'last' : '', chk === i ? 'chk' : '', t ? (B[i] || t.ep ? 'cap' : 'mv') : ''].join(' ');
-      return `<button type="button" class="${cls}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8 - r}${p ? ' ' + p : ''}">${p ? pieceSVG(p) : ''}${c === 0 ? `<span class="co">${8 - r}</span>` : ''}</button>`; }).join('');
+    for (let i = 0; i < 64; i++){
+      const p = B[i], r = i >> 3, c = i & 7, t = targets.find(m => m.to === i), btn = sqBtns[i];
+      const cls = ['sq', (r + c) % 2 ? 'dk' : '', sel === i ? 'sel' : '', last && (last.from === i || last.to === i) ? 'last' : '', chk === i ? 'chk' : '', t ? (p || t.ep ? 'cap' : 'mv') : ''].filter(Boolean).join(' ');
+      if (btn.className !== cls) btn.className = cls;
+      btn.setAttribute('aria-label', `${'abcdefgh'[c]}${8 - r}${p ? ' ' + p : ''}`);
+      const pv = p || '';
+      if (btn.dataset.p !== pv){
+        btn.dataset.p = pv;
+        const slot = btn.querySelector('.sq-pc');
+        if (slot) slot.innerHTML = p ? pieceSVG(p) : '';
+      }
+    }
     G.querySelector('.caps').innerHTML = `<span class="caps-row">${capsW.map(p => pieceSVG(p)).join('')}</span><span class="caps-row">${capsB.map(p => pieceSVG(p)).join('')}</span>`;
     G.querySelector('.gstatus').textContent = over ? '' : turn === 'w' ? C.yourMove : C.olThinks;
   }
