@@ -142,8 +142,21 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
 .sq.mv::after{content:""; position:absolute; left:37%; top:37%; width:26%; height:26%; border-radius:50%; background:rgba(20,60,30,.55); pointer-events:none}
 .sq.cap::after{content:""; position:absolute; inset:7%; border-radius:50%; border:4px solid rgba(20,60,30,.55); pointer-events:none}
 .sq .co{position:absolute; left:3px; bottom:1px; font:10px var(--mono); opacity:.6; pointer-events:none}
-.cside .lvl{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; font:14px var(--mono); color:#cdbf98}
-.caps{margin-top:12px; min-height:30px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.chess-osay-top{display:none}
+.chess-ctrl{display:grid; gap:10px; margin-top:12px}
+.chess-ctrl .gbtns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:0}
+.chess-ctrl .gbtn{min-height:42px; text-align:center}
+.cside .lvl{display:grid; gap:6px; padding:10px 12px; border:1px solid rgba(201,162,76,.32); border-radius:4px; background:rgba(7,20,15,.55); margin-top:0}
+.cside .lvl-lbl{font:11.5px/1.2 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:#c9bda0}
+.cside .lvl-seg{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.cside .lvl-seg .gbtn{min-height:40px; padding:7px 8px; font-size:15px; line-height:1.12; border-color:rgba(201,162,76,.42); background:#0d1a16; color:#cdbf98; text-align:center; white-space:normal}
+.cside .lvl-seg .gbtn[aria-pressed="true"]{background:linear-gradient(180deg,#2d5245,#172e26); border-color:var(--brass-hi); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
+.durak-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+.durak-acts{display:flex; flex-wrap:wrap; gap:8px}
+.durak-acts:empty{display:none}
+.gbtn.sub{border-color:rgba(201,162,76,.48); background:rgba(12,20,17,.8); color:#dfd2b2}
+.caps{margin-top:12px; min-height:24px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.caps:empty{display:none}
 .caps-row{display:flex; flex-wrap:wrap; gap:2px; align-items:center}
 .caps-row .pc-svg{width:26px; height:26px; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
 @media (max-width:860px){ .chesswrap{grid-template-columns:minmax(0,1fr)} }
@@ -175,7 +188,9 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
 .chipsel button[data-st="100"]{background:#1c4382; border-color:#f5e7c6; color:#fff5de}
 .chipsel button[data-st="500"]{background:#17151a; border-color:#f1d88e; color:#f6e29c}
 .chipsel button[aria-pressed="true"]{outline:3px solid #f6e29c; outline-offset:3px; transform:translateY(-3px) scale(1.04); box-shadow:0 8px 18px rgba(0,0,0,.68), 0 0 12px rgba(241,216,142,.32)}
-.bal{display:flex; gap:20px; flex-wrap:wrap; font:15px var(--mono); color:#e9dbb8} .bal b{font:700 24px var(--serif); color:var(--brass-hi)}
+.bal{display:grid; grid-template-columns:1fr 1fr; gap:8px; font:12px/1.2 var(--mono); color:#c9bda0; text-transform:uppercase; letter-spacing:.07em}
+.bal span{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 12px; border:1px solid rgba(201,162,76,.36); border-radius:4px; background:rgba(7,20,15,.62)}
+.bal b{font:700 22px/1 var(--serif); color:var(--brass-hi); letter-spacing:0}
 .rlog{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px} .rlog span{min-width:30px; padding:4px 6px; text-align:center; font:700 14px var(--mono); border-radius:3px; background:#151515} .rlog span.r{background:#8a1c24} .rlog span.z{background:#1f6a40}
 .meme{margin-top:12px; font:400 clamp(22px,3vw,34px)/1.1 var(--deco); letter-spacing:.04em; color:var(--brass-hi); min-height:1.2em}
 .meme.l{color:#ff8a7a}
@@ -191,18 +206,24 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
   .osay{gap:10px; min-height:50px; margin-bottom:10px}
   .osay img{width:44px; height:44px}
   .osay p{font-size:18px; padding:7px 11px 8px}
-  .gbtns{display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:8px}
-  .gbtns .gbtn{width:100%; min-width:0; min-height:42px; padding:9px 8px; line-height:1.15; white-space:normal; text-align:center}
-  .cside .lvl button{min-height:36px; white-space:normal; line-height:1.12}
+  .chess-osay-top{display:block}
+  .cside .osay{display:none}
+  .durak-bar{flex-direction:column; align-items:stretch; gap:8px}
+  .durak-acts{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px}
+  .durak-acts .gbtn,.durak-bar > .gbtn{width:100%; min-height:44px; text-align:center}
+  .gbtns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .gbtns .gbtn{width:100%; min-width:0; min-height:44px; padding:9px 8px; line-height:1.15; white-space:normal; text-align:center}
+  .gbtns [data-a="redep"]{grid-column:1 / -1}
+  .cside .lvl-seg .gbtn{min-height:42px; font-size:14.5px}
   .board{border-width:6px; width:100%; max-width:380px; margin:0 auto}
   .sq .co{font-size:8.5px}
-  .wheelbox{max-width:256px; margin:0 auto}
+  .wheelbox{max-width:248px; margin:0 auto}
   .bets{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
   .bets button{min-height:44px; font-size:16px; white-space:normal; line-height:1.12}
-  .bets button.z{grid-column:1 / -1}
+  .bets button.z{grid-column:1 / -1; min-height:40px}
   .bets .num{grid-column:1 / -1; min-height:46px; padding:6px 10px}
-  .bets .num .num-step{width:36px; height:36px; font-size:18px}
-  .bets .num input{width:64px; height:36px; font-size:16px}
+  .bets .num .num-step{width:38px; height:38px; font-size:18px}
+  .bets .num input{width:64px; height:38px; font-size:16px}
   .chipsel{justify-content:center; gap:10px}
   .chipsel button{width:48px; height:48px; font-size:13px}
 }
@@ -216,7 +237,7 @@ const TABS = ['durak', 'shahmaty', 'ruletka'];
 $('#gtabs').innerHTML = TABS.map(k => `<button type="button" role="tab" data-g="${k}">${T.tabs[k]}</button>`).join('');
 $('#gtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = '#/igry/' + b.dataset.g; });
 const panes = {}; TABS.forEach(k => { const d = document.createElement('div'); d.hidden = true; d.className = 'gpane'; wrap.appendChild(d); panes[k] = d; });
-const say = (el, text) => { const p = el.querySelector('.osay p'); if (p) p.textContent = text; };
+const say = (el, text) => { el.querySelectorAll('.osay p').forEach(p => { p.textContent = text; }); };
 const osay = text => `<div class="osay"><img src="assets/npc/barinov.webp" alt="${T.oleg}"><p>${esc(text)}</p></div>`;
 const banner = (el, text, good) => { el.querySelector('.banner')?.remove(); const b = document.createElement('div'); b.className = 'banner' + (good ? ' good' : ''); b.textContent = text; el.appendChild(b); };
 const inited = {};
@@ -238,7 +259,7 @@ function Durak(root){
     <div class="dzone"><div class="deckbox"><span class="stack"></span><span class="trumpc"></span><small></small></div><div class="ohand"></div></div>
     <div class="tablez"></div><div class="yhand"></div>
     <p class="gstatus"></p>
-    <div class="gbtns"><button class="gbtn" data-a="bito" hidden>${D.bito}</button><button class="gbtn hot" data-a="take" hidden>${D.take}</button><button class="gbtn" data-a="let" hidden>${D.letTake}</button><button class="gbtn" data-a="new">${D.newGame}</button></div></div>`;
+    <div class="durak-bar"><div class="durak-acts"><button class="gbtn hot" data-a="bito" hidden>${D.bito}</button><button class="gbtn hot" data-a="take" hidden>${D.take}</button><button class="gbtn hot" data-a="let" hidden>${D.letTake}</button></div><button class="gbtn sub" data-a="new">↻ ${D.newGame}</button></div></div>`;
   const G = root.querySelector('.gtable');
   let deck, trump, trumpCard, you, ol, table, att, olTaking, youTaking, limit, over, busy;
   const beats = (a, d) => (d.s === a.s && d.r > a.r) || (d.s === trump && a.s !== trump);
@@ -474,10 +495,14 @@ function Chess(root){
     for (const m of ms){ const u = make(m); const sc = -search(depth - 1, -Infinity, -bestS, side === 'w' ? 'b' : 'w') + Math.random() * 12; unmake(u); if (sc > bestS){ bestS = sc; bestM = m; } }
     return bestM;
   }
-  root.innerHTML = `<div class="gtable"><div class="chesswrap"><div class="board" role="grid"></div>
-    <div class="cside">${osay(pick(C.start))}<p class="gstatus"></p><div class="caps"></div>
-      <div class="gbtns"><button class="gbtn" data-a="new">${C.newGame}</button><button class="gbtn" data-a="undo">${C.undo}</button></div>
-      <div class="lvl">${C.level}: <button class="gbtn" data-lv="1">${C.sober}</button><button class="gbtn" data-lv="2">${C.tipsy}</button></div></div></div></div>`;
+  const startLine = pick(C.start);
+  const lvlLbl = LANG === 'en' ? 'Oleg at the board' : 'Олег за доской';
+  root.innerHTML = `<div class="gtable"><div class="chess-osay-top">${osay(startLine)}</div><div class="chesswrap"><div class="board" role="grid"></div>
+    <div class="cside">${osay(startLine)}<p class="gstatus"></p><div class="caps"></div>
+      <div class="chess-ctrl">
+        <div class="gbtns"><button class="gbtn" data-a="new">${C.newGame}</button><button class="gbtn" data-a="undo">${C.undo}</button></div>
+        <div class="lvl" role="group" aria-label="${lvlLbl}"><span class="lvl-lbl">${lvlLbl}</span><div class="lvl-seg"><button class="gbtn" type="button" data-lv="1">${C.sober}</button><button class="gbtn" type="button" data-lv="2">${C.tipsy}</button></div></div>
+      </div></div></div></div>`;
   const G = root.querySelector('.gtable'), board = G.querySelector('.board');
   board.innerHTML = Array.from({length: 64}, (_, i) => {
     const r = i >> 3, c = i & 7;
@@ -485,7 +510,7 @@ function Chess(root){
   }).join('');
   const sqBtns = [...board.querySelectorAll('.sq')];
   board.addEventListener('dblclick', e => e.preventDefault());
-  const setLv = lv => { depth = lv === 1 ? 3 : 1; G.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lv === lv)); G.querySelectorAll('[data-lv]').forEach(b => b.style.outline = +b.dataset.lv === lv ? '2px solid #f1d88e' : ''); };
+  const setLv = lv => { depth = lv === 1 ? 3 : 1; G.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.lv === lv))); };
   function draw(){
     const targets = sel !== null ? legal('w').filter(m => m.from === sel) : [];
     const chk = inCheck(turn) ? kingSq(turn) : -1;
@@ -501,7 +526,12 @@ function Chess(root){
         if (slot) slot.innerHTML = p ? pieceSVG(p) : '';
       }
     }
-    G.querySelector('.caps').innerHTML = `<span class="caps-row">${capsW.map(p => pieceSVG(p)).join('')}</span><span class="caps-row">${capsB.map(p => pieceSVG(p)).join('')}</span>`;
+    const capRows = [];
+    if (capsW.length) capRows.push(`<span class="caps-row">${capsW.map(p => pieceSVG(p)).join('')}</span>`);
+    if (capsB.length) capRows.push(`<span class="caps-row">${capsB.map(p => pieceSVG(p)).join('')}</span>`);
+    G.querySelector('.caps').innerHTML = capRows.join('');
+    const undoBtn = G.querySelector('[data-a="undo"]');
+    if (undoBtn) undoBtn.disabled = over || turn !== 'w' || hist.length < 2;
     G.querySelector('.gstatus').textContent = over ? '' : turn === 'w' ? C.yourMove : C.olThinks;
   }
   function finish(){
@@ -555,7 +585,7 @@ function Roulette(root){
     <div><div class="bal"><span>${R.balance}: <b id="rBal"></b></span><span>${R.bet}: <b id="rStake"></b></span></div>
       <div class="chipsel">${[10, 50, 100, 500].map(v => `<button type="button" data-st="${v}">${v}</button>`).join('')}</div>
       <div class="bets">${B2.map(([k, c]) => `<button type="button" class="${c}" data-b="${k}">${R[k]}</button>`).join('')}<div class="num" id="rNumBox" role="group" aria-label="${R.number} 0–36"><span class="num-lbl">${R.number}</span><span class="num-ctl"><button type="button" class="num-step" data-nstep="-1" aria-label="−">−</button><input type="text" inputmode="numeric" maxlength="3" placeholder="0–36" id="rNum" aria-label="${R.number} (0–36)"><button type="button" class="num-step" data-nstep="1" aria-label="+">+</button></span></div></div>
-      <div class="gbtns"><button class="gbtn" data-a="spin">${R.spin}</button><button class="gbtn hot" data-a="all">${R.allIn}</button><button class="gbtn" data-a="redep" hidden>${R.redep}</button></div>
+      <div class="gbtns"><button class="gbtn" data-a="spin">${R.spin}</button><button class="gbtn hot" data-a="all">${R.allIn}</button><button class="gbtn sub" data-a="redep" hidden>${R.redep}</button></div>
       <p class="gstatus"></p><div class="meme" aria-live="polite"></div><div class="rlog"></div><p class="fake">${R.fake}</p></div></div></div>`;
   const G = root.querySelector('.gtable');
   const upd = () => { G.querySelector('#rBal').textContent = bal; G.querySelector('#rStake').textContent = stake;
