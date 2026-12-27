@@ -282,7 +282,7 @@ footer a{color:#d9c9a4}
 @media (max-width:1000px){ .cast{grid-template-columns:repeat(2,minmax(0,1fr))} .ads{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px), (max-aspect-ratio:1/1){
   /* телефон: сцена на весь экран, небо с Петропавловкой сверху, двери и герои внизу на асфальте */
-  .scene{--H:min(calc(100vw * 1.22), calc(100svh - 250px), 620px); height:100svh; min-height:560px}
+  .scene{--H:min(calc(100vw * 0.95), calc(100svh - 245px), 530px); height:100svh; min-height:560px}
   .scroller{top:auto; bottom:100px; height:var(--H)}
   .stage{position:relative; width:auto; height:100%; aspect-ratio:16/9; left:auto; bottom:auto; margin:0 auto}
   .bg-img{object-position:50% 62%}
@@ -291,17 +291,19 @@ footer a{color:#d9c9a4}
   .lead{top:14px}
   .lead h1{font-size:34px}
   .lead .sub{font-size:14px; margin-top:2px}
-  .hint{bottom:62px; top:auto; font-size:15px}
+  .hint{bottom:calc(58px + env(safe-area-inset-bottom)); top:auto; font-size:15px}
   .bubble{max-width:160px; font-size:14px; padding:7px 10px 9px}
   .hero[data-who="lesha"] .bubble{--bxu:.04 !important; --bo:36%}
   .hero[data-who="vitya"] .bubble{--bxu:-.09 !important; --bo:78%}
   .bubble b{font-size:9px; margin-bottom:3px}
-  .switch{display:flex; position:absolute; z-index:16; left:50%; bottom:10px; transform:translateX(-50%); gap:6px;
-    background:rgba(7,11,20,.7); border:1px solid rgba(231,214,176,.25); border-radius:30px; padding:4px; backdrop-filter:blur(6px)}
-  .switch button{border:0; background:none; color:#cdbb92; padding:8px 14px; border-radius:24px; font:16px/1 var(--hand); white-space:nowrap}
-  .switch button[aria-pressed="true"]{background:#e7d6b0; color:#1d2a52}
+  .switch{display:flex; align-items:center; position:absolute; z-index:16; left:50%; bottom:calc(10px + env(safe-area-inset-bottom)); transform:translateX(-50%); gap:4px; max-width:calc(100vw - 16px);
+    background:rgba(7,11,20,.78); border:1px solid rgba(231,214,176,.28); border-radius:30px; padding:4px; backdrop-filter:blur(6px)}
+  .switch button{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; border:1px solid transparent; background:none; color:#d9c9a4; padding:7px 13px; border-radius:24px; font:16px/1 var(--hand); white-space:nowrap; cursor:pointer; transition:background .2s ease, color .2s ease, transform .15s ease}
+  .switch button:active{transform:scale(.97)}
+  .switch button[aria-pressed="true"]{background:#e7d6b0; color:#1d2a52; border-color:rgba(224,162,58,.55); font-weight:700}
+  .switch svg{width:13px; height:13px; flex:0 0 auto; stroke:currentColor; stroke-width:2.2; fill:none; stroke-linecap:round; stroke-linejoin:round}
   .hero .bubble{display:none}
-  .dlg{display:block; position:absolute; z-index:17; left:10px; right:10px; top:auto; bottom:76px; min-height:96px; padding:10px 14px 12px;
+  .dlg{display:block; position:absolute; z-index:17; left:10px; right:10px; top:auto; bottom:calc(66px + env(safe-area-inset-bottom)); min-height:96px; padding:10px 14px 12px;
     background:rgba(244,236,214,.96); color:#1f2a46; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.6); border:2px solid #c9a75a;
     font:17px/1.25 var(--hand); animation:dlgIn .3s cubic-bezier(.3,1.4,.5,1)}
   .dlg[hidden]{display:none}
@@ -311,7 +313,7 @@ footer a{color:#d9c9a4}
   .dlg .go{position:absolute; right:10px; bottom:10px; padding:7px 14px; border-radius:20px; background:#a8261f; color:#fff3dc; font:15px/1 var(--hand); text-decoration:none}
   .scene.talking .hint{visibility:hidden}
   @keyframes dlgIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
-  .plateL{font-size:clamp(6px,1.3vh,10px); width:56%} .noteL{font-size:clamp(7px,1.4vh,11px)} .plateR{font-size:clamp(6px,1.3vh,10px); letter-spacing:.05em} .tagR{font-size:clamp(6px,1.2vh,10px)}
+  .plateL{font-size:clamp(6px,1.08vh,9px); width:62%} .noteL{font-size:clamp(6.5px,1.15vh,9.5px); width:62%} .plateR{width:88%; padding:3.5% 2%; font-size:clamp(5.5px,0.92vh,8px); letter-spacing:.03em} .tagR{left:54%; width:42%; padding:4% 2% 5%; font-size:clamp(5.5px,0.88vh,7.5px); letter-spacing:.01em}
 }
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   .scene{--SH:100svh; --H:min(100svh, calc(100vw * 9 / 16))}
@@ -402,8 +404,9 @@ footer a{color:#d9c9a4}
     </div>
     <p class="hint" aria-hidden="true"><span data-t="hint">Наведите на дверь: вас уже ждут</span></p>
     <div class="switch" role="group" aria-label="Двери" data-t-aria="switchAria">
-      <button type="button" data-go="L" aria-pressed="true" data-t="swL">Громов</button>
-      <button type="button" data-go="R" aria-pressed="false" data-t="swR">Баринов</button>
+      <button type="button" data-go="L" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"/></svg><span data-t="swL">Громов</span></button>
+      <button type="button" data-go="M" aria-pressed="true"><span data-t="swM">Улица</span></button>
+      <button type="button" data-go="R" aria-pressed="false"><span data-t="swR">Баринов</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5L10 8l-4.5 4.5"/></svg></button>
     </div>
     <div class="dlg" id="dlg" hidden aria-live="polite"><b></b><span class="t"></span><a class="go" href="#"></a></div>
     <div class="flood" id="flood" aria-hidden="true"></div>
@@ -448,11 +451,12 @@ const CONFIG = {
     {id:'vitya', side:'L', x:745, g:880, h:626, idle:'assets/main/vitya.webp', hover:'assets/main/vitya-hover.webp', flip:true, d:'5.4s', sd:'14s', dl:'-3s', lean:'-1.2deg', bxu:.02, bo:'42%'},
     {id:'oleg', side:'R', x:1408, g:882, h:668, idle:'assets/main/oleg.webp', hover:'assets/main/oleg-hover.webp', d:'5.1s', sd:'13s', dl:'-2.2s', lean:'-1deg', bxu:-.03, bo:'58%'}
   ],
-  snaps:{L:465, R:1200}
+  snaps:{L:472, M:825, R:1242}
 };
 
 const T = {
   ru:{
+    swM:'Улица',
     names:{lesha:'Лёша', vitya:'Витя', oleg:'Олег'},
     doorL:'Дверь Громова: войти в квартиру Вити и Лёши', doorR:'Дверь Баринова: войти в квартиру Олега',
     plateL:'<i>кв. 14</i>ГРОМОВ', noteL:'Лёша тоже тут. Стучите громче, Найда откроет!',
@@ -470,9 +474,9 @@ const T = {
       [['oleg','Вытирайте ноги. Это вам не на Стачек.']]
     ],
     cast:[
+      {who:'oleg', k:'Васильевский остров', h:'Олег Баринов', nick:'Олежа · Барин', p:'Хозяин казино «Белые ночи» и почти честной фирмы. Друг Вити из того же двора на Стачек: когда-то самый мелкий за гаражами.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'В гости к Олегу →', stamp:'бот в работе', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'проспект Стачек', h:'Виктор Громов', nick:'Витя · Шатун · Семёныч', p:'Майор убойного отдела. Афган за плечами, нарды на кухне, Найда под столом. Не врёт никогда, поэтому чаще молчит.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'В гости к Вите →', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Кировский район', h:'Алексей Тихонов', nick:'Лёша · Лёшка', p:'Майор районного угрозыска, друг Вити с первого класса и брат по армии. Живёт у себя, но вечерами всегда у Громова на кухне.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Найти на кухне у Вити →', credit:'персонаж <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'oleg', k:'Васильевский остров', h:'Олег Баринов', nick:'Олежа · Барин', p:'Хозяин казино «Белые ночи» и почти честной фирмы. Друг Вити из того же двора на Стачек: когда-то самый мелкий за гаражами.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'В гости к Олегу →', stamp:'бот в работе', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'alina', k:'скоро', h:'Алина Баринова', nick:'младшая сестра Олега', p:'Её дверь пока закрыта. Бот в планах.', soon:true}
     ],
     ads:[
@@ -492,7 +496,7 @@ const T = {
   },
   en:{
     sub:'Saint Petersburg, 1996', skip:'click to come in', navRes:'Residents', navBoard:'Notice board',
-    hint:'Hover over a door: they’re expecting you', hintTouch:'Tap a door: they’re expecting you', switchAria:'Doors', swL:'Gromov', swR:'Barinov',
+    hint:'Hover over a door: they’re expecting you', hintTouch:'Swipe the street · tap a door', switchAria:'Doors', swL:'Gromov', swM:'Street', swR:'Barinov',
     resH:'Residents', resSub:'Who lives behind these doors. Each has a bot, a flat and secrets of their own.',
     boardH:'Notice board', boardSub:'Every section of the site. You can go straight there without knocking.',
     foot:'Likhiye · roleplay bots · Saint Petersburg, 1996',
@@ -513,9 +517,9 @@ const T = {
       [['oleg','Wipe your feet. This isn’t Stachek.']]
     ],
     cast:[
+      {who:'oleg', k:'Vasilievsky Island', h:'Oleg Barinov', nick:'Olezha · Barin', p:'Owner of the White Nights casino and an almost respectable firm. Vitya’s friend from the same Stachek courtyard: once the smallest kid behind the garages.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'Visit Oleg →', stamp:'in the works', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'Stachek Avenue', h:'Viktor Gromov', nick:'Vitya · Shatun · Semyonych', p:'Homicide major. Afghanistan behind him, backgammon in the kitchen, Naida under the table. Never lies, so he mostly keeps quiet.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'Visit Vitya →', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Kirovsky district', h:'Alexei Tikhonov', nick:'Lyosha · Lyoshka', p:'District CID major, Vitya’s friend since first grade and his army brother. Has his own place, but spends every evening in Gromov’s kitchen.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Find him in Vitya’s kitchen →', credit:'character by <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'oleg', k:'Vasilievsky Island', h:'Oleg Barinov', nick:'Olezha · Barin', p:'Owner of the White Nights casino and an almost respectable firm. Vitya’s friend from the same Stachek courtyard: once the smallest kid behind the garages.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'Visit Oleg →', stamp:'in the works', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'alina', k:'soon', h:'Alina Barinova', nick:'Oleg’s younger sister', p:'Her door is still closed. The bot is planned.', soon:true}
     ],
     ads:[
@@ -535,7 +539,7 @@ const T = {
   }
 }[LANG];
 const TOUCH = matchMedia('(hover: none)').matches;
-if (TOUCH) T.hint = LANG === 'en' ? T.hintTouch : 'Нажмите на дверь: вас уже ждут';
+if (TOUCH) T.hint = LANG === 'en' ? T.hintTouch : 'Листайте улицу · нажмите на дверь';
 document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v != null) el.innerHTML = v; });
 document.querySelectorAll('[data-t-aria]').forEach(el => { const v = T[el.dataset.tAria]; if (v) el.setAttribute('aria-label', v); });
 
@@ -841,12 +845,18 @@ function centerOn(side, smooth = true){
   scroller.scrollTo({left:x, behavior:smooth && !REDUCED ? 'smooth' : 'auto'});
 }
 swBtns.forEach(b => b.addEventListener('click', () => { deactivate(); centerOn(b.dataset.go); }));
+let scrollRaf = 0;
 scroller.addEventListener('scroll', () => {
-  const mid = scroller.scrollLeft + scroller.clientWidth / 2 - stage.offsetLeft, xs = mid / stage.offsetWidth * W;
-  const side = Math.abs(xs - CONFIG.snaps.L) < Math.abs(xs - CONFIG.snaps.R) ? 'L' : 'R';
-  swBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === side));
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    const mid = scroller.scrollLeft + scroller.clientWidth / 2 - stage.offsetLeft, xs = mid / stage.offsetWidth * W;
+    let best = 'M', bd = Infinity;
+    for (const [k, sx] of Object.entries(CONFIG.snaps)){ const d = Math.abs(xs - sx); if (d < bd){ bd = d; best = k; } }
+    swBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === best));
+  });
 }, {passive:true});
-const fit = () => centerOn('L', false);
+const fit = () => centerOn('M', false);
 addEventListener('resize', () => { if (scroller.scrollWidth > scroller.clientWidth + 2 && !active) fit(); });
 requestAnimationFrame(fit);
 
