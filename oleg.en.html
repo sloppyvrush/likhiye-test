@@ -3605,7 +3605,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
     const txt = useEn ? s.enBody : ruFull;
     rModal.innerHTML = `<div class="st-modal" role="dialog" aria-modal="true" aria-labelledby="stTitle">
       <button class="nc-x" type="button" aria-label="${esc(UI.closeBtn)}">×</button>
-      <div class="st-head"><small>${LANG === 'en' ? 'ACT' : 'АКТ'} ${esc(s.act)} · ${esc(s.when)} · ${esc(s.where)}</small><h3 id="stTitle">${esc(s.title)}</h3><p>${esc(UI.fullNote)}</p></div>
+      <div class="st-head"><small>${LANG === 'en' ? 'ACT' : 'АКТ'} ${esc(s.act)} · ${esc(s.when)} · ${esc(s.where)}</small><h3 id="stTitle">${esc(s.title)}</h3>${UI.fullNote ? `<p>${esc(UI.fullNote)}</p>` : ''}</div>
       <div class="st-body">${formatLibretto(txt)}</div>
       <div class="st-foot">
         <div class="st-foot-nav">
