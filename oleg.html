@@ -1231,22 +1231,24 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .kt-fbtn small{font:12px/1 var(--mono); color:#9c9070}
 .kt-fbtn:hover{border-color:var(--brass-hi); color:var(--cream)}
 .kt-fbtn[aria-pressed="true"]{border-color:var(--brass-hi); background:linear-gradient(180deg,#254238,#14251f); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
-.kt-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px}
+.kt-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px; align-items:start}
 .kt-card{display:flex; flex-direction:column; margin:0; padding:0; border:1px solid rgba(201,162,76,.38); border-radius:4px; overflow:hidden; text-align:left; cursor:pointer; color:var(--cream);
   background:linear-gradient(170deg,#162722,#0d1714); box-shadow:0 12px 26px rgba(0,0,0,.48); transition:border-color .2s, transform .22s ease, box-shadow .22s ease}
 .kt-card:hover,.kt-card:focus-visible{border-color:var(--brass-hi); transform:translateY(-3px); box-shadow:0 18px 34px rgba(0,0,0,.6)}
-.kt-ph{position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#09110e; border-bottom:1px solid rgba(201,162,76,.28)}
-.kt-ph img{width:100%; height:100%; object-fit:cover; object-position:50% 24%; display:block}
+.kt-ph{position:relative; width:100%; aspect-ratio:var(--ar, 16/9); overflow:hidden; background:#09110e; border-bottom:1px solid rgba(201,162,76,.28)}
+.kt-ph img{width:100%; height:100%; object-fit:cover; display:block}
 .kt-num{position:absolute; left:8px; top:8px; padding:3px 7px; border-radius:2px; background:rgba(8,16,14,.84); border:1px solid rgba(241,216,142,.48); font:700 10.5px/1 var(--mono); letter-spacing:.08em; color:#f6e29c}
 .kt-body{display:grid; gap:4px; padding:12px 14px 14px; flex:1; align-content:start}
 .kt-place{font:10.5px/1.25 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#b9a473}
 .kt-title{font:400 20px/1.12 var(--deco); letter-spacing:.04em; color:var(--brass-hi)}
 .kt-cap{font:italic 600 15.5px/1.34 var(--serif); color:#e4dac0}
-.kt-modal{position:relative; width:min(980px, 100%); max-height:calc(var(--vh1, 1svh) * 100 - 24px); display:grid; grid-template-rows:minmax(0,1fr) auto; background:linear-gradient(170deg,#14251f,#0a1310); border:1.5px solid #c9a24c; border-radius:4px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.85); color:var(--cream)}
+.kt-modal{position:relative; width:min(980px, calc(100vw - 36px), calc(var(--vh1, 1svh) * 68 * var(--kt-ar, 1.78))); max-height:calc(var(--vh1, 1svh) * 100 - 24px); display:grid; grid-template-rows:auto auto; background:linear-gradient(170deg,#14251f,#0a1310); border:1.5px solid #c9a24c; border-radius:4px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.85); color:var(--cream)}
 .kt-modal .nc-x{position:absolute; right:10px; top:10px; z-index:6; width:42px; height:42px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border-radius:50%; border:1.5px solid #c9a24c; background:rgba(10,18,15,.92); color:var(--brass-hi); cursor:pointer}
 .kt-modal .nc-x:hover{background:#213a31}
-.kt-stage{position:relative; display:flex; align-items:center; justify-content:center; min-height:220px; background:#060c0a; overflow:hidden; touch-action:pan-y}
-.kt-stage img{max-width:100%; max-height:calc(var(--vh1, 1svh) * 72); width:auto; height:auto; display:block; object-fit:contain}
+.kt-stage{position:relative; width:100%; aspect-ratio:var(--kt-ar, 16/9); background:#060c0a; overflow:hidden; touch-action:pan-y}
+.kt-stage .kt-img-thumb,.kt-stage .kt-img-full{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; pointer-events:none; user-select:none; -webkit-user-drag:none}
+.kt-stage .kt-img-thumb{z-index:1}
+.kt-stage .kt-img-full{z-index:2; opacity:0}
 .kt-arrow{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; padding:0; border-radius:50%; border:1px solid rgba(241,216,142,.65); background:rgba(8,16,14,.82); color:var(--brass-hi); display:inline-flex; align-items:center; justify-content:center; line-height:1; cursor:pointer; z-index:4}
 .kt-arrow:hover{background:#213a31}
 .kt-arrow.p{left:12px}
@@ -1269,7 +1271,8 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   .kt-arrow{display:none}
   .kt-mnav{display:grid}
   .kt-meta{padding:12px 14px 14px}
-  .kt-stage img{max-height:calc(var(--vh1, 1svh) * 56)}
+  .kt-modal{width:min(calc(100vw - 20px), calc(var(--vh1, 1svh) * 56 * var(--kt-ar, 1.78)))}
+  .kt-stage img{max-height:none}
 }
 
 
@@ -2256,7 +2259,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261227c"></script>
+<script src="oleg.data.js?v=20261227d"></script>
 <script src="oleg.games.js?v=20261227b"></script>
 <script>
 (() => {
@@ -3306,32 +3309,98 @@ showLetter(LANG === 'en' ? 'V' : 'В');
       return `<button type="button" class="kt-fbtn" data-cat="${esc(c.id)}" aria-pressed="${activeCat === c.id}"><span>${esc(c.label)}</span><small>${n}</small></button>`;
     }).join('');
   }
+  const loadedFull = new Map();
+  let loadToken = 0;
+  function arOf(it){
+    if (it.w && it.h) return it.w / it.h;
+    if (typeof it.ar === 'string' && it.ar.includes('/')){
+      const [a, b] = it.ar.split('/').map(Number);
+      if (a > 0 && b > 0) return a / b;
+    }
+    return 16 / 9;
+  }
+  function preloadSrc(src){
+    if (!src) return null;
+    let im = loadedFull.get(src);
+    if (!im){
+      im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      loadedFull.set(src, im);
+    }
+    return im;
+  }
+  function preloadKt(idx){
+    const n = curList.length; if (n < 2) return;
+    preloadSrc(curList[(idx + 1) % n]?.src);
+    preloadSrc(curList[(idx - 1 + n) % n]?.src);
+  }
+  function ensureModal(){
+    if (modal.querySelector('.kt-modal')) return;
+    modal.innerHTML = `<div class="kt-modal" role="dialog" aria-modal="true" aria-labelledby="ktModT">
+      <button class="nc-x" type="button" aria-label="${esc(K.close)}">${ICO_X}</button>
+      <div class="kt-stage" id="ktStage">
+        <button class="kt-arrow p" type="button" data-kd="-1" aria-label="${esc(K.prev)}">${ICO_PREV}</button>
+        <img class="kt-img-thumb" id="ktThumb" alt="" decoding="sync">
+        <img class="kt-img-full" id="ktFull" alt="" decoding="async">
+        <button class="kt-arrow n" type="button" data-kd="1" aria-label="${esc(K.next)}">${ICO_NEXT}</button>
+      </div>
+      <div class="kt-meta">
+        <div class="kt-meta-top"><span id="ktPlace"></span><span id="ktCount"></span></div>
+        <h3 id="ktModT"></h3>
+        <p id="ktCap"></p>
+        <div class="kt-mnav"><button type="button" data-kd="-1">${esc(K.prev)}</button><button type="button" data-kd="1">${esc(K.next)}</button></div>
+      </div>
+    </div>`;
+  }
   function renderGrid(){
     curList = activeCat === 'all' ? K.items : K.items.filter(it => it.cat === activeCat);
     grid.innerHTML = curList.map((it, i) => `<button type="button" class="kt-card" data-ki="${i}">
-      <span class="kt-ph"><img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy" decoding="async"><span class="kt-num">${esc(it.num)}</span></span>
+      <span class="kt-ph" style="--ar:${esc(it.ar || '16/9')}"><img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy" decoding="async"><span class="kt-num">${esc(it.num)}</span></span>
       <span class="kt-body"><span class="kt-place">${esc(it.place)}</span><span class="kt-title">${esc(it.title)}</span><span class="kt-cap">${esc(it.cap)}</span></span>
     </button>`).join('');
   }
   function drawModal(){
     const it = curList[curIdx]; if (!it) return;
-    modal.innerHTML = `<div class="kt-modal" role="dialog" aria-modal="true" aria-labelledby="ktModT">
-      <button class="nc-x" type="button" aria-label="${esc(K.close)}">${ICO_X}</button>
-      <div class="kt-stage" id="ktStage">
-        <button class="kt-arrow p" type="button" data-kd="-1" aria-label="${esc(K.prev)}">${ICO_PREV}</button>
-        <img src="${esc(it.src)}" alt="${esc(it.title)}" decoding="async">
-        <button class="kt-arrow n" type="button" data-kd="1" aria-label="${esc(K.next)}">${ICO_NEXT}</button>
-      </div>
-      <div class="kt-meta">
-        <div class="kt-meta-top"><span>${esc(it.place)}</span><span>${esc(it.num)} / ${String(curList.length).padStart(2, '0')} · ${esc(K.stamp)}</span></div>
-        <h3 id="ktModT">${esc(it.title)}</h3>
-        <p>${esc(it.cap)}</p>
-        <div class="kt-mnav"><button type="button" data-kd="-1">${esc(K.prev)}</button><button type="button" data-kd="1">${esc(K.next)}</button></div>
-      </div>
-    </div>`;
+    ensureModal();
+    const box = modal.querySelector('.kt-modal');
+    const stage = modal.querySelector('#ktStage');
+    const thumb = modal.querySelector('#ktThumb');
+    const full = modal.querySelector('#ktFull');
+    const arNum = arOf(it);
+    box.style.setProperty('--kt-ar', arNum.toFixed(4));
+    stage.style.setProperty('--kt-ar', `${it.w || Math.round(arNum * 1000)}/${it.h || 1000}`);
+    modal.querySelector('#ktPlace').textContent = it.place;
+    modal.querySelector('#ktCount').textContent = `${it.num} / ${String(curList.length).padStart(2, '0')} · ${K.stamp}`;
+    modal.querySelector('#ktModT').textContent = it.title;
+    modal.querySelector('#ktCap').textContent = it.cap;
+    thumb.alt = it.title;
+    if (thumb.getAttribute('src') !== it.thumb) thumb.src = it.thumb;
+    full.alt = it.title;
+    const tok = ++loadToken;
+    const cached = preloadSrc(it.src);
+    if (cached && cached.complete && cached.naturalWidth > 0){
+      full.style.transition = 'none';
+      if (full.getAttribute('src') !== it.src) full.src = it.src;
+      full.style.opacity = '1';
+    } else {
+      full.style.transition = 'none';
+      full.style.opacity = '0';
+      const show = () => {
+        if (tok !== loadToken) return;
+        full.src = it.src;
+        requestAnimationFrame(() => {
+          if (tok !== loadToken) return;
+          full.style.transition = 'opacity .14s ease';
+          full.style.opacity = '1';
+        });
+      };
+      if (cached) cached.addEventListener('load', show, {once: true});
+    }
+    preloadKt(curIdx);
   }
   const stepKt = d => { curIdx = (curIdx + d + curList.length) % curList.length; drawModal(); };
-  const closeKt = () => { if (modal.hidden) return; modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; lastFocus?.focus?.(); };
+  const closeKt = () => { if (modal.hidden) return; loadToken++; modal.hidden = true; document.body.style.overflow = ''; lastFocus?.focus?.(); };
   fbar.addEventListener('click', e => {
     const b = e.target.closest('.kt-fbtn'); if (!b) return;
     activeCat = b.dataset.cat; renderFilters(); renderGrid();
