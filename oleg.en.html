@@ -1780,15 +1780,6 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
         </g>
         <g transform="translate(1062 802) rotate(68)"><rect x="0" y="0" width="8" height="4" rx="1" fill="#1b1817" stroke="#dfc792" stroke-width=".5"/><circle cx="9" cy="2" r="2" fill="#1b1817" stroke="#dfc792" stroke-width=".5"/></g>
       </g>
-      <g class="egg" data-egg="album" data-open="album" role="button" tabindex="0" aria-label="Фотоальбом">
-        <path d="M1080 809l11-27h112l7 27z" fill="#000" opacity=".42" transform="translate(2 3)"/>
-        <path d="M1083 807h125v6h-125z" fill="#dfd5bd" stroke="#6a5432" stroke-width=".7"/>
-        <path d="M1080 806l11-27h112l7 27z" fill="#521625" stroke="#c9a24c" stroke-width="1.5"/>
-        <path d="M1090 803l9-21h96l5 21z" fill="none" stroke="#f1d88e" stroke-opacity=".42" stroke-width=".8"/>
-        <path d="M1080 806l9-4-2 4zM1210 806l-9-4 2 4zM1091 779l8 4 1-4zM1203 779l-8 4-1-4z" fill="url(#brass)"/>
-        <rect x="1123" y="787" width="46" height="11" rx="1" fill="#2a0a12" stroke="#f1d88e" stroke-width=".9"/>
-        <line x1="1130" y1="792.5" x2="1162" y2="792.5" stroke="#f1d88e" stroke-width="1.2"/>
-      </g>
       <g class="egg" data-egg="glasses" role="button" tabindex="0" aria-label="Книга и очки">
         <path d="M1236 808l9-23h73l7 23z" fill="#000" opacity=".38" transform="translate(2 3)"/>
         <path d="M1239 806h84v5h-84z" fill="#efe6d4" stroke="#8a7454" stroke-width=".6"/>
@@ -2102,8 +2093,8 @@ $('#backSw .long').textContent = D.nav.back; $('#backSw .short').textContent = D
 $('#langSw').textContent = D.nav.lang; $('#langSw').href = D.nav.langHref;
 $('#panHint').textContent = LANG === 'en' ? '← swipe the room sideways →' : '← комнату можно листать вбок →';
 $('#foot').innerHTML = (LANG === 'en' ? 'Likhiye · Oleg Barinov · the bot is in the works' : 'Лихие · Олег Баринов · бот в работе') + ` · <a href="${HALL}">${D.nav.back}</a>`;
-const PAGES = ['room', 'starts', 'archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
-const ARCH_ROUTES = ['archive', 'book', 'album'].concat(D.letters ? ['letters'] : [], ['tickets']);
+const PAGES = ['room', 'starts', 'archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
+const ARCH_ROUTES = ['archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets']);
 const routes = ['room', 'starts', 'archive', 'dossier', 'lyudi', 'igry'];
 const SHORT = LANG === 'en' ? {room:'Room', starts:'Starts', records:'Records', archive:'Archive', book:'Book', album:'Album', letters:'Letters', tickets:'Tickets', dossier:'File', lyudi:'Circle', igry:'Games'} : {room:'Комната', starts:'Старты', records:'Пластинки', archive:'Архив', book:'Книжка', album:'Альбом', letters:'Письма', tickets:'Билеты', dossier:'Досье', lyudi:'Окружение', igry:'Игры'};
 $('#nav').innerHTML = routes.map(r => `<a href="#/${r === 'room' ? '' : r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
@@ -2634,8 +2625,7 @@ document.querySelectorAll('#room .egg').forEach(el => {
     {r:'book',    x:53.6, y:52.8, ax:50.4, ay:65.2, eggs:['phone']},
     {r:'lyudi',   x:30.6, y:81.4, ax:30.6, ay:55.5, path:'M490 715 H546 V500 H492', eggs:['familyFrame']},
     {r:'igry',    x:43.8, y:80.4, ax:39.2, ay:86.2, eggs:['pouf','chess','chip'], route:'igry/durak'},
-    {r:'starts',  x:56.8, y:94.2, ax:56.6, ay:88.4, eggs:['brochure']},
-    {r:'album',   x:71.4, y:94.2, ax:71.4, ay:89.6, eggs:['album']}
+    {r:'starts',  x:56.8, y:94.2, ax:56.6, ay:88.4, eggs:['brochure']}
   ].concat(D.letters ? [{r:'letters', x:18.1, y:81.4, ax:18.1, ay:69.2, eggs:['drawer']}] : [], D.tickets ? [{r:'tickets', x:7.6, y:81.4, ax:7.9, ay:69.2, eggs:['tickets']}] : []);
   const setLit = (p, on) => {
     document.querySelector(`.tag[data-r="${p.r}"]`)?.classList.toggle('is-lit', on);
@@ -3737,6 +3727,7 @@ function route(){
   let h = location.hash.replace(/^#\/?/, ''), anchor = null, sub = '';
   [h, sub = ''] = h.split('/');
   if (h === 'records' || h === 'table'){ anchor = h; h = 'room'; }
+  if (h === 'album') h = 'archive';
   if (!PAGES.includes(h)) h = 'room';
   const changed = cur !== h; cur = h;
   document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('on', pg.dataset.route === h));
